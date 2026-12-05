@@ -1,0 +1,170 @@
+#!/usr/bin/env python3
+# -*- coding: utf-8 -*-
+"""
+VRF Depo / Klimatech B2B - SEO ve Merchant Feed üretici
+Kaynak: products.json
+Çıktılar: merchant-feed.xml, sitemap.xml, llms.txt
+
+Çalıştırma:
+  python build-seo.py
+"""
+
+from __future__ import annotations
+
+import json
+from datetime import date
+from pathlib import Path
+from urllib.parse import quote
+
+ROOT = Path(__file__).resolve().parent
+PRODUCTS_PATH = ROOT / "products.json"
+MERCHANT_OUT = ROOT / "merchant-feed.xml"
+SITEMAP_OUT = ROOT / "sitemap.xml"
+LLMS_OUT = ROOT / "llms.txt"
+
+BASE_URL = "https://vrfdepon.com/"
+ORG_NAME = "Klimatech Mühendislik A.Ş."
+BRAND_NAME = "VRF Depo"
+
+
+def esc(value: object) -> str:
+    s = "" if value is None else str(value)
+    return (
+        s.replace("&", "&amp;")
+        .replace("<", "&lt;")
+        .replace(">", "&gt;")
+        .replace('"', "&quot;")
+        .replace("'", "&apos;")
+    )
+
+
+def load_products() -> list[dict]:
+    data = json.loads(PRODUCTS_PATH.read_text(encoding="utf-8"))
+    if not isinstance(data, list):
+        raise SystemExit("products.json bir liste olmalıdır")
+    cleaned = []
+    seen = set()
+    for p in data:
+        if not isinstance(p, dict):
+            continue
+        sku = str(p.get("sku", "")).strip()
+        name = str(p.get("name", "")).strip()
+        if not sku or not name:
+            continue
+        key = sku.lower()
+        if key in seen:
+            continue
+        seen.add(key)
+        cleaned.append(
+            {
+                "sku": sku,
+                "name": name,
+                "brand": str(p.get("brand") or BRAND_NAME).strip() or BRAND_NAME,
+                "cat": str(p.get("cat") or p.get("category") or "İklimlendirme").strip(),
+                "unit": str(p.get("unit") or "adet").strip(),
+                "step": int(p.get("step") or 1),
+                "netPrice": float(p.get("netPrice") or p.get("price") or 0),
+                "depot": str(p.get("depot") or p.get("stock") or "Stok sorunuz").strip(),
+            }
+        )
+    return cleaned
+
+
+def build_merchant_feed(products: list[dict]) -> str:
+    items_xml = []
+    for p in products:
+        net = float(p["netPrice"] or 0)
+        gross = f"{(net * 1.20):.2f}"
+        link = f"{BASE_URL}?sku={quote(p['sku'])}"
+        brand = p["brand"] or BRAND_NAME
+        cat = p["cat"] or "İklimlendirme"
+        desc = (
+            f"{p['name']} - {brand} - {cat}. "
+            f"B2B net fiyat, KDV dahil liste fiyatı. {ORG_NAME} / {BRAND_NAME}."
+        )[:4900]
+        items_xml.append(
+            f"""    <item>
+      <g:id>{esc(p['sku'])}</g:id>
+      <title>{esc(p['name'])}</title>
+      <description>{esc(desc)}</description>
+      <link>{esc(link)}</link>
+      <g:link>{esc(link)}</g:link>
+      <g:image_link>{esc(BASE_URL + 'favicon.ico')}</g:image_link>
+      <g:condition>new</g:condition>
+      <g:availability>in_stock</g:availability>
+      <g:price>{gross} TRY</g:price>
+      <g:brand>{esc(brand)}</g:brand>
+      <g:product_type>{esc(cat)}</g:product_type>
+      <g:identifier_exists>false</g:identifier_exists>
+    </item>"""
+        )
+    return f"""<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:g="http://base.google.com/ns/1.0">
+  <channel>
+    <title>VRF Depo B2B Ürün Akışı</title>
+    <link>{BASE_URL}</link>
+    <description>{esc(ORG_NAME)} / {BRAND_NAME} B2B ürün feed (KDV dahil).</description>
+{chr(10).join(items_xml)}
+  </channel>
+</rss>
+"""
+
+
+def build_sitemap() -> str:
+    today = date.today().isoformat()
+    return f"""<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url>
+    <loc>{BASE_URL}</loc>
+    <lastmod>{today}</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>1.0</priority>
+  </url>
+</urlset>
+"""
+
+
+def build_llms(products: list[dict]) -> str:
+    today = date.today().isoformat()
+    return f"""# VRF Depo / {ORG_NAME}
+
+> Hafif B2B iklimlendirme tedarik ve resmi proforma teklif portalı.
+
+## Kurumsal
+- Firma: {ORG_NAME} (VRF Depo)
+- Adres: Bağlarbaşı Mahallesi 1. İhsaniye Caddesi No: 54, Osmangazi, Bursa
+- Santral: 0224 323 0 155
+- VRF Depo B2B & WhatsApp: 0532 680 90 80
+- Web: https://klimatech.org
+- Portal: {BASE_URL}
+
+## Kapsam
+- Bakır boru (Sarkuysan, Anadolu Bakır), VRF/klima ekipmanları, servis ve otomasyon ürünleri.
+- B2B net fiyat + %20 KDV, resmi proforma ve WhatsApp hızlı teklif.
+- Kangal bakır boru/kablo: 50 mt veya 100 mt top katları. Boy boru/ekipman: 1 adet/mt.
+
+## Önemli URL'ler
+- Ana sayfa: {BASE_URL}
+- Ürün verisi (JSON): {BASE_URL}products.json
+- Google Merchant Feed: {BASE_URL}merchant-feed.xml
+- Sitemap: {BASE_URL}sitemap.xml
+
+## Katalog Özeti
+- Toplam ürün: {len(products)}
+- Üretilme tarihi: {today}
+"""
+
+
+def main() -> None:
+    products = load_products()
+    MERCHANT_OUT.write_text(build_merchant_feed(products), encoding="utf-8")
+    SITEMAP_OUT.write_text(build_sitemap(), encoding="utf-8")
+    LLMS_OUT.write_text(build_llms(products), encoding="utf-8")
+    print(f"OK products={len(products)}")
+    print(f"WROTE {MERCHANT_OUT.name}")
+    print(f"WROTE {SITEMAP_OUT.name}")
+    print(f"WROTE {LLMS_OUT.name}")
+
+
+if __name__ == "__main__":
+    main()

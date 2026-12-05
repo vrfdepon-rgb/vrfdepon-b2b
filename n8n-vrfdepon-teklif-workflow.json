@@ -1,0 +1,172 @@
+{
+  "name": "VRF Depo - Proforma Teklif Webhook",
+  "nodes": [
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "vrfdepon-proforma",
+        "responseMode": "responseNode",
+        "options": {}
+      },
+      "id": "1",
+      "name": "Webhook",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2,
+      "position": [260, 300],
+      "webhookId": "vrfdepon-proforma"
+    },
+    {
+      "parameters": {
+        "jsCode": "const body = $json.body ?? $json;\nconst items = Array.isArray(body.items) ? body.items : [];\nconst itemsSummary = body.itemsSummary || items.map(i => `${i.qty} ${i.unit} x ${i.name} (${i.brand})`).join(' | ');\nreturn [{\n  json: {\n    quoteNo: body.quoteNo || '',\n    createdAt: body.createdAt || new Date().toISOString(),\n    channel: body.channel || '',\n    buyerType: body.buyerType || '',\n    buyerName: body.buyerName || '',\n    buyerTax: body.buyerTax || '',\n    buyerPhone: body.buyerPhone || '',\n    buyerCity: body.buyerCity || '',\n    buyerAddress: body.buyerAddress || '',\n    note: body.note || '',\n    itemsSummary,\n    itemCount: items.length,\n    subTotalNet: Number(body.subTotalNet || 0),\n    vatAmount: Number(body.vatAmount || 0),\n    grandTotal: Number(body.grandTotal || 0),\n    currency: body.currency || 'TRY',\n    rawJson: JSON.stringify(body)\n  }\n}];"
+      },
+      "id": "2",
+      "name": "Code - Formatla",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [520, 300]
+    },
+    {
+      "parameters": {
+        "operation": "append",
+        "documentId": {
+          "__rl": true,
+          "value": "GOOGLE_SHEET_ID_BURAYA",
+          "mode": "id"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "Teklifler",
+          "mode": "name"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "quoteNo": "={{$json.quoteNo}}",
+            "createdAt": "={{$json.createdAt}}",
+            "channel": "={{$json.channel}}",
+            "buyerType": "={{$json.buyerType}}",
+            "buyerName": "={{$json.buyerName}}",
+            "buyerTax": "={{$json.buyerTax}}",
+            "buyerPhone": "={{$json.buyerPhone}}",
+            "itemsSummary": "={{$json.itemsSummary}}",
+            "subTotalNet": "={{$json.subTotalNet}}",
+            "vatAmount": "={{$json.vatAmount}}",
+            "grandTotal": "={{$json.grandTotal}}",
+            "currency": "={{$json.currency}}"
+          }
+        },
+        "options": {}
+      },
+      "id": "3",
+      "name": "Google Sheets - Append Row",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.5,
+      "position": [800, 160],
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "GOOGLE_SHEETS_CREDENTIAL_ID",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "chatId": "TELEGRAM_CHAT_ID_BURAYA",
+        "text": "=📄 Yeni VRF Depo Teklif\nNo: {{$json.quoteNo}}\nKanal: {{$json.channel}}\nAlıcı: {{$json.buyerName}} ({{$json.buyerType}})\nTel: {{$json.buyerPhone}}\nVKN/TCKN: {{$json.buyerTax}}\nKalem: {{$json.itemCount}}\nAra Toplam (Net): {{$json.subTotalNet}} {{$json.currency}}\nKDV: {{$json.vatAmount}} {{$json.currency}}\nGenel Toplam: {{$json.grandTotal}} {{$json.currency}}\n\n{{$json.itemsSummary}}",
+        "additionalFields": {}
+      },
+      "id": "4",
+      "name": "Telegram",
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2,
+      "position": [800, 320],
+      "credentials": {
+        "telegramApi": {
+          "id": "TELEGRAM_CREDENTIAL_ID",
+          "name": "Telegram account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "fromEmail": "teklif@vrfdepon.com",
+        "toEmail": "info@klimatech.org",
+        "subject": "=Yeni B2B Proforma Teklif - {{$json.quoteNo}}",
+        "emailType": "text",
+        "message": "=Yeni teklif alındı.\n\nTeklif No: {{$json.quoteNo}}\nTarih: {{$json.createdAt}}\nKanal: {{$json.channel}}\nAlıcı Tipi: {{$json.buyerType}}\nAlıcı: {{$json.buyerName}}\nVergi No: {{$json.buyerTax}}\nTelefon: {{$json.buyerPhone}}\nİl/İlçe: {{$json.buyerCity}}\nAdres: {{$json.buyerAddress}}\n\nKalemler:\n{{$json.itemsSummary}}\n\nAra Toplam (Net): {{$json.subTotalNet}} {{$json.currency}}\nKDV (%20): {{$json.vatAmount}} {{$json.currency}}\nGenel Toplam: {{$json.grandTotal}} {{$json.currency}}\n\nNot: {{$json.note}}",
+        "options": {}
+      },
+      "id": "5",
+      "name": "Email Send",
+      "type": "n8n-nodes-base.emailSend",
+      "typeVersion": 2.1,
+      "position": [800, 480],
+      "credentials": {
+        "smtp": {
+          "id": "SMTP_CREDENTIAL_ID",
+          "name": "SMTP account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={{ {\"ok\": true, \"quoteNo\": $json.quoteNo, \"receivedAt\": $now } }}",
+        "options": {}
+      },
+      "id": "6",
+      "name": "Respond to Webhook",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.1,
+      "position": [1080, 300]
+    }
+  ],
+  "connections": {
+    "Webhook": {
+      "main": [
+        [
+          {
+            "node": "Code - Formatla",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Code - Formatla": {
+      "main": [
+        [
+          {
+            "node": "Google Sheets - Append Row",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Telegram",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Email Send",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Respond to Webhook",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "pinData": {},
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "staticData": null,
+  "tags": [],
+  "triggerCount": 0,
+  "active": false,
+  "versionId": "1"
+}
