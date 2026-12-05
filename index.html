@@ -1,0 +1,450 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>VRF Depo B2B Portal | Klimatech Mühendislik A.Ş.</title>
+  <meta name="description" content="VRF Depo B2B hızlı teklif ve sipariş portalı. Klimatech Mühendislik A.Ş. güvencesiyle net fiyat, %20 KDV ve WhatsApp teklif akışı.">
+  <style>
+    :root{
+      --bg:#f6f8f7; --card:#ffffff; --ink:#1f2a2a; --muted:#5f6f6d; --line:#d9e3df;
+      --brand:#1f6a54; --brand2:#174f40; --soft:#edf5f2; --warn:#8a5a00; --danger:#9b2c2c;
+      --radius:14px;
+    }
+    *{box-sizing:border-box}
+    body{margin:0;font-family:Arial, Helvetica, sans-serif;background:var(--bg);color:var(--ink);line-height:1.45}
+    a{color:var(--brand);text-decoration:none}
+    .wrap{max-width:1200px;margin:0 auto;padding:20px}
+    .topbar{background:#fff;border-bottom:1px solid var(--line)}
+    .topbar .wrap{display:flex;gap:16px;justify-content:space-between;align-items:flex-start;flex-wrap:wrap}
+    .brand h1{margin:0;font-size:28px;color:var(--brand2);letter-spacing:.2px}
+    .brand p{margin:4px 0 0;color:var(--muted);font-size:14px}
+    .contact{font-size:14px;color:var(--ink);text-align:right}
+    .contact div{margin:2px 0}
+    .contact strong{color:var(--brand2)}
+    .notice{margin-top:16px;background:var(--soft);border:1px solid #cfe0d9;color:#23443a;padding:12px 14px;border-radius:10px;font-size:14px}
+    .tabs{display:flex;gap:8px;flex-wrap:wrap;margin:18px 0 14px}
+    .tab{border:1px solid var(--line);background:#fff;color:var(--ink);padding:11px 16px;border-radius:10px;cursor:pointer;font-size:15px;font-weight:600}
+    .tab.active{background:var(--brand);color:#fff;border-color:var(--brand)}
+    .panel{display:none}
+    .panel.active{display:block}
+    .grid{display:grid;grid-template-columns:1.7fr 1fr;gap:18px}
+    @media (max-width:980px){.grid{grid-template-columns:1fr}.contact{text-align:left}}
+    .card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:18px}
+    .card h2,.card h3{margin:0 0 10px 0;color:var(--brand2)}
+    .muted{color:var(--muted);font-size:14px}
+    .products{display:grid;gap:12px}
+    .product{border:1px solid var(--line);border-radius:12px;padding:14px;display:grid;grid-template-columns:1fr auto;gap:10px;align-items:center;background:#fff}
+    @media (max-width:700px){.product{grid-template-columns:1fr}}
+    .pname{font-weight:700;margin:0 0 4px 0}
+    .pmeta{font-size:13px;color:var(--muted);margin:2px 0}
+    .price{font-weight:700;color:var(--brand2);margin-top:6px}
+    .badge{display:inline-block;background:#f2f6f5;border:1px solid #dbe7e2;color:#2e4a43;font-size:12px;padding:2px 8px;border-radius:999px;margin-left:6px}
+    .qtybox{display:flex;align-items:center;gap:8px;justify-content:flex-end;flex-wrap:wrap}
+    .qbtn{width:36px;height:36px;border-radius:8px;border:1px solid #bfd0c9;background:#f7faf9;color:var(--brand2);font-size:20px;cursor:pointer;line-height:1}
+    .qbtn:hover{background:#eef5f2}
+    .qty{min-width:56px;text-align:center;font-weight:700;font-size:15px}
+    .stepnote{font-size:12px;color:var(--muted);text-align:right}
+    .cart-empty{padding:18px;border:1px dashed #cfdad6;border-radius:10px;color:var(--muted);background:#fbfdfc}
+    table{width:100%;border-collapse:collapse;font-size:14px}
+    th,td{padding:9px 6px;border-bottom:1px solid #e6ecea;vertical-align:top}
+    th{text-align:left;color:#3f5551;font-size:13px}
+    td.num,th.num{text-align:right;white-space:nowrap}
+    .totals{margin-top:14px;border-top:1px solid var(--line);padding-top:10px}
+    .trow{display:flex;justify-content:space-between;gap:10px;padding:6px 0;font-size:15px}
+    .trow.grand{font-size:20px;font-weight:800;color:var(--brand2);border-top:1px solid var(--line);margin-top:6px;padding-top:10px}
+    .form{display:grid;gap:10px;margin-top:10px}
+    .row2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+    @media (max-width:700px){.row2{grid-template-columns:1fr}}
+    label{font-size:13px;color:#3f5551;font-weight:600;display:block;margin-bottom:4px}
+    input,select,textarea{width:100%;padding:10px 11px;border:1px solid #cfdad6;border-radius:9px;font-size:14px;font-family:inherit;background:#fff;color:var(--ink)}
+    textarea{min-height:72px;resize:vertical}
+    .radio-group{display:flex;gap:14px;flex-wrap:wrap;padding:8px 0}
+    .radio-group label{font-weight:500;display:flex;align-items:center;gap:6px;margin:0}
+    .radio-group input{width:auto}
+    .actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+    .btn{border:0;border-radius:10px;padding:12px 16px;font-size:15px;font-weight:700;cursor:pointer;font-family:inherit}
+    .btn-primary{background:#1f8f5f;color:#fff}
+    .btn-primary:hover{background:#197a51}
+    .btn-ghost{background:#f3f6f5;color:var(--ink);border:1px solid #d3ddda}
+    .small{font-size:12px;color:var(--muted);margin-top:10px}
+    .catalog-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+    @media (max-width:900px){.catalog-grid{grid-template-columns:repeat(2,1fr)}}
+    @media (max-width:560px){.catalog-grid{grid-template-columns:1fr}}
+    .cat{border:1px solid var(--line);border-radius:12px;padding:14px;background:#fff}
+    .cat h4{margin:0 0 6px 0;color:var(--brand2)}
+    .cat p{margin:0;color:var(--muted);font-size:14px}
+    .info-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+    @media (max-width:800px){.info-grid{grid-template-columns:1fr}}
+    .info-list{margin:0;padding-left:18px}
+    .info-list li{margin:6px 0}
+    .footer{margin-top:24px;padding:18px 0;border-top:1px solid var(--line);color:var(--muted);font-size:13px}
+    .pill{display:inline-block;padding:2px 8px;border-radius:6px;background:#fff3d8;color:#7a5200;font-size:12px;font-weight:700;border:1px solid #f0dfb0}
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="wrap">
+      <div class="brand">
+        <h1>VRF Depo <span style="color:#5f7f75;font-weight:600">B2B Portal</span></h1>
+        <p>Klimatech Mühendislik A.Ş. | Net fiyat, şeffaf iskonto ve hızlı teklif</p>
+      </div>
+      <div class="contact">
+        <div><strong>VRF Depo B2B / WhatsApp:</strong> <a href="tel:+905326809080">0532 680 90 80</a></div>
+        <div><strong>Merkez Tel:</strong> <a href="tel:+902243230155">0224 323 0 155</a></div>
+        <div><strong>Web:</strong> <a href="https://klimatech.org" target="_blank" rel="noopener">klimatech.org</a></div>
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <div class="notice">
+      <strong>Dürüst ticaret notu:</strong> Fiyatlar KDV hariç net fiyat olarak gösterilir; sepette %20 KDV ayrıca hesaplanır. Stok ve termin teyidi sipariş öncesi netleştirilir. Kangal bakır borularda sipariş adımı top ölçüsüne göre (50 mt / 100 mt) uygulanır.
+    </div>
+
+    <div class="tabs" role="tablist" aria-label="Bölümler">
+      <button class="tab active" data-tab="urunler" role="tab" aria-selected="true">Ürünler &amp; Hızlı Teklif</button>
+      <button class="tab" data-tab="kataloglar" role="tab" aria-selected="false">Marka Katalogları</button>
+      <button class="tab" data-tab="kurumsal" role="tab" aria-selected="false">Kurumsal &amp; İletişim</button>
+    </div>
+
+    <section id="panel-urunler" class="panel active">
+      <div class="grid">
+        <div class="card">
+          <h2>Ürünler</h2>
+          <p class="muted" style="margin-top:-2px;margin-bottom:14px;">Kangal (top) bakır borularda miktar 50 mt / 100 mt katlarıyla değişir. Boy boru ve ekipmanlarda miktar 1'er artar/azalır.</p>
+          <div id="productList" class="products"></div>
+        </div>
+
+        <div class="card">
+          <h2>Sepet &amp; Teklif Özeti</h2>
+          <div id="cartArea"></div>
+          <div class="totals">
+            <div class="trow"><span>Ara Toplam (Net)</span><strong id="netTotal">0,00 TL</strong></div>
+            <div class="trow"><span>KDV (%20)</span><strong id="vatTotal">0,00 TL</strong></div>
+            <div class="trow grand"><span>Genel Toplam</span><span id="grandTotal">0,00 TL</span></div>
+          </div>
+
+          <h3 style="margin-top:18px">Alıcı Bilgileri</h3>
+          <div class="form">
+            <div>
+              <label>Alıcı Tipi</label>
+              <div class="radio-group">
+                <label><input type="radio" name="buyerType" value="Firma" checked> Firma</label>
+                <label><input type="radio" name="buyerType" value="Şahıs"> Şahıs</label>
+              </div>
+            </div>
+            <div class="row2">
+              <div>
+                <label for="buyerName">Firma / Ad Soyad *</label>
+                <input id="buyerName" type="text" placeholder="Örn: ABC Mekanik / Ad Soyad" autocomplete="name">
+              </div>
+              <div>
+                <label for="buyerPhone">Telefon *</label>
+                <input id="buyerPhone" type="tel" placeholder="Örn: 05xx xxx xx xx" autocomplete="tel">
+              </div>
+            </div>
+            <div class="row2">
+              <div>
+                <label for="buyerCity">İl / İlçe</label>
+                <input id="buyerCity" type="text" placeholder="Örn: Bursa / Osmangazi">
+              </div>
+              <div>
+                <label for="buyerTax">Vergi Dairesi / No (Firma için)</label>
+                <input id="buyerTax" type="text" placeholder="Opsiyonel">
+              </div>
+            </div>
+            <div>
+              <label for="buyerNote">Not (opsiyonel)</label>
+              <textarea id="buyerNote" placeholder="Teslimat, termin veya ürün notu yazabilirsiniz."></textarea>
+            </div>
+          </div>
+
+          <div class="actions">
+            <button class="btn btn-primary" id="waBtn" type="button">WhatsApp ile Teklif Gönder</button>
+            <button class="btn btn-ghost" id="clearBtn" type="button">Sepeti Temizle</button>
+          </div>
+          <p class="small">WhatsApp mesajı 905326809080 numarasına hazırlanır. Göndermeden önce mesajı kontrol edebilirsiniz. Fiyat/stok teyidi satış ekibimiz tarafından netleştirilir.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="panel-kataloglar" class="panel">
+      <div class="card">
+        <h2>Marka Katalogları</h2>
+        <p class="muted" style="margin-bottom:14px;">Aşağıdaki markalar için ürün ve katalog taleplerinizi WhatsApp veya telefon üzerinden netleştirebiliriz. Güncel stok/termin bilgisi teklif aşamasında teyit edilir.</p>
+        <div class="catalog-grid">
+          <div class="cat"><h4>Bosch Air Flux</h4><p>Klima ve iklimlendirme çözümleri için ürün ve katalog talebi.</p></div>
+          <div class="cat"><h4>Daikin</h4><p>VRF ve klima sistemleri için ekipman / yedek parça talebi.</p></div>
+          <div class="cat"><h4>Mitsubishi Electric</h4><p>Klima ve VRF ekipmanları için teklif ve tedarik desteği.</p></div>
+          <div class="cat"><h4>Sarkuysan</h4><p>Kangal bakır boru (50 mt / 100 mt top) ve bakır çözümleri.</p></div>
+          <div class="cat"><h4>Anadolu Bakır</h4><p>Kangal bakır boru (50 mt / 100 mt top) ve bakır ürün grubu.</p></div>
+          <div class="cat"><h4>Testo</h4><p>Ölçüm cihazları ve servis ekipmanları.</p></div>
+          <div class="cat"><h4>Wipcool</h4><p>Vakum pompası, servis ve montaj ekipmanları.</p></div>
+          <div class="cat"><h4>Black Diamond</h4><p>Servis aletleri ve saha ekipmanları.</p></div>
+          <div class="cat"><h4>Fraenkische</h4><p>Drenaj ve montaj altyapı ürünleri.</p></div>
+          <div class="cat"><h4>Danfoss</h4><p>Otomasyon, vana ve kontrol bileşenleri.</p></div>
+          <div class="cat"><h4>Siemens</h4><p>Otomasyon ve kontrol ekipmanları.</p></div>
+          <div class="cat" style="background:#f8fbfa"><h4>Katalog / Ürün Talebi</h4><p>Listede aradığınız ürünü yazın, net fiyat ve stok durumunu birlikte teyit edelim.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="panel-kurumsal" class="panel">
+      <div class="info-grid">
+        <div class="card">
+          <h2>Kurumsal &amp; İletişim</h2>
+          <p><strong>Klimatech Mühendislik A.Ş.</strong></p>
+          <ul class="info-list">
+            <li><strong>Adres:</strong> Bağlarbaşı Mahallesi 1. İhsaniye Caddesi No: 54, Osmangazi, Bursa</li>
+            <li><strong>Merkez Tel:</strong> <a href="tel:+902243230155">0224 323 0 155</a></li>
+            <li><strong>VRF Depo B2B &amp; WhatsApp:</strong> <a href="https://wa.me/905326809080" target="_blank" rel="noopener">0532 680 90 80</a></li>
+            <li><strong>Web:</strong> <a href="https://klimatech.org" target="_blank" rel="noopener">klimatech.org</a></li>
+          </ul>
+          <p class="muted" style="margin-top:14px;">VRF Depo, Klimatech Mühendislik A.Ş. bünyesinde B2B tedarik ve teklif kanalı olarak hizmet verir. Amacımız doğru ürünü, net fiyatla ve zamanında ulaştırmaktır.</p>
+        </div>
+        <div class="card">
+          <h3>Çalışma Prensibi</h3>
+          <ul class="info-list">
+            <li><strong>Şeffaf fiyat:</strong> Net fiyat + %20 KDV ayrı gösterilir.</li>
+            <li><strong>Net stok/termin:</strong> Kesin stok ve sevkiyat süresi teklif teyidinde bildirilir.</li>
+            <li><strong>Doğru ürün:</strong> İhtiyaca uygun ürün seçimi için teknik teyit yapılabilir.</li>
+            <li><strong>Helal/dürüst ticaret:</strong> Abartılı vaat, gizli ücret veya yanıltıcı bilgi kullanılmaz.</li>
+          </ul>
+          <p style="margin-top:14px"><span class="pill">Not</span> <span class="muted">Bu sayfa hızlı teklif çekirdeğidir; nihai sipariş teyidi yazılı teklif/proforma ile netleşir.</span></p>
+        </div>
+      </div>
+    </section>
+
+    <footer class="footer">
+      <div>© <span id="year"></span> Klimatech Mühendislik A.Ş. / VRF Depo B2B. Tüm hakları saklıdır.</div>
+    </footer>
+  </main>
+
+  <script>
+    (function () {
+      'use strict';
+
+      var WA_NUMBER = '905326809080';
+      var VAT_RATE = 0.20;
+
+      // Fiyatlar KDV hariç net fiyatlardır.
+      // kind: coil = kangal/top (50 veya 100 mt katları), meter = boy boru (1 mt), unit = ekipman/adet
+      var products = [
+        { id: 'sar-1-4-50', brand: 'Sarkuysan', name: 'Bakır Boru 1/4" (6.35mm) Kangal', kind: 'coil', step: 50, unit: 'mt', price: 145.00, note: 'Kangal / Top' },
+        { id: 'sar-3-8-50', brand: 'Sarkuysan', name: 'Bakır Boru 3/8" (9.52mm) Kangal', kind: 'coil', step: 50, unit: 'mt', price: 215.00, note: 'Kangal / Top' },
+        { id: 'sar-1-2-50', brand: 'Sarkuysan', name: 'Bakır Boru 1/2" (12.70mm) Kangal', kind: 'coil', step: 50, unit: 'mt', price: 295.00, note: 'Kangal / Top' },
+        { id: 'sar-5-8-50', brand: 'Sarkuysan', name: 'Bakır Boru 5/8" (15.88mm) Kangal', kind: 'coil', step: 50, unit: 'mt', price: 385.00, note: 'Kangal / Top' },
+        { id: 'ana-1-4-100', brand: 'Anadolu Bakır', name: 'Bakır Boru 1/4" (6.35mm) Kangal', kind: 'coil', step: 100, unit: 'mt', price: 142.00, note: 'Kangal / Top' },
+        { id: 'ana-3-8-100', brand: 'Anadolu Bakır', name: 'Bakır Boru 3/8" (9.52mm) Kangal', kind: 'coil', step: 100, unit: 'mt', price: 210.00, note: 'Kangal / Top' },
+        { id: 'ana-1-2-100', brand: 'Anadolu Bakır', name: 'Bakır Boru 1/2" (12.70mm) Kangal', kind: 'coil', step: 100, unit: 'mt', price: 289.00, note: 'Kangal / Top' },
+        { id: 'boy-5-8-1', brand: 'Sarkuysan', name: 'Bakır Boru 5/8" (15.88mm) Boy Boru', kind: 'meter', step: 1, unit: 'mt', price: 420.00, note: 'Boy boru / metre' },
+        { id: 'boy-3-4-1', brand: 'Anadolu Bakır', name: 'Bakır Boru 3/4" (19.05mm) Boy Boru', kind: 'meter', step: 1, unit: 'mt', price: 520.00, note: 'Boy boru / metre' },
+        { id: 'wip-vakum', brand: 'Wipcool', name: 'Vakum Pompası (R32 Uyumlu) 2 Kademe', kind: 'unit', step: 1, unit: 'adet', price: 6850.00, note: 'Ekipman' },
+        { id: 'testo-mano', brand: 'Testo', name: 'Dijital Manifold Seti', kind: 'unit', step: 1, unit: 'adet', price: 18900.00, note: 'Ekipman' },
+        { id: 'bd-pompa', brand: 'Black Diamond', name: 'Drenaj Pompası (Max 20L/h)', kind: 'unit', step: 1, unit: 'adet', price: 2450.00, note: 'Ekipman' }
+      ];
+
+      var cart = {}; // id -> qty
+      products.forEach(function (p) { cart[p.id] = 0; });
+
+      function fmt(n) {
+        return Number(n).toLocaleString('tr-TR', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + ' TL';
+      }
+      function fmtNum(n) {
+        return Number(n).toLocaleString('tr-TR', { maximumFractionDigits: 2 });
+      }
+      function stepLabel(p) {
+        if (p.kind === 'coil') return 'Artış: ' + p.step + ' mt (top katı)';
+        if (p.kind === 'meter') return 'Artış: 1 mt';
+        return 'Artış: 1 adet';
+      }
+      function unitLabel(p) {
+        return p.unit === 'mt' ? 'mt' : 'adet';
+      }
+
+      function renderProducts() {
+        var el = document.getElementById('productList');
+        el.innerHTML = products.map(function (p) {
+          var qty = cart[p.id] || 0;
+          return '' +
+            '<div class="product" data-id="' + p.id + '">' +
+              '<div>' +
+                '<p class="pname">' + escapeHtml(p.name) + ' <span class="badge">' + escapeHtml(p.brand) + '</span></p>' +
+                '<div class="pmeta">' + escapeHtml(p.note) + ' | Birim: ' + escapeHtml(p.unit) + '</div>' +
+                '<div class="pmeta">' + escapeHtml(stepLabel(p)) + '</div>' +
+                '<div class="price">Net: ' + fmt(p.price) + ' / ' + escapeHtml(p.unit) + ' <span class="muted" style="font-weight:400">(+ %20 KDV)</span></div>' +
+              '</div>' +
+              '<div>' +
+                '<div class="qtybox">' +
+                  '<button class="qbtn" type="button" aria-label="Azalt" data-action="dec" data-id="' + p.id + '">−</button>' +
+                  '<div class="qty" id="qty-' + p.id + '">' + fmtNum(qty) + ' <span style="font-size:12px;color:#6a7a78">' + escapeHtml(unitLabel(p)) + '</span></div>' +
+                  '<button class="qbtn" type="button" aria-label="Artır" data-action="inc" data-id="' + p.id + '">+</button>' +
+                '</div>' +
+                '<div class="stepnote" id="line-' + p.id + '">' + (qty > 0 ? ('Satır net: ' + fmt(qty * p.price)) : '&nbsp;') + '</div>' +
+              '</div>' +
+            '</div>';
+        }).join('');
+      }
+
+      function renderCart() {
+        var items = products.filter(function (p) { return (cart[p.id] || 0) > 0; });
+        var area = document.getElementById('cartArea');
+        if (items.length === 0) {
+          area.innerHTML = '<div class="cart-empty">Sepetiniz boş. Soldaki listeden ürün ekleyerek hızlı teklif oluşturabilirsiniz.</div>';
+        } else {
+          area.innerHTML = '<div style="overflow:auto"><table><thead><tr>' +
+            '<th>Ürün</th><th class="num">Miktar</th><th class="num">Birim Net</th><th class="num">Satır Net</th>' +
+            '</tr></thead><tbody>' +
+            items.map(function (p) {
+              var qty = cart[p.id];
+              return '<tr>' +
+                '<td><strong>' + escapeHtml(p.brand) + '</strong><br><span class="muted">' + escapeHtml(p.name) + '</span></td>' +
+                '<td class="num">' + fmtNum(qty) + ' ' + escapeHtml(p.unit) + '</td>' +
+                '<td class="num">' + fmt(p.price) + '</td>' +
+                '<td class="num">' + fmt(qty * p.price) + '</td>' +
+              '</tr>';
+            }).join('') +
+            '</tbody></table></div>';
+        }
+
+        var net = 0;
+        items.forEach(function (p) { net += (cart[p.id] || 0) * p.price; });
+        var vat = net * VAT_RATE;
+        var grand = net + vat;
+        document.getElementById('netTotal').textContent = fmt(net);
+        document.getElementById('vatTotal').textContent = fmt(vat);
+        document.getElementById('grandTotal').textContent = fmt(grand);
+      }
+
+      function updateProductRow(id) {
+        var p = products.find(function (x) { return x.id === id; });
+        if (!p) return;
+        var qty = cart[id] || 0;
+        var qtyEl = document.getElementById('qty-' + id);
+        var lineEl = document.getElementById('line-' + id);
+        if (qtyEl) qtyEl.innerHTML = fmtNum(qty) + ' <span style="font-size:12px;color:#6a7a78">' + escapeHtml(unitLabel(p)) + '</span>';
+        if (lineEl) lineEl.textContent = qty > 0 ? ('Satır net: ' + fmt(qty * p.price)) : '\u00A0';
+      }
+
+      function changeQty(id, dir) {
+        var p = products.find(function (x) { return x.id === id; });
+        if (!p) return;
+        var current = cart[id] || 0;
+        var next = current + (dir * p.step);
+        if (next < 0) next = 0;
+        // Kangal/top için her zaman adım katı kalır (0, 50, 100, 150...)
+        if (p.kind === 'coil' && next % p.step !== 0) {
+          next = Math.round(next / p.step) * p.step;
+        }
+        cart[id] = next;
+        updateProductRow(id);
+        renderCart();
+      }
+
+      function clearCart() {
+        products.forEach(function (p) { cart[p.id] = 0; });
+        renderProducts();
+        renderCart();
+      }
+
+      function getBuyerType() {
+        var checked = document.querySelector('input[name="buyerType"]:checked');
+        return checked ? checked.value : 'Firma';
+      }
+
+      function buildWhatsAppMessage() {
+        var items = products.filter(function (p) { return (cart[p.id] || 0) > 0; });
+        if (items.length === 0) {
+          alert('Lütfen önce sepete en az 1 ürün ekleyin.');
+          return null;
+        }
+        var name = (document.getElementById('buyerName').value || '').trim();
+        var phone = (document.getElementById('buyerPhone').value || '').trim();
+        var city = (document.getElementById('buyerCity').value || '').trim();
+        var tax = (document.getElementById('buyerTax').value || '').trim();
+        var note = (document.getElementById('buyerNote').value || '').trim();
+        var buyerType = getBuyerType();
+
+        if (!name) { alert('Lütfen Firma / Ad Soyad alanını doldurun.'); document.getElementById('buyerName').focus(); return null; }
+        if (!phone) { alert('Lütfen telefon alanını doldurun.'); document.getElementById('buyerPhone').focus(); return null; }
+
+        var net = 0;
+        items.forEach(function (p) { net += (cart[p.id] || 0) * p.price; });
+        var vat = net * VAT_RATE;
+        var grand = net + vat;
+
+        var lines = [];
+        lines.push('Merhaba, VRF Depo B2B hızlı teklif talebi gönderiyorum.');
+        lines.push('');
+        lines.push('Alıcı Tipi: ' + buyerType);
+        lines.push('Firma/Ad Soyad: ' + name);
+        lines.push('Telefon: ' + phone);
+        if (city) lines.push('İl/İlçe: ' + city);
+        if (tax) lines.push('Vergi D./No: ' + tax);
+        lines.push('');
+        lines.push('Talep Kalemleri:');
+        items.forEach(function (p, i) {
+          var qty = cart[p.id];
+          var lineNet = qty * p.price;
+          lines.push((i + 1) + ') ' + p.brand + ' - ' + p.name + ' | Miktar: ' + fmtNum(qty) + ' ' + p.unit + ' | Birim Net: ' + fmt(p.price) + ' | Satır Net: ' + fmt(lineNet));
+        });
+        lines.push('');
+        lines.push('Ara Toplam (Net): ' + fmt(net));
+        lines.push('KDV (%20): ' + fmt(vat));
+        lines.push('Genel Toplam: ' + fmt(grand));
+        if (note) { lines.push(''); lines.push('Not: ' + note); }
+        lines.push('');
+        lines.push('Stok, termin ve net teklif teyidi rica ederim.');
+        return lines.join('\n');
+      }
+
+      function sendWhatsApp() {
+        var msg = buildWhatsAppMessage();
+        if (!msg) return;
+        var url = 'https://wa.me/' + WA_NUMBER + '?text=' + encodeURIComponent(msg);
+        window.open(url, '_blank', 'noopener');
+      }
+
+      function escapeHtml(str) {
+        return String(str)
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;')
+          .replace(/'/g, '&#39;');
+      }
+
+      // Tab switching
+      document.querySelectorAll('.tab[data-tab]').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var tab = btn.getAttribute('data-tab');
+          document.querySelectorAll('.tab[data-tab]').forEach(function (b) {
+            b.classList.toggle('active', b === btn);
+            b.setAttribute('aria-selected', b === btn ? 'true' : 'false');
+          });
+          document.querySelectorAll('.panel').forEach(function (p) { p.classList.remove('active'); });
+          var panel = document.getElementById('panel-' + tab);
+          if (panel) panel.classList.add('active');
+        });
+      });
+
+      // Product quantity buttons (event delegation)
+      document.getElementById('productList').addEventListener('click', function (e) {
+        var btn = e.target.closest('[data-action]');
+        if (!btn) return;
+        var id = btn.getAttribute('data-id');
+        var action = btn.getAttribute('data-action');
+        changeQty(id, action === 'inc' ? 1 : -1);
+      });
+
+      document.getElementById('waBtn').addEventListener('click', sendWhatsApp);
+      document.getElementById('clearBtn').addEventListener('click', clearCart);
+      document.getElementById('year').textContent = String(new Date().getFullYear());
+
+      renderProducts();
+      renderCart();
+    })();
+  </script>
+</body>
+</html>
