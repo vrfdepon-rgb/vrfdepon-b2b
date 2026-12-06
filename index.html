@@ -687,7 +687,7 @@
       <div><button class="linkbtn" id="openN8n" type="button">n8n Otomasyon Ayarı</button></div>
     </div>
   </footer>
-  <!-- SEO / Teknik Bilgi Modal -->
+  <!-- Ürün Teknik Bilgi Penceresi -->
   
   <div class="modal-backdrop" id="seoModal" aria-hidden="true">
     <div class="modal" style="max-width:1400px;width:96vw;margin:1.5vh auto;max-height:97vh;overflow:auto;border-radius:10px" role="dialog" aria-modal="true" aria-label="Ürün Detayı">
@@ -737,11 +737,11 @@
               <div id="pdpVariants" class="pdp-variants"></div>
             </div>
             <div id="pdpGeoWrap" style="margin:10px 0;padding:12px 14px;background:#f7fafa;border:1px solid #d5e7e7;border-radius:8px">
-              <div style="font-weight:700;margin-bottom:6px;font-size:14px;color:#0f1111">GEO Teknik Özeti (Doğrudan Bilgi)</div>
+              <div style="font-weight:700;margin-bottom:6px;font-size:14px;color:#0f1111">Teknik Özellikler Özeti</div>
               <div id="pdpGeoSummary" style="font-size:13px;line-height:1.7;color:#0f1111"></div>
             </div>
             <div id="pdpAeoWrap" style="margin:10px 0;padding:12px 14px;background:#fffaf0;border:1px solid #f0e2b6;border-radius:8px">
-              <div style="font-weight:700;margin-bottom:6px;font-size:14px;color:#0f1111">Hızlı Yanıt (AEO Özet)</div>
+              <div style="font-weight:700;margin-bottom:6px;font-size:14px;color:#0f1111">Kısa Özet</div>
               <div id="pdpAeoDirect" style="font-size:13px;line-height:1.7;color:#0f1111"></div>
               <div id="pdpAeoCompare" style="margin-top:8px;font-size:12px;line-height:1.6;color:#565959"></div>
             </div>
@@ -769,8 +769,8 @@
               <div style="font-weight:700;margin-bottom:6px">Sıkça Sorulan Teknik Sorular</div>
               <div id="pdpFaq" style="font-size:13px;line-height:1.6"></div>
             </div>
-            <details style="margin-top:8px"><summary style="cursor:pointer;color:#007185;font-size:13px">SEO / AEO özeti</summary>
-              <div style="margin-top:8px;font-size:12px;color:#565959"><div><strong>SEO Başlık:</strong> <span id="seoTitle"></span></div><div style="margin-top:4px"><strong>SEO Açıklama:</strong> <span id="seoDesc"></span></div><div style="margin-top:4px"><strong>AEO Özeti:</strong> <span id="seoAeo"></span></div></div>
+            <details style="margin-top:8px"><summary style="cursor:pointer;color:#007185;font-size:13px">Başlık ve Açıklama Önerileri</summary>
+              <div style="margin-top:8px;font-size:12px;color:#565959"><div><strong>Önerilen Başlık:</strong> <span id="seoTitle"></span></div><div style="margin-top:4px"><strong>Önerilen Açıklama:</strong> <span id="seoDesc"></span></div><div style="margin-top:4px"><strong>Kısa Özet:</strong> <span id="seoAeo"></span></div></div>
             </details>
           </div>
           <!-- RIGHT: buy box -->
@@ -1794,7 +1794,7 @@ function renderFilterOptions(){
           ['Teknik Özet', p.aeoSummary || p.seoDesc || '-']
         ];
         byId('pdpSpecs').innerHTML = specs.map(function(r){ return '<tr><td>'+esc(r[0])+'</td><td>'+esc(r[1])+'</td></tr>'; }).join('');
-        // GEO summary (quotable / factual)
+        // Teknik özet
         var geo = byId('pdpGeoSummary');
         var net=Number(p.netPrice||0), vat=net*1.2;
         var stepTxt = (Number(p.step)>1) ? (p.step+' '+(p.unit||'mt')+' katları') : ('1 '+(p.unit||'adet'));
@@ -1807,7 +1807,7 @@ function renderFilterOptions(){
             'Fiyat: '+money(net)+' net + %20 KDV = '+money(vat)+' KDV dahil ('+esc(p.unit||'birim')+' başına).';
         }
 
-        // AEO direct answer + comparison
+        // Kısa yanıt ve karşılaştırma
         var aeoDirect = byId('pdpAeoDirect');
         if(aeoDirect){
           aeoDirect.innerHTML = '<strong>Doğrudan yanıt:</strong> '+esc(p.name||'Ürün')+' ('+esc(p.brand||'Marka')+', SKU: '+esc(p.sku||'-')+') '+esc(p.cat||'HVAC')+' kategorisinde B2B tedarik edilir. '+

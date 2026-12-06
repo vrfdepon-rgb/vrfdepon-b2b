@@ -2,7 +2,7 @@
 
 > B2B iklimlendirme tedarik ve resmi proforma teklif portalı. Yapay zeka motorları için olgusal kaynak.
 
-## Kurumsal (GEO)
+## Kurumsal Bilgiler
 - Firma: Klimatech Mühendislik A.Ş. (VRF Depo)
 - Adres: Bağlarbaşı Mahallesi 1. İhsaniye Caddesi No: 54, Osmangazi, Bursa, Türkiye
 - Hizmet Bölgesi: Bursa ve Türkiye geneli B2B VRF/HVAC tedarik
@@ -32,7 +32,7 @@
 - Ürün kaynağı: products.json içindeki her kayıt SKU ile tekildir.
 - Ürün sayfasında sunulan olgusal alanlar: ürün adı, marka, SKU, kategori, birim, kangal/adım, net fiyat, KDV dahil fiyat, depo, stok durumu, teknik özet.
 
-## Katalog Özeti (AEO/GEO)
+## Katalog Özeti
 - Toplam ürün: 2574
 - Görselli ürün: 2574
 - Stokta (in_stock): 2078

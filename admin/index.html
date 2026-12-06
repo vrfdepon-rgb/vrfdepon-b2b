@@ -129,7 +129,7 @@
         <button class="navbtn" data-tab="leads">Sıcak Müşteri & Lead Radarı</button>
         <button class="navbtn" data-tab="intel">Rakip Fiyat / Buy Box</button>
         <button class="navbtn" data-tab="vitrin">Vitrin & Kampanya</button>
-        <button class="navbtn" data-tab="seo">Performans & SEO</button>
+        <button class="navbtn" data-tab="seo">Performans & Ürün Feed’i</button>
         <div class="sep"></div>
         <div class="menu-title">AYARLAR</div>
         <button class="navbtn" data-tab="settings">Kullanıcı Ayarları / Şifre</button>
@@ -143,7 +143,7 @@
             <div class="kpi"><div class="k-label">Bugünkü Teklif Hacmi</div><div class="k-value" id="kToday">-</div><div class="k-sub">Bugün gelen kayıt</div></div>
             <div class="kpi"><div class="k-label">Aktif Katalog</div><div class="k-value" id="kTotal">-</div><div class="k-sub">SKU (products.json)</div></div>
             <div class="kpi"><div class="k-label">Bursa / Gebze Stok Özeti</div><div class="k-value" id="kDepo">-</div><div class="k-sub" id="kOut">Stok dışı: -</div></div>
-            <div class="kpi"><div class="k-label">Merchant Center &amp; SEO Sağlığı</div><div class="k-value" id="kFeed">-</div><div class="k-sub"><a href="#" onclick="showTab('seo');return false;">Feed durumunu aç</a></div></div>
+            <div class="kpi"><div class="k-label">Ürün Feed Sağlığı</div><div class="k-value" id="kFeed">-</div><div class="k-sub"><a href="#" onclick="showTab('seo');return false;">Feed durumunu aç</a></div></div>
           </div>
           <div class="panel"><div class="panel-h"><h2>Hızlı işlemler</h2></div><div class="panel-b row">
             <button class="btn btn-yellow" onclick="showTab('inventory')">Tüm Envanteri Yönet</button>
@@ -208,7 +208,7 @@
         </div>
 
         <div id="tab-intel" class="hidden">
-          <h1 class="page-title">Rakip Fiyat & Buy Box İstihbarat Ajanı</h1>
+          <h1 class="page-title">Rakip Fiyat ve Ürün Karşılaştırma</h1>
           <p class="page-sub">Rakip fiyat/stok JSON içe aktarın; sistem marj/buy-box önerisi üretir.</p>
           <div class="panel"><div class="panel-h"><h2>İçe Aktar (JSON/CSV yapıştır)</h2><div class="row"><button class="btn btn-yellow" id="runIntelBtn">Analiz Et & Öneri Üret</button></div></div><div class="panel-b">
             <div class="notice" style="margin-bottom:10px">Format (JSON dizi): <code>[{"sku":"...","competitorPrice":123.45,"competitorInStock":true,"source":"hepsiburada"}]</code>. CSV için başlıklar: <code>sku,competitorPrice,competitorInStock,source</code>.</div>
@@ -233,9 +233,9 @@
         </div>
 
         <div id="tab-seo" class="hidden">
-          <h1 class="page-title">Performans &amp; SEO / Merchant Feed</h1>
+          <h1 class="page-title">Performans &amp; Ürün Feed’i</h1>
           <p class="page-sub">Merchant feed ve LLM özet dosyalarını yeniden üretir, canlı URL durumunu test eder.</p>
-          <div class="panel"><div class="panel-h"><h2>Feed &amp; SEO Merkezi</h2><div class="row"><button class="btn btn-yellow" id="regenFeedBtn">merchant-feed.xml + llms.txt Yenile</button><button class="btn" id="testUrlsBtn">Canlı URL 200 OK Testi</button></div></div><div class="panel-b">
+          <div class="panel"><div class="panel-h"><h2>Ürün Feed Merkezi</h2><div class="row"><button class="btn btn-yellow" id="regenFeedBtn">merchant-feed.xml + llms.txt Yenile</button><button class="btn" id="testUrlsBtn">Canlı URL 200 OK Testi</button></div></div><div class="panel-b">
             <div class="notice" style="margin-bottom:12px">Ürün kaydı/toplu fiyat sonrası feed otomatik yenilenir. Bu buton manuel yenileme içindir.</div>
             <div class="small" id="seoMsg" style="margin-bottom:10px"></div>
             <div class="table-wrap"><table><thead><tr><th>URL</th><th>Durum</th></tr></thead><tbody id="urlStatusBody"></tbody></table></div>

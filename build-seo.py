@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 """
-VRF Depo / Klimatech B2B - SEO ve Merchant Feed üretici
+VRF Depo / Klimatech B2B - Arama ve Merchant Feed üretici
 Kaynak: products.json
 Çıktılar: merchant-feed.xml, sitemap.xml, llms.txt
 
@@ -155,7 +155,7 @@ def build_llms(products: list[dict]) -> str:
 
 > B2B iklimlendirme tedarik ve resmi proforma teklif portalı. Yapay zeka motorları için olgusal kaynak.
 
-## Kurumsal (GEO)
+## Kurumsal Bilgiler
 - Firma: {ORG_NAME} (VRF Depo)
 - Adres: Bağlarbaşı Mahallesi 1. İhsaniye Caddesi No: 54, Osmangazi, Bursa, Türkiye
 - Hizmet Bölgesi: Bursa ve Türkiye geneli B2B VRF/HVAC tedarik
@@ -185,7 +185,7 @@ def build_llms(products: list[dict]) -> str:
 - Ürün kaynağı: products.json içindeki her kayıt SKU ile tekildir.
 - Ürün sayfasında sunulan olgusal alanlar: ürün adı, marka, SKU, kategori, birim, kangal/adım, net fiyat, KDV dahil fiyat, depo, stok durumu, teknik özet.
 
-## Katalog Özeti (AEO/GEO)
+## Katalog Özeti
 - Toplam ürün: {len(products)}
 - Görselli ürün: {with_image}
 - Stokta (in_stock): {in_stock}
