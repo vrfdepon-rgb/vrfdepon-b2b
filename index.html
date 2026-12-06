@@ -11,6 +11,7 @@
   <meta property="og:title" content="VRF Depo B2B | Klimatech Mühendislik A.Ş.">
   <meta property="og:description" content="B2B iklimlendirme tedarik ve resmi proforma teklif portalı. Net fiyat + %20 KDV, WhatsApp hızlı teklif.">
   <meta property="og:url" content="https://vrfdepon.com/">
+  <meta property="og:image" content="https://vrfdepon.com/favicon.ico">
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -1552,6 +1553,80 @@ function renderFilterOptions(){
       }
 
       function pdpScrollTop(){ var m=byId('seoModal'); if(m && m.scrollTo) m.scrollTo(0,0); var inner=m ? m.querySelector('.modal') : null; if(inner && inner.scrollTo) inner.scrollTo(0,0); try{ window.scrollTo(0,0);}catch(e){} }
+      var _baseSeo = null;
+      function captureBaseSeo(){
+        if(_baseSeo) return _baseSeo;
+        _baseSeo = {
+          title: document.title,
+          desc: (document.querySelector('meta[name="description"]')||{}).content || '',
+          canonical: (document.querySelector('link[rel="canonical"]')||{}).href || 'https://vrfdepon.com/',
+          ogTitle: (document.querySelector('meta[property="og:title"]')||{}).content || '',
+          ogDesc: (document.querySelector('meta[property="og:description"]')||{}).content || '',
+          ogUrl: (document.querySelector('meta[property="og:url"]')||{}).content || 'https://vrfdepon.com/',
+          ogImage: (document.querySelector('meta[property="og:image"]')||{}).content || ''
+        };
+        return _baseSeo;
+      }
+      function setMetaByName(name, content){
+        var el = document.querySelector('meta[name="'+name+'"]');
+        if(!el){ el=document.createElement('meta'); el.setAttribute('name',name); document.head.appendChild(el); }
+        el.setAttribute('content', content||'');
+      }
+      function setMetaByProp(prop, content){
+        var el = document.querySelector('meta[property="'+prop+'"]');
+        if(!el){ el=document.createElement('meta'); el.setAttribute('property',prop); document.head.appendChild(el); }
+        el.setAttribute('content', content||'');
+      }
+      function setCanonical(url){
+        var el = document.querySelector('link[rel="canonical"]');
+        if(!el){ el=document.createElement('link'); el.setAttribute('rel','canonical'); document.head.appendChild(el); }
+        el.setAttribute('href', url);
+      }
+      function absUrl(path){
+        if(!path) return 'https://vrfdepon.com/favicon.ico';
+        if(/^https?:\/\//i.test(path)) return path;
+        return 'https://vrfdepon.com/' + String(path).replace(/^\/+/, '');
+      }
+      function applyProductSeo(p){
+        captureBaseSeo();
+        var brand = p.brand || 'VRF Depo';
+        var name = p.name || 'Ürün';
+        var sku = p.sku || '';
+        var cat = p.cat || 'Ürün';
+        var unit = p.unit || '';
+        var stepTxt = (Number(p.step)>1) ? (p.step+' '+(unit||'mt')+' katları') : ('1 '+(unit||'adet'));
+        var title = name + ' | ' + brand + ' | ' + sku + ' | VRF Depon';
+        var desc = name + ' ('+brand+', SKU: '+sku+') için Bursa Depo çıkışlı B2B fiyat, '+stepTxt+', net + %20 KDV ve resmi proforma. Klimatech Mühendislik A.Ş. / VRF Depon.';
+        var url = 'https://vrfdepon.com/#urun/' + encodeURIComponent(sku);
+        var img = absUrl(p.image);
+        document.title = title;
+        setMetaByName('description', desc);
+        setCanonical(url);
+        setMetaByProp('og:type', 'product');
+        setMetaByProp('og:title', title);
+        setMetaByProp('og:description', desc);
+        setMetaByProp('og:url', url);
+        setMetaByProp('og:image', img);
+        setMetaByName('twitter:card', 'summary_large_image');
+        setMetaByName('twitter:title', title);
+        setMetaByName('twitter:description', desc);
+        setMetaByName('twitter:image', img);
+      }
+      function restoreBaseSeo(){
+        var b=captureBaseSeo();
+        document.title = b.title;
+        setMetaByName('description', b.desc);
+        setCanonical(b.canonical);
+        setMetaByProp('og:type', 'website');
+        setMetaByProp('og:title', b.ogTitle);
+        setMetaByProp('og:description', b.ogDesc);
+        setMetaByProp('og:url', b.ogUrl);
+        setMetaByProp('og:image', b.ogImage);
+        setMetaByName('twitter:card', 'summary_large_image');
+        setMetaByName('twitter:title', b.ogTitle);
+        setMetaByName('twitter:description', b.ogDesc);
+        setMetaByName('twitter:image', b.ogImage);
+      }
       function setPdpHash(sku){ try{ var h='#urun/'+encodeURIComponent(sku); if(location.hash!==h) history.replaceState(null,'',h); }catch(e){} }
       function clearPdpHash(){ try{ if(location.hash.indexOf('#urun/')===0) history.replaceState(null,'', location.pathname + location.search); }catch(e){} }
       function openSeoModal(sku){ openProductDetail(sku); }
@@ -1564,6 +1639,7 @@ function renderFilterOptions(){
         byId('seoModal').classList.add('show');
         document.body.style.overflow='hidden';
         if(!fromHash) setPdpHash(sku);
+        try{ applyProductSeo(p); }catch(e){}
         saveRecentSku(sku);
         renderRecentProducts();
         pdpScrollTop();
@@ -1590,6 +1666,7 @@ function renderFilterOptions(){
         document.body.style.overflow='';
         seoCurrentSku = ''; if(typeof window!=='undefined') window.seoCurrentSku = '';
         clearPdpHash();
+        try{ restoreBaseSeo(); }catch(e){}
         var bar=byId('stickyBuyBar'); if(bar) bar.classList.remove('show');
       }
 
@@ -1636,16 +1713,16 @@ function renderFilterOptions(){
         byId('pdpSpecs').innerHTML = specs.map(function(r){ return '<tr><td>'+esc(r[0])+'</td><td>'+esc(r[1])+'</td></tr>'; }).join('');
         // bullets
         var bullets = [
-          (p.brand||'Markalı') + ' ' + (p.cat||'ürün') + ' – profesyonel VRF/HVAC projeleri için B2B tedarik.',
-          'Sipariş adımı: ' + (Number(p.step)>1 ? (p.step+' '+(p.unit||'mt')+' katları') : ('1 '+(p.unit||'adet'))) + '. ' + (p.inStock ? 'Bursa depodan hızlı sevk.' : 'Termin/fiyat için teklif isteyin.'),
-          'Resmi proforma, %20 KDV dahil faturalandırma ve WhatsApp hızlı teklif desteği.'
+          (p.name||'Ürün') + ' ('+(p.brand||'Marka')+') – ' + (p.cat||'HVAC') + ' kategorisinde VRF/iklimlendirme projeleri için B2B tedarik (SKU: '+(p.sku||'-')+').',
+          'Sipariş adımı: ' + (Number(p.step)>1 ? (p.step+' '+(p.unit||'mt')+' katlarıyla sipariş edilir') : ('1 '+(p.unit||'adet')+' adım ile sipariş verilir')) + '. Depo: ' + (p.depot||'Bursa Depo') + '. ' + (p.inStock ? 'Stok durumu: stokta / hızlı sevk.' : 'Stok durumu: termin ve net fiyat için teklif isteyin.'),
+          'Klimatech Mühendislik A.Ş. güvencesiyle resmi proforma, net + %20 KDV faturalandırma ve 0532 680 90 80 WhatsApp hızlı teklif desteği.'
         ];
         byId('pdpBullets').innerHTML = bullets.map(function(b){ return '<li>'+esc(b)+'</li>'; }).join('');
         // FAQ
         var faqs = [
-          ['Bu ürün hangi uygulamada kullanılır?', (p.aeoSummary || (p.name + ' VRF/klima sistemlerinde kullanılan profesyonel bir bileşendir.'))],
-          ['Sipariş adımı ve minimum miktar nedir?', (Number(p.step)>1 ? ('Bu ürün '+p.step+' '+(p.unit||'mt')+' katlarıyla sipariş edilir (kangal/top mantığı).') : ('Minimum sipariş adımı 1 '+(p.unit||'adet')+'dir.'))],
-          ['Teklif ve termin nasıl alınır?', 'Ürünü sepete ekleyip PDF proforma indirebilir veya WhatsApp 0532 680 90 80 üzerinden anında net fiyat/termin alabilirsiniz.']
+          [(p.name||'Ürün') + ' nerede kullanılır?', (p.aeoSummary || ((p.name||'Ürün') + ', ' + (p.brand||'ilgili marka') + ' tarafından sunulan ve ' + (p.cat||'HVAC') + ' uygulamalarında kullanılan profesyonel bir bileşendir.'))],
+          ['Sipariş adımı ve paketleme nasıl?', (Number(p.step)>1 ? ((p.name||'Bu ürün') + ' için sipariş adımı '+p.step+' '+(p.unit||'mt')+' katlarıdır; sepete ekleme ve teklif hesabı bu adıma göre yapılır.') : ((p.name||'Bu ürün') + ' 1 '+(p.unit||'adet')+' adımıyla sipariş verilir.'))],
+          [p.sku + ' için fiyat ve termin nasıl alınır?', 'Ürünü sepete ekleyip PDF proforma alabilir veya WhatsApp 0532 680 90 80 üzerinden "SKU: '+(p.sku||'')+'" ile anında net fiyat/termin talep edebilirsiniz. Teslimat: '+(p.depot||'Bursa Depo')+' çıkışlı.']
         ];
         byId('pdpFaq').innerHTML = faqs.map(function(f){ return '<div style="margin-bottom:8px"><strong style="color:#0f1111">'+esc(f[0])+'</strong><div style="color:#565959;margin-top:2px">'+esc(f[1])+'</div></div>'; }).join('');
         try { injectFaqJsonLd(p); } catch(e){}
@@ -1885,7 +1962,8 @@ function renderFilterOptions(){
       }
 
       function pdpRecCard(x){
-        var img = x.image ? '<img src="'+esc(x.image)+'" alt="'+esc(x.name||'')+'" loading="lazy" onerror="this.style.display=\'none\'">' : '<div style="height:120px;display:flex;align-items:center;justify-content:center;color:#999;background:#fafafa;margin-bottom:8px">Görsel yok</div>';
+        var imgAlt2 = (x.name||'Ürün') + ' - ' + (x.brand||'VRF Depo') + ' - ' + (x.sku||'');
+        var img = x.image ? '<img src="'+esc(x.image)+'" alt="'+esc(imgAlt2)+'" title="'+esc(imgAlt2)+'" loading="lazy" onerror="this.style.display=\'none\'">' : '<div style="height:120px;display:flex;align-items:center;justify-content:center;color:#999;background:#fafafa;margin-bottom:8px">Görsel yok</div>';
         return '<div class="pdp-rec-card" data-seo="'+esc(x.sku)+'">' + img +
           '<div class="pdp-rec-name">'+esc(x.name||'')+'</div>' +
           '<div class="pdp-rec-price">'+money(x.netPrice)+'</div>' +
@@ -1989,19 +2067,51 @@ function renderFilterOptions(){
         if(added>0){ openCartDrawer(); closeSeoModal(); }
       }
       function injectFaqJsonLd(p){
-        var old = document.getElementById('jsonld-faq');
-        if(old) old.remove();
+        ['jsonld-faq','jsonld-product','jsonld-breadcrumb'].forEach(function(id){ var old=document.getElementById(id); if(old) old.remove(); });
         var si = (typeof stockInfo==='function') ? stockInfo(p) : {text:(p.depot||'Bursa Depo')};
+        var url = 'https://vrfdepon.com/#urun/' + encodeURIComponent(p.sku||'');
+        var img = absUrl(p.image);
+        var price = Number(p.netPrice||0);
+        var product = {
+          "@context":"https://schema.org",
+          "@type":"Product",
+          "name": p.name || '',
+          "sku": p.sku || '',
+          "brand": {"@type":"Brand","name": p.brand || 'VRF Depo'},
+          "category": p.cat || '',
+          "image": [img],
+          "description": p.aeoSummary || p.seoDesc || (p.name + ' - ' + (p.brand||'VRF Depo')),
+          "offers": {
+            "@type":"Offer",
+            "url": url,
+            "priceCurrency":"TRY",
+            "price": (price*1.2).toFixed(2),
+            "availability": p.inStock ? "https://schema.org/InStock" : "https://schema.org/OutOfStock",
+            "itemCondition":"https://schema.org/NewCondition",
+            "seller": {"@type":"Organization","name":"Klimatech Mühendislik A.Ş."}
+          }
+        };
+        var breadcrumb = {
+          "@context":"https://schema.org",
+          "@type":"BreadcrumbList",
+          "itemListElement":[
+            {"@type":"ListItem","position":1,"name":"Ana Sayfa","item":"https://vrfdepon.com/"},
+            {"@type":"ListItem","position":2,"name":p.cat||"Ürünler","item":"https://vrfdepon.com/"},
+            {"@type":"ListItem","position":3,"name":p.name||p.sku||"Ürün","item":url}
+          ]
+        };
         var faq = {
           "@context":"https://schema.org",
           "@type":"FAQPage",
           "mainEntity":[
-            {"@type":"Question","name": p.name + " nedir ve nerede kullanılır?","acceptedAnswer":{"@type":"Answer","text": (p.aeoSummary || (p.name + ' VRF/HVAC sistemlerinde kullanılan profesyonel bir bileşendir.'))}},
-            {"@type":"Question","name": p.name + " için fiyat teklifi nasıl alınır?","acceptedAnswer":{"@type":"Answer","text":"Ürünü sepete ekleyip VRF Depo üzerinden resmi PDF proforma indirebilir veya WhatsApp 0532 680 90 80 hattından anında teklif alabilirsiniz. Fiyatlar net + %20 KDV olarak gösterilir."}},
-            {"@type":"Question","name": p.name + " stok ve sevkiyat durumu nedir?","acceptedAnswer":{"@type":"Answer","text": (si.text + '. Bursa/Gebze depo çıkışlı sevkiyat ve Türkiye geneli teslimat için satış ekibinden termin teyidi alınır.')}}
+            {"@type":"Question","name": (p.name||'Ürün') + " nedir ve nerede kullanılır?","acceptedAnswer":{"@type":"Answer","text": (p.aeoSummary || ((p.name||'Ürün') + ' VRF/HVAC sistemlerinde kullanılan profesyonel bir bileşendir.'))}},
+            {"@type":"Question","name": (p.name||'Ürün') + " için fiyat teklifi nasıl alınır?","acceptedAnswer":{"@type":"Answer","text":"Ürünü sepete ekleyip VRF Depo üzerinden resmi PDF proforma indirebilir veya WhatsApp 0532 680 90 80 hattından anında teklif alabilirsiniz. Fiyatlar net + %20 KDV olarak gösterilir."}},
+            {"@type":"Question","name": (p.name||'Ürün') + " stok ve sevkiyat durumu nedir?","acceptedAnswer":{"@type":"Answer","text": (si.text + '. Bursa depodan Türkiye geneli sevkiyat için satış ekibinden termin teyidi alınır. Satıcı: Klimatech Mühendislik A.Ş.')}} 
           ]
         };
-        var el=document.createElement('script'); el.type='application/ld+json'; el.id='jsonld-faq'; el.textContent=JSON.stringify(faq); document.head.appendChild(el);
+        [{id:'jsonld-product',obj:product},{id:'jsonld-breadcrumb',obj:breadcrumb},{id:'jsonld-faq',obj:faq}].forEach(function(it){
+          var el=document.createElement('script'); el.type='application/ld+json'; el.id=it.id; el.textContent=JSON.stringify(it.obj); document.head.appendChild(el);
+        });
       }
       function openLeadModal(){
         var p = seoCurrentSku ? getProduct(seoCurrentSku) : null;
