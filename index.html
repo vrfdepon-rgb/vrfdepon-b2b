@@ -1779,14 +1779,18 @@ function renderFilterOptions(){
       function renderPdpThumbs(p){
         var box = byId('pdpThumbs'); if(!box) return;
         var imgs = [];
-        if(p.image) imgs.push(p.image);
-        PRODUCTS.filter(function(x){ return x.sku!==p.sku && x.image && x.cat===p.cat; }).slice(0,3).forEach(function(x){ if(imgs.indexOf(x.image)===-1) imgs.push(x.image); });
-        box.innerHTML = imgs.length ? imgs.map(function(src,i){ return '<img src="'+esc(src)+'" class="'+(i===0?'active':'')+'" data-pdpimg="'+esc(src)+'" alt="görsel">'; }).join('') : '';
+        // SADECE seçili ürünün kendi görselleri (başka ürün görseli karıştırma yok)
+        if(p && p.image) imgs.push(String(p.image));
+        if(p && Array.isArray(p.images)){
+          p.images.forEach(function(src){ if(src && imgs.indexOf(String(src))===-1) imgs.push(String(src)); });
+        }
+        imgs = imgs.filter(function(src, i){ return !!src && imgs.indexOf(src)===i; });
+        box.innerHTML = imgs.length ? imgs.map(function(src,i){ return '<img src="'+esc(src)+'" class="'+(i===0?'active':'')+'" data-pdpimg="'+esc(src)+'" alt="'+esc((p&&p.name)||'Ürün görseli')+'" loading="lazy" onerror="this.style.display=\'none\'">'; }).join('') : '';
         box.querySelectorAll('[data-pdpimg]').forEach(function(im){
           im.addEventListener('click', function(){
             box.querySelectorAll('img').forEach(function(x){x.classList.remove('active');});
             im.classList.add('active');
-            var main=byId('seoImg'); if(main){ main.src=im.getAttribute('data-pdpimg'); main.style.display='block'; }
+            var main=byId('seoImg'); if(main){ main.src=im.getAttribute('data-pdpimg'); main.style.display='block'; main.alt=(p&&p.name)||''; }
             setupPdpZoom();
           });
         });
