@@ -853,6 +853,8 @@
       }
       var activeQuickCat = '';
       var catalogLoadFailed = false;
+      var seoCurrentSku = ''; if(typeof window!=='undefined') window.seoCurrentSku = '';
+      if(typeof window !== 'undefined'){ window.seoCurrentSku = window.seoCurrentSku || ''; }
 var CATALOGS = [
         {brand:'Bosch Air Flux', file:'bosch-air-flux-vrf.pdf', desc:'VRF ve klima sistemleri katalog talebi.'},
         {brand:'Daikin', file:'daikin-vrv-katalog.pdf', desc:'VRV/VRF sistemleri ve ekipman katalogları.'},
@@ -1556,7 +1558,7 @@ function renderFilterOptions(){
 
       function openProductDetail(sku, fromHash){
         var p = getProduct(sku); if(!p) return;
-        seoCurrentSku = sku;
+        seoCurrentSku = sku || ''; if(typeof window!=='undefined') window.seoCurrentSku = seoCurrentSku;
         renderProductDetail(p);
         byId('seoModal').classList.add('show');
         document.body.style.overflow='hidden';
@@ -1585,7 +1587,7 @@ function renderFilterOptions(){
       function closeProductDetail(){
         byId('seoModal').classList.remove('show');
         document.body.style.overflow='';
-        seoCurrentSku='';
+        seoCurrentSku = ''; if(typeof window!=='undefined') window.seoCurrentSku = '';
         clearPdpHash();
         var bar=byId('stickyBuyBar'); if(bar) bar.classList.remove('show');
       }
@@ -2062,8 +2064,8 @@ function renderFilterOptions(){
         var sInc=byId('stickyQtyInc'); if(sInc) sInc.addEventListener('click', function(){ var p=getProduct(seoCurrentSku); if(!p) return; var step=Number(p.step||1); var inp=byId('stickyQty'); var v=(Number(inp.value)||step)+step; inp.value=v; var pq=byId('pdpQty'); if(pq) pq.value=v; });
         var sAdd=byId('stickyAddCart'); if(sAdd) sAdd.addEventListener('click', function(){ var p=getProduct(seoCurrentSku); if(!p) return; var step=Number(p.step||1); var q=Math.max(step, Math.round((Number(byId('stickyQty').value)||step)/step)*step); var cur=Number(cart[p.sku]||0); setQty(p.sku, cur+q); openCartDrawer(); });
         var copyCartBtn = byId('copyCartBtn'); if(copyCartBtn) copyCartBtn.addEventListener('click', copyCartLink);
-        window.addEventListener('hashchange', function(){ if(location.hash.indexOf('#urun/')===0 || location.hash.indexOf('#sepet=')===0) handleHashRoute(); else if(seoCurrentSku) { byId('seoModal').classList.remove('show'); document.body.style.overflow=''; seoCurrentSku=''; var bar=byId('stickyBuyBar'); if(bar) bar.classList.remove('show'); } });
-        var leadTop = byId('openLeadModalTop'); if(leadTop) leadTop.addEventListener('click', function(){ seoCurrentSku=''; openLeadModal(); });
+        window.addEventListener('hashchange', function(){ if(location.hash.indexOf('#urun/')===0 || location.hash.indexOf('#sepet=')===0) handleHashRoute(); else if(seoCurrentSku) { byId('seoModal').classList.remove('show'); document.body.style.overflow=''; seoCurrentSku = ''; if(typeof window!=='undefined') window.seoCurrentSku = ''; var bar=byId('stickyBuyBar'); if(bar) bar.classList.remove('show'); } });
+        var leadTop = byId('openLeadModalTop'); if(leadTop) leadTop.addEventListener('click', function(){ seoCurrentSku = ''; if(typeof window!=='undefined') window.seoCurrentSku = ''; openLeadModal(); });
         byId('searchInput').addEventListener('keydown', function(e){ if(e.key==='Enter'){ e.preventDefault(); shownCount=PAGE_SIZE; renderProducts(false); } });
         byId('searchInput').addEventListener('input', function(){ shownCount=PAGE_SIZE; renderProducts(false); renderSearchSuggest(); });
         byId('searchCategory').addEventListener('change', function(){ shownCount=PAGE_SIZE; renderProducts(false); });
