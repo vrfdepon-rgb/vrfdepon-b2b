@@ -205,6 +205,8 @@
     .hc-item{background:#f7fafa;border:1px solid #edf2f1;border-radius:4px;padding:10px;min-height:96px;display:flex;flex-direction:column;justify-content:flex-end;cursor:pointer}
     .hc-item:hover{border-color:#bfd3cc}
     .hc-ico{font-size:26px;margin-bottom:auto;color:#2d5a4f}
+.hc-thumb{height:72px;display:flex;align-items:center;justify-content:center;margin-bottom:8px;overflow:hidden;border-radius:4px;background:#fff}
+.hc-thumb img{max-width:100%;max-height:72px;object-fit:contain;display:block}
     .hc-name{font-size:12px;color:#0f1111;line-height:1.3}
     .hc-link{color:#007185;font-size:13px;font-weight:600;text-decoration:none;cursor:pointer;background:none;border:0;padding:0}
     .hc-link:hover{color:#c7511f;text-decoration:underline}
@@ -1336,7 +1338,7 @@ function renderFilterOptions(){
       }
 
       function loadProducts(){
-        return fetch('./products.json', {cache:'no-store'})
+        return fetch('./products.json?v=20261206', {cache:'no-store'})
           .then(function(res){ if(!res.ok) throw new Error('HTTP '+res.status); return res.json(); })
           .then(function(data){
             if(!Array.isArray(data)) throw new Error('products.json formatı hatalı');
@@ -1585,7 +1587,7 @@ var fbtSkus = [];
 
       async function loadVitrinConfig(){
         try{
-          var res = await fetch('./vitrin-config.json', {cache:'no-store'});
+          var res = await fetch('./vitrin-config.json?v=20261206', {cache:'no-store'});
           if(!res.ok) return;
           var cfg = await res.json();
           if(!cfg) return;
@@ -1613,7 +1615,9 @@ var fbtSkus = [];
                 return '<div class="hc">' +
                   '<h3>'+esc(c.title||'')+'</h3>' +
                   '<div class="hc-grid">' + items.slice(0,4).map(function(it){
-                    return '<div class="hc-item" data-qcat="'+esc(it.q||c.action||'vrf')+'"><div class="hc-ico">'+esc(it.icon||'•')+'</div><div class="hc-name">'+esc(it.name||'')+'</div></div>';
+                      var img = it.image ? '<img src="'+esc(it.image)+'" alt="'+esc(it.name||'')+'" loading="lazy" onerror="this.style.display=\'none\';this.nextElementSibling.style.display=\'flex\'">' : '';
+                    var icon = '<div class="hc-ico"'+(it.image?' style="display:none"':'')+'>'+esc(it.icon||'•')+'</div>';
+                    return '<div class="hc-item" data-qcat="'+esc(it.q||c.action||'vrf')+'"><div class="hc-thumb">'+img+icon+'</div><div class="hc-name">'+esc(it.name||'')+'</div></div>';
                   }).join('') + '</div>' +
                   '<button class="hc-link" type="button" data-qcat="'+esc(c.action||'vrf')+'">Tümünü keşfet</button>' +
                 '</div>';

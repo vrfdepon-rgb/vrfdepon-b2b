@@ -33,22 +33,26 @@
         {
           "icon": "❄",
           "name": "VRF Dış Ünite / Sistem",
-          "q": "vrf"
+          "q": "vrf",
+          "image": "urun-gorsel/fujitherm-asal-yeni-seri-d-nite-asal-yeni-seri.jpg"
         },
         {
           "icon": "🏢",
           "name": "Ticari Klima Çözümleri",
-          "q": "vrf"
+          "q": "vrf",
+          "image": "urun-gorsel/fujitherm-d-nite-fuji-dis-unite.jpg"
         },
         {
           "icon": "⚙",
           "name": "Otomasyon & Vana",
-          "q": "otomasyon"
+          "q": "otomasyon",
+          "image": "urun-gorsel/danfoss-088u0760-10-agizli-yerden-isitmali-manifold-seti-44857.jpg"
         },
         {
           "icon": "🧰",
           "name": "Servis Ekipmanı",
-          "q": "servis"
+          "q": "servis",
+          "image": "urun-gorsel/wipcool-2f5r_min.jpeg.jpg"
         }
       ]
     },
@@ -59,22 +63,26 @@
         {
           "icon": "◯",
           "name": "Sarkuysan Kangal",
-          "q": "bakir"
+          "q": "bakir",
+          "image": "urun-gorsel/bakir.jpg"
         },
         {
           "icon": "◯",
           "name": "Anadolu Bakır Kangal",
-          "q": "bakir"
+          "q": "bakir",
+          "image": "urun-gorsel/adsiz-tasarim-19.png"
         },
         {
           "icon": "▭",
           "name": "Boy Boru (Metre)",
-          "q": "bakir"
+          "q": "bakir",
+          "image": "urun-gorsel/bakir-1.jpg"
         },
         {
           "icon": "⟲",
           "name": "Çiftli İzole Boru",
-          "q": "bakir"
+          "q": "bakir",
+          "image": "urun-gorsel/ba4c0232-14d2-4517-bddd-101d18361442.jpg"
         }
       ]
     },
@@ -85,22 +93,26 @@
         {
           "icon": "🧪",
           "name": "R410A",
-          "q": "gaz"
+          "q": "gaz",
+          "image": "urun-gorsel/adsiz-tasarim-22.png"
         },
         {
           "icon": "🧪",
           "name": "R32",
-          "q": "gaz"
+          "q": "gaz",
+          "image": "urun-gorsel/adsiz-tasarim-14.png"
         },
         {
           "icon": "🧪",
           "name": "R134a / Diğer",
-          "q": "gaz"
+          "q": "gaz",
+          "image": "urun-gorsel/adsiz-tasarim-16.png"
         },
         {
           "icon": "📦",
           "name": "Totchem Stok",
-          "q": "gaz"
+          "q": "gaz",
+          "image": "urun-gorsel/basliksiz-1_min-6.jpg"
         }
       ]
     },
@@ -111,22 +123,26 @@
         {
           "icon": "🔧",
           "name": "Vakum Pompası",
-          "q": "servis"
+          "q": "servis",
+          "image": "urun-gorsel/vp633-front-300dpi.png"
         },
         {
           "icon": "📏",
           "name": "Testo Ölçüm",
-          "q": "servis"
+          "q": "servis",
+          "image": "urun-gorsel/0564-5571-557s-smart-vacuum-kit-international-2000x1500-1.webp"
         },
         {
           "icon": "🛠",
           "name": "Wipcool / Black Diamond",
-          "q": "servis"
+          "q": "servis",
+          "image": "urun-gorsel/23433-ss-black-diamond-90cm-5-16-r410-sarj-hortumu-akis-vanali-safe-seal.jpg"
         },
         {
           "icon": "💧",
           "name": "Drenaj Pompası",
-          "q": "servis"
+          "q": "servis",
+          "image": "urun-gorsel/5778fd26-a470-4a95-a460-3e8bb1da0433.jpg"
         }
       ]
     }
