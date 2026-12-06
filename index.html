@@ -306,8 +306,9 @@
     @media(max-width:800px){.pdp-grid{grid-template-columns:1fr;}}
     .pdp-img-wrap{position:relative;border:1px solid #eee;border-radius:8px;background:#fff;min-height:320px;display:flex;align-items:center;justify-content:center;overflow:hidden;cursor:crosshair}
     .pdp-main-img{max-width:100%;max-height:420px;object-fit:contain;display:block}
-    .pdp-lens{display:none;position:absolute;border:1px solid #aaa;background:rgba(255,255,255,.25);width:140px;height:140px;pointer-events:none}
-    .pdp-zoom-result{display:none;position:absolute;left:calc(100% + 16px);top:0;width:420px;height:420px;border:1px solid #d5d9d9;background-repeat:no-repeat;background-color:#fff;z-index:30;box-shadow:0 4px 16px rgba(0,0,0,.15);border-radius:6px}
+    .pdp-lens{display:none;position:absolute;border:1px solid #9aa7b2;background:rgba(255,255,255,.28);box-shadow:0 0 0 1px rgba(0,0,0,.08) inset;width:140px;height:140px;pointer-events:none}
+    .pdp-zoom-result{display:none;position:absolute;left:calc(100% + 16px);top:0;width:420px;height:420px;border:1px solid #d5d9d9;background-repeat:no-repeat;background-color:#fff;z-index:30;box-shadow:0 8px 24px rgba(0,0,0,.16);border-radius:8px;image-rendering:-webkit-optimize-contrast;image-rendering:crisp-edges;backface-visibility:hidden;transform:translateZ(0)}
+    .pdp-zoom-result.is-empty{display:none !important}
     .pdp-left{position:relative}
     .pdp-thumbs{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
     .pdp-thumbs img{width:56px;height:56px;object-fit:contain;border:1px solid #d5d9d9;border-radius:4px;cursor:pointer;background:#fff}
@@ -1795,28 +1796,65 @@ function renderFilterOptions(){
         var wrap = byId('pdpImgWrap'); var img = byId('seoImg'); var lens = byId('pdpLens'); var result = byId('pdpZoomResult');
         if(!wrap||!img||!lens||!result) return;
         lens.style.display='none'; result.style.display='none';
-        result.style.backgroundImage = "url('"+(img.src||'')+"')";
+        result.classList && result.classList.remove('is-empty');
+        if(!img.getAttribute('src') || img.style.display==='none'){
+          result.style.backgroundImage='none';
+          result.classList && result.classList.add('is-empty');
+          wrap.onmousemove=null; wrap.onmouseleave=null; return;
+        }
+        result.style.backgroundImage = "url('"+(img.currentSrc||img.src||'')+"')";
+        function getScale(rect){
+          var nw = img.naturalWidth || 0;
+          var nh = img.naturalHeight || 0;
+          if(!nw || !nh || !rect.width) return 1.25;
+          // keep zoom crisp: do not upscale tiny images too much
+          var maxByW = nw / rect.width;
+          var maxByH = nh / rect.height;
+          var naturalMax = Math.min(maxByW, maxByH);
+          var scale = Math.min(2.2, Math.max(1.25, Math.min(naturalMax, 2.2)));
+          if(naturalMax < 1.35) scale = Math.max(1.1, naturalMax); // very small image: avoid blur
+          return scale;
+        }
+        function placeResult(){
+          // keep preview on right when possible; if not enough space, shrink
+          var spaceRight = window.innerWidth - wrap.getBoundingClientRect().right - 24;
+          if(spaceRight < 280){ result.style.display='none'; result.classList && result.classList.add('is-empty'); return false; }
+          var size = Math.max(280, Math.min(420, Math.floor(spaceRight - 10)));
+          result.style.width = size + 'px';
+          result.style.height = size + 'px';
+          result.style.left = (wrap.offsetWidth + 16) + 'px';
+          result.style.top = '0px';
+          result.classList && result.classList.remove('is-empty');
+          return true;
+        }
         function move(e){
           if(window.innerWidth <= 800) return;
           if(!img.src || img.style.display==='none') return;
+          if(!img.naturalWidth || !img.naturalHeight){ lens.style.display='none'; result.style.display='none'; return; }
+          if(!placeResult()) { lens.style.display='none'; return; }
           var rect = img.getBoundingClientRect();
           var x = (e.clientX - rect.left); var y = (e.clientY - rect.top);
           if(x<0||y<0||x>rect.width||y>rect.height){ lens.style.display='none'; result.style.display='none'; return; }
-          var lw = lens.offsetWidth||140, lh=lens.offsetHeight||140;
+          var scale = getScale(rect);
+          var lw = Math.max(80, Math.min(180, result.offsetWidth / scale));
+          var lh = Math.max(80, Math.min(180, result.offsetHeight / scale));
+          lens.style.width = lw + 'px';
+          lens.style.height = lh + 'px';
           var lx = x - lw/2, ly = y - lh/2;
           lx = Math.max(0, Math.min(lx, rect.width-lw));
           ly = Math.max(0, Math.min(ly, rect.height-lh));
           lens.style.left = (img.offsetLeft + lx) + 'px';
           lens.style.top = (img.offsetTop + ly) + 'px';
           lens.style.display='block'; result.style.display='block';
-          var cx = result.offsetWidth / lw;
-          var cy = result.offsetHeight / lh;
-          result.style.backgroundSize = (rect.width * cx) + 'px ' + (rect.height * cy) + 'px';
-          result.style.backgroundPosition = '-' + (lx * cx) + 'px -' + (ly * cy) + 'px';
+          result.style.backgroundImage = "url('"+(img.currentSrc||img.src||'')+"')";
+          result.style.backgroundSize = (rect.width * scale) + 'px ' + (rect.height * scale) + 'px';
+          result.style.backgroundPosition = '-' + (lx * scale) + 'px -' + (ly * scale) + 'px';
         }
         wrap.onmousemove = move;
         wrap.onmouseleave = function(){ lens.style.display='none'; result.style.display='none'; };
-        img.onclick = function(){ if(window.innerWidth<=800 && img.src){ window.open(img.src,'_blank'); } };
+        img.onclick = function(){ if(window.innerWidth<=800 && (img.currentSrc||img.src)){ window.open((img.currentSrc||img.src),'_blank','noopener'); } };
+        // refresh when image loads (naturalWidth becomes available)
+        img.onload = function(){ result.style.backgroundImage = "url('"+(img.currentSrc||img.src||'')+"')"; };
       }
 
       function renderCompare(p){
