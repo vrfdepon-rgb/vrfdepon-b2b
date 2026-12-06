@@ -108,6 +108,30 @@
     .qty{min-width:54px;text-align:center;font-weight:700;font-size:13px}
     .addbtn{background:#ffd814;color:#111;border:1px solid #fcd200;border-radius:20px;padding:9px 14px;font-weight:700;cursor:pointer}
     .addbtn:hover{background:#f7ca00}
+    
+    .quick-cats{display:flex;flex-direction:column;gap:6px}
+    .qcat{display:flex;justify-content:space-between;gap:8px;align-items:center;width:100%;text-align:left;background:#f8faf9;border:1px solid #e1e9e7;color:#223533;padding:9px 10px;border-radius:9px;cursor:pointer;font-size:13px}
+    .qcat:hover{background:#eef5f2;border-color:#bfd3cc}
+    .qcat.active{background:#232f3e;color:#fff;border-color:#232f3e}
+    .qcat small{opacity:.8;font-size:11px}
+    .buyagain{background:#fff;border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow);padding:14px 16px;margin-bottom:14px}
+    .buyagain-h{display:flex;justify-content:space-between;gap:10px;align-items:flex-end;flex-wrap:wrap;margin-bottom:10px}
+    .buyagain-h h3{margin:0;color:var(--brand2);font-size:18px}
+    .buyagain-row{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+    @media (max-width:1200px){.buyagain-row{grid-template-columns:repeat(2,minmax(0,1fr))}}
+    @media (max-width:700px){.buyagain-row{grid-template-columns:1fr}}
+    .ba-card{border:1px solid #e3eae8;border-radius:12px;padding:12px;background:#fbfdfc;display:flex;flex-direction:column;gap:6px}
+    .ba-name{font-size:13px;font-weight:700;color:#1f2f2d;line-height:1.35;min-height:36px}
+    .ba-meta{font-size:12px;color:var(--muted)}
+    .ba-price{font-size:16px;font-weight:800;color:#B12704}
+    .ba-actions{margin-top:auto;display:flex;gap:8px;align-items:center;justify-content:space-between}
+    .ba-add{background:#ffd814;color:#111;border:1px solid #fcd200;border-radius:20px;padding:8px 12px;font-weight:700;cursor:pointer;font-size:12px}
+    .ba-add:hover{background:#f7ca00}
+    .tier{margin-top:6px;border:1px solid #eef2f1;border-radius:8px;overflow:hidden;font-size:11px}
+    .tier-row{display:flex;justify-content:space-between;gap:8px;padding:4px 8px;border-bottom:1px solid #eef2f1}
+    .tier-row:last-child{border-bottom:0}
+    .tier-row.best{background:#f7fbf8;color:#1f6a54;font-weight:700}
+    .b2b-badge{display:inline-block;background:#e8f3ee;color:#1f5a4a;border:1px solid #cfe2d9;border-radius:999px;padding:2px 8px;font-size:11px;font-weight:700}
     .loadmore-wrap{display:flex;justify-content:center;margin:18px 0 0}
     .btn-more{background:#fff;border:1px solid #bfd3cc;color:var(--brand2);padding:12px 20px;border-radius:10px;font-weight:700;cursor:pointer}
     .sticky{position:sticky;top:92px}
@@ -207,9 +231,10 @@
       <div id="view-urunler" class="view active">
         <div class="layout">
           <aside class="panel">
-            <div class="panel-h"><h2>Akıllı Filtre</h2></div>
+            <div class="panel-h"><h2>Amazon B2B Kategori & Filtre</h2></div>
             <div class="panel-b">
-              <div class="filter-group"><h4>Kategori</h4><div id="filterCategory"></div></div>
+              <div class="filter-group"><h4>Hızlı Kategori Ağacı</h4><div id="quickCats" class="quick-cats"></div></div>
+              <div class="filter-group"><h4>Kategori (Katalog)</h4><div id="filterCategory"></div></div>
               <div class="filter-group"><h4>Marka</h4><div id="filterBrand" style="max-height:260px;overflow:auto;padding-right:4px"></div></div>
               <div class="filter-group">
                 <h4>Ürün Tipi</h4>
@@ -228,6 +253,16 @@
           </aside>
 
           <section>
+            <div class="buyagain">
+              <div class="buyagain-h">
+                <div>
+                  <h3>Sık Sipariş Edilenler / Tekrar Sipariş Ver</h3>
+                  <div class="small">Usta ve bayilerin hızlı aldığı sarf malzemeleri — tek tıkla teklif sepetine ekleyin.</div>
+                </div>
+                <span class="b2b-badge">B2B Hızlı Liste</span>
+              </div>
+              <div id="buyAgainRow" class="buyagain-row"></div>
+            </div>
             <div class="results-head">
               <div>
                 <h2 style="margin:0;color:var(--brand2);font-size:24px">Ürünler</h2>
@@ -248,7 +283,7 @@
           </section>
 
           <aside class="panel sticky">
-            <div class="panel-h"><h3>Teklif Sepeti (B2B)</h3><div class="small" id="cartCount">0 kalem</div></div>
+            <div class="panel-h"><h3>Sipariş / Proforma Teklif Özeti</h3><div class="small" id="cartCount">0 kalem</div><div class="small" style="color:#1f6a54;font-weight:700">İşletme fiyatı + çoklu alım avantajı</div></div>
             <div class="panel-b">
               <div id="cartArea"></div>
               <div class="totals">
@@ -265,10 +300,10 @@
               </div>
               <div class="actions">
                 <button class="btn btn-pdf" id="pdfBtn" type="button">Resmi PDF Proforma Çıktısı Al</button>
-                <button class="btn btn-wa" id="waBtn" type="button">WhatsApp ile Teklif Gönder</button>
+                <button class="btn btn-wa" id="waBtn" type="button">WhatsApp ile Teklif Gönder (0532 680 90 80)</button>
                 <button class="btn btn-ghost" id="clearBtn" type="button">Sepeti Temizle</button>
               </div>
-              <div class="legal">Proforma bilgilendirme amaçlıdır; stok, termin ve nihai teyit satış onayı ile kesinleşir. Fiyatlar KDV hariç net fiyatlardır.</div>
+              <div class="legal">Proforma bilgilendirme amaçlıdır; stok, termin ve nihai teyit satış onayı ile kesinleşir. Fiyatlar KDV hariç net fiyatlardır. Çoklu alım/proje iskontosu teklif teyidinde netleştirilir.</div>
             </div>
           </aside>
         </div>
@@ -354,7 +389,16 @@
         {sku:'bd-drain',brand:'Black Diamond',name:'Drenaj Pompası (Max 20L/h)',cat:'Klima Ekipmanı',unit:'adet',step:1,netPrice:2450.00,depot:'Stokta'}
       ];
 
-      var CATALOGS = [
+            var QUICK_CATS = [
+        {id:'vrf', label:'VRF Sistemleri', note:'Klima / VRF ekipmanları', q:'vrf klima', brands:[], cats:['Klima Ekipmanı']},
+        {id:'bakir', label:'Bakır Boru', note:'Sarkuysan / Anadolu Bakır', q:'bakır boru', brands:['Sarkuysan','Anadolu Bakır'], cats:['Bakır Boru']},
+        {id:'gaz', label:'Soğutucu Gazlar', note:'Totchem R410A / R32', q:'R410A R32 gaz', brands:['Totchem'], cats:[]},
+        {id:'servis', label:'Servis & Ölçüm Cihazları', note:'Testo / Wipcool / Black Diamond', q:'', brands:['Testo','Wipcool','Black Diamond','Value'], cats:['Servis Ekipmanı']},
+        {id:'otomasyon', label:'Otomasyon & Vana', note:'Danfoss / Siemens', q:'', brands:['Danfoss','Siemens'], cats:['Kontrol & Otomasyon']},
+        {id:'yerden', label:'Yerden Isıtma', note:'Fraenkische', q:'yerden ısıtma', brands:['Fraenkische'], cats:[]}
+      ];
+      var activeQuickCat = '';
+var CATALOGS = [
         {brand:'Bosch Air Flux', file:'bosch-air-flux-vrf.pdf', desc:'VRF ve klima sistemleri katalog talebi.'},
         {brand:'Daikin', file:'daikin-vrv-katalog.pdf', desc:'VRV/VRF sistemleri ve ekipman katalogları.'},
         {brand:'Mitsubishi Electric', file:'mitsubishi-electric-vrf.pdf', desc:'VRF ve klima ürün grubu katalogları.'},
@@ -405,7 +449,19 @@
         if(isMeter(p)) return '1 mt artar/azalır';
         return '1 adet artar/azalır';
       }
-      function stockKind(p){
+      
+      function tierHtml(p){
+        var base = Number(p.netPrice)||0;
+        if(base <= 0) return '<div class="tier"><div class="tier-row"><span>Fiyat için teklif isteyin</span><span>WhatsApp</span></div></div>';
+        var d3 = base * 0.97;
+        var d7 = base * 0.93;
+        return '<div class="tier">' +
+          '<div class="tier-row"><span>1+ '+esc(p.unit)+' (Liste Net)</span><span>'+money(base)+'</span></div>' +
+          '<div class="tier-row"><span>Çoklu Alım (%3 proje)</span><span>'+money(d3)+'</span></div>' +
+          '<div class="tier-row best"><span>Toplu/Proje (%7 iskonto)</span><span>'+money(d7)+'</span></div>' +
+        '</div>';
+      }
+function stockKind(p){
         var d = lower(p.depot);
         if(!d) return 'ask';
         if(d.indexOf('stokta')>-1 || d.indexOf('var')>-1 || d.indexOf('hızlı')>-1 || d.indexOf('hizli')>-1) return 'in';
@@ -506,7 +562,80 @@
         return Array.from(new Set(arr.filter(Boolean))).sort(function(a,b){return a.localeCompare(b,'tr');});
       }
 
-      function renderFilterOptions(){
+      
+      function renderQuickCats(){
+        var el = byId('quickCats');
+        if(!el) return;
+        el.innerHTML = QUICK_CATS.map(function(c){
+          var on = activeQuickCat === c.id;
+          return '<button type="button" class="qcat'+(on?' active':'')+'" data-qcat="'+esc(c.id)+'"><span>'+esc(c.label)+'</span><small>'+esc(c.note)+'</small></button>';
+        }).join('') + '<button type="button" class="qcat'+(activeQuickCat===''?' active':'')+'" data-qcat=""><span>Tüm Ürünler</span><small>Filtreyi temizle</small></button>';
+      }
+
+      function applyQuickCat(id){
+        activeQuickCat = id || '';
+        var c = QUICK_CATS.find(function(x){return x.id===id;});
+        // reset filters first
+        byId('searchInput').value = '';
+        byId('searchCategory').value = 'all';
+        byId('minPrice').value=''; byId('maxPrice').value='';
+        Array.prototype.slice.call(document.querySelectorAll('input[name="fcat"],input[name="fbrand"],input[name="kind"]')).forEach(function(i){ i.checked=false; });
+        var all=document.querySelector('input[name="stock"][value="all"]'); if(all) all.checked=true;
+        if(c){
+          if(c.q) byId('searchInput').value = c.q;
+          // apply brand/category checks if available
+          if(c.brands && c.brands.length){
+            Array.prototype.slice.call(document.querySelectorAll('input[name="fbrand"]')).forEach(function(i){ if(c.brands.indexOf(i.value)!==-1) i.checked=true; });
+          }
+          if(c.cats && c.cats.length){
+            Array.prototype.slice.call(document.querySelectorAll('input[name="fcat"]')).forEach(function(i){ if(c.cats.indexOf(i.value)!==-1) i.checked=true; });
+          }
+        }
+        renderQuickCats();
+        renderProducts(true);
+      }
+
+      function findBuyAgainProducts(){
+        var picks = [
+          {label:'R410A Gaz (Totchem)', keys:['r410a','totchem'], brand:'Totchem'},
+          {label:'1/4"-3/8" Kangal Bakır Boru', keys:['1/4','3/8','bakır','boru'], brand:'Sarkuysan'},
+          {label:'Drenaj Pompası', keys:['drenaj','pompa'], brand:''},
+          {label:'Vakum Pompası', keys:['vakum','pompa'], brand:'Wipcool'}
+        ];
+        return picks.map(function(pick){
+          var found = PRODUCTS.find(function(pr){
+            var hay = lower(pr.name+' '+pr.brand+' '+pr.cat);
+            var ok = pick.keys.every(function(k){ return hay.indexOf(lower(k))!==-1; });
+            if(pick.brand) ok = ok && lower(pr.brand).indexOf(lower(pick.brand))!==-1;
+            return ok && (Number(pr.netPrice)||0) > 0;
+          }) || PRODUCTS.find(function(pr){
+            var hay = lower(pr.name+' '+pr.brand+' '+pr.cat);
+            return pick.keys.every(function(k){ return hay.indexOf(lower(k))!==-1; });
+          });
+          return {pick:pick, product:found};
+        }).filter(function(x){ return !!x.product; });
+      }
+
+      function renderBuyAgain(){
+        var el = byId('buyAgainRow');
+        if(!el) return;
+        var items = findBuyAgainProducts();
+        if(items.length===0){
+          el.innerHTML = '<div class="ba-card"><div class="ba-name">Sık sipariş edilen ürünler yükleniyor...</div><div class="ba-meta">Katalog yüklendiğinde burada görünecek.</div></div>';
+          return;
+        }
+        el.innerHTML = items.map(function(x){
+          var p=x.product; var qty = Number(cart[p.sku]||0);
+          return '<div class="ba-card">' +
+            '<div class="ba-meta">'+esc(p.brand)+'</div>' +
+            '<div class="ba-name">'+esc(p.name)+'</div>' +
+            '<div class="ba-meta">'+esc(stepText(p))+'</div>' +
+            '<div class="ba-price">'+money(p.netPrice)+' <span style="font-size:12px;color:#565959;font-weight:500">/ '+esc(p.unit)+' net</span></div>' +
+            '<div class="ba-actions"><span class="small">'+(qty>0?('Sepette: '+num(qty)+' '+esc(p.unit)):'Hızlı ekle')+'</span><button class="ba-add" type="button" data-action="add" data-sku="'+esc(p.sku)+'">'+(qty>0?'+'+p.step+' ekle':'Teklif Sepetine Ekle')+'</button></div>' +
+          '</div>';
+        }).join('');
+      }
+function renderFilterOptions(){
         var cats = uniqueSorted(PRODUCTS.map(function(p){return p.cat;}));
         var brands = uniqueSorted(PRODUCTS.map(function(p){return p.brand;}));
         var sel = byId('searchCategory');
@@ -565,6 +694,7 @@
               '<div class="p-price">' +
                 '<div style="font-size:11px;color:#565959;margin-bottom:2px">İşletme fiyatı (KDV hariç)</div><div class="p-net">'+money(p.netPrice)+' <span>/ '+esc(p.unit)+'</span></div>' +
                 '<div class="p-vat">KDV dahil: '+money(p.netPrice*1.2)+' / '+esc(p.unit)+'</div>' +
+                tierHtml(p) +
               '</div>' +
               '<div class="p-actions">' +
                 '<div class="qtybox">' +
@@ -588,6 +718,7 @@
       }
 
       function renderCart(){
+        try{ renderBuyAgain(); }catch(e){}
         var items = cartItems();
         var t = totals();
         byId('cartCount').textContent = t.count + ' kalem';
@@ -905,6 +1036,8 @@
 
       function bindEvents(){
         document.addEventListener('click', function(e){
+        var qcat = e.target.closest('[data-qcat]');
+        if(qcat){ applyQuickCat(qcat.getAttribute('data-qcat') || ''); return; }
           var btn = e.target.closest('[data-action]');
           if(btn){
             var action = btn.getAttribute('data-action');
@@ -952,11 +1085,13 @@
       function init(){
         bindEvents();
         renderCatalogs();
+        renderQuickCats();
         applyUrlParams();
         loadProducts().then(function(){
           renderFilterOptions();
           // if URL sku is set, make sure matching sku is highlighted even if filters would hide? we use search prefill
           renderProducts(true);
+          renderBuyAgain();
           renderCart();
           // if highlight sku exists but not in top results, scroll to it after render
           if(highlightSku){
