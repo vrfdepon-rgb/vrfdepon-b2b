@@ -1,0 +1,1869 @@
+{
+  "generated": "2026-12-06",
+  "method": "read-only HTTP: robots.txt + sitemap.xml + homepage title/meta/canonical/JSON-LD; competitor text not copied; full sitemap loc scan",
+  "domains": [
+    {
+      "domain": "yedepa.com",
+      "ok": true,
+      "sitemapLocs": 16,
+      "homeStatus": 200,
+      "canonical": "",
+      "jsonLdTypes": [
+        "WebSite",
+        "SearchAction",
+        "PostalAddress",
+        "GeoCoordinates",
+        "ContactPoint"
+      ],
+      "title": "Soğutma ve Isıtma Yedek Parçaları – Kombi &amp; Klima | Yedepa"
+    },
+    {
+      "domain": "esensogutma.com",
+      "ok": true,
+      "sitemapLocs": 11944,
+      "homeStatus": 200,
+      "canonical": "",
+      "jsonLdTypes": [
+        "Organization",
+        "ContactPoint",
+        "WebSite",
+        "SearchAction",
+        "EntryPoint",
+        "PostalAddress",
+        "OpeningHoursSpecification",
+        "FAQPage",
+        "Question",
+        "Answer"
+      ],
+      "title": "Esen Soğutma — Endüstriyel Soğutma Ekipmanları"
+    },
+    {
+      "domain": "brulorparcasi.com",
+      "ok": true,
+      "sitemapLocs": 42,
+      "homeStatus": 200,
+      "canonical": "https://www.brulorparcasi.com",
+      "jsonLdTypes": [],
+      "title": "Br�l�r Yedek Par�a | End�striyel Nalbur | Gemi Sanayisi"
+    },
+    {
+      "domain": "isk-market.com",
+      "ok": true,
+      "sitemapLocs": 19,
+      "homeStatus": 200,
+      "canonical": "https://www.isk-market.com",
+      "jsonLdTypes": [],
+      "title": "ISK Market - İklimlendirme, Yedek Parça, Ölçüm Cihazları"
+    },
+    {
+      "domain": "ventecihaz.com",
+      "ok": true,
+      "sitemapLocs": 11,
+      "homeStatus": 200,
+      "canonical": "https://www.ventecihaz.com",
+      "jsonLdTypes": [],
+      "title": "Vente | Test, Ölçüm ve HVACR Ekipmanlarında Doğru Adres"
+    },
+    {
+      "domain": "iklimyedekparca.com",
+      "ok": true,
+      "sitemapLocs": 28,
+      "homeStatus": 200,
+      "canonical": "https://www.iklimyedekparca.com",
+      "jsonLdTypes": [],
+      "title": "İklim Yedek Parça - Türkiye'nin en büyük ısıtma ve soğutma yedek parça tedarikçisi"
+    },
+    {
+      "domain": "sogutmamarketim.com",
+      "ok": true,
+      "sitemapLocs": 11,
+      "homeStatus": 200,
+      "canonical": "https://sogutmamarketim.com/",
+      "jsonLdTypes": [
+        "WebSite",
+        "SearchAction",
+        "Corporation",
+        "ImageObject",
+        "ContactPoint"
+      ],
+      "title": "Soğutma Marketim | Endüstriyel Soğutma ve Chiller Sistemleri"
+    },
+    {
+      "domain": "sogutmamarket.com",
+      "ok": true,
+      "sitemapLocs": 4,
+      "homeStatus": 200,
+      "canonical": "https://www.sogutmamarket.com/",
+      "jsonLdTypes": [
+        "Organization"
+      ],
+      "title": "Endüstriyel Soğutma ve Yedek Parça - Sogutmamarket.com"
+    },
+    {
+      "domain": "karmakmarket.com",
+      "ok": true,
+      "sitemapLocs": 19,
+      "homeStatus": 200,
+      "canonical": "",
+      "jsonLdTypes": [],
+      "title": "Orjinal Yedek Parça Satış Sitesi. Türkiye’nin Lider Isıtma ve Soğutma Yedek Parça Tedarikçisi"
+    },
+    {
+      "domain": "liderklima.com.tr",
+      "ok": true,
+      "sitemapLocs": 8,
+      "homeStatus": 200,
+      "canonical": "https://liderklima.com.tr/",
+      "jsonLdTypes": [],
+      "title": "Lider Klima &#8211; VRF Sistemleri Yedek Par&ccedil;aları &#8211; VRF Sistemleri Yedek Par&ccedil;aları Satış &#8211; Servis ve Destek Hizmetleri"
+    },
+    {
+      "domain": "vrfklima.com.tr",
+      "ok": true,
+      "sitemapLocs": 187,
+      "homeStatus": 200,
+      "canonical": "https://vrfklima.com.tr/",
+      "jsonLdTypes": [
+        "Organization",
+        "ContactPoint"
+      ],
+      "title": "VRF Klima Satış ve Servis Merkezi – Aynı Gün Servis Yetkili Satış Bayileri"
+    },
+    {
+      "domain": "termmarket.com.tr",
+      "ok": true,
+      "sitemapLocs": 10,
+      "homeStatus": 200,
+      "canonical": "https://www.termmarket.com.tr/",
+      "jsonLdTypes": [
+        "Organization",
+        "ContactPoint",
+        "PostalAddress",
+        "Person"
+      ],
+      "title": "\r\n\ttermmarket.com.tr | Otomasyona Yön Ver\r\n"
+    },
+    {
+      "domain": "gokce.com",
+      "ok": true,
+      "sitemapLocs": 0,
+      "homeStatus": 200,
+      "canonical": "",
+      "jsonLdTypes": [],
+      "title": "Gökçe Brülör, En Kaliteli Yerli Brülör"
+    },
+    {
+      "domain": "dogaliklimlendirme.com",
+      "ok": true,
+      "sitemapLocs": 7,
+      "homeStatus": 200,
+      "canonical": "https://www.dogaliklimlendirme.com/",
+      "jsonLdTypes": [],
+      "title": "Doğal İklimlendirme &#8211; Kombi Yedek Parça"
+    }
+  ],
+  "ourCatalog": {
+    "products": 2574,
+    "categories": 90,
+    "tokens": 5516
+  },
+  "gapCategories": [
+    {
+      "category": "projeler",
+      "count": 4,
+      "domains": [
+        "vrfklima.com.tr"
+      ]
+    }
+  ],
+  "gapProductFamilies": [
+    {
+      "token": "kompresor",
+      "count": 1689,
+      "domains": [
+        "esensogutma.com"
+      ],
+      "samples": [
+        "https://esensogutma.com/urun/bitzer-hsn7451-60-eqp-yari-hermetik-vidali-kompresor-02-007-189",
+        "https://esensogutma.com/urun/embraco-nek-6170-z-dual-frekans-1-3-hp-kompresor-02-005-144"
+      ]
+    },
+    {
+      "token": "thermotrick",
+      "count": 670,
+      "domains": [
+        "esensogutma.com"
+      ],
+      "samples": [
+        "https://esensogutma.com/urun/thermotrick-bakir-dirsek-42-mm-45-erkek",
+        "https://esensogutma.com/urun/thermotrick-102-08-1-2-spiral-boru-kivirma-yayi-46-195-110"
+      ]
+    },
+    {
+      "token": "basinc",
+      "count": 635,
+      "domains": [
+        "esensogutma.com"
+      ],
+      "samples": [
+        "https://esensogutma.com/urun/coldgauge-202-yuksek-basinc-alttan-cikisli-manometre-43-203-003",
+        "https://esensogutma.com/urun/bristol-h2bg-094-dbee-hermetik-kompresor-8-hp-380v-r-22-orta-ve-yuksek-basinc-02-009-020"
+      ]
+    },
+    {
+      "token": "bakir",
+      "count": 484,
+      "domains": [
+        "esensogutma.com"
+      ],
+      "samples": [
+        "https://esensogutma.com/urun/thermotrick-bakir-dirsek-42-mm-45-erkek",
+        "https://esensogutma.com/urun/thermotrick-bakir-dirsek-25-mm-90"
+      ]
+    },
+    {
+      "token": "ebmpapst",
+      "count": 469,
+      "domains": [
+        "esensogutma.com"
+      ],
+      "samples": [
+        "https://esensogutma.com/urun/ebmpapst-k3g190rd4503-ec-kaideli-plug-fan-40-103-196",
+        "https://esensogutma.com/urun/ebmpapst-r3g250pr04h1-ec-plug-fan-40-103-150"
+      ]
+    },
+    {
+      "token": "thermotherm",
+      "count": 452,
+      "domains": [
+        "esensogutma.com"
+      ],
+      "samples": [
+        "https://esensogutma.com/urun/thermotherm-pke-351-68-2-hp-3-hp-1-350-sc2-2690-watt-sc3-2000-watt-evaporator-17-235-012",
+        "https://esensogutma.com/urun/thermotherm-evaporator-pke-352-58"
+      ]
+    },
+    {
+      "token": "expansion",
+      "count": 383,
+      "domains": [
+        "esensogutma.com"
+      ],
+      "samples": [
+        "https://esensogutma.com/urun/danfoss-068z3808-t-2-r-452a-rakorlu-expansion-valf-05-020-323",
+        "https://esensogutma.com/urun/danfoss-068u4321-thermostatic-expansion-valve-tcae-r404a-r507a-05-020-362"
+      ]
+    },
+    {
+      "token": "gunay",
+      "count": 376,
+      "domains": [
+        "esensogutma.com"
+      ],
+      "samples": [
+        "https://esensogutma.com/urun/gunay-94-24-1-2-evaporator-35x35-17-134-797",
+        "https://esensogutma.com/urun/gunay-12-m2-gk-12-230-cift-davlumbazli-kondanser-18-134-026"
+      ]
+    },
+    {
+      "token": "drayer",
+      "count": 365,
+      "domains": [
+        "esensogutma.com"
+      ],
+      "samples": [
+        "https://esensogutma.com/urun/blue-blr-dml-306s-kaynakli-drayer-3-4-03-199-113",
+        "https://esensogutma.com/urun/blow-tech-sdcl-053s-kaynakli-drayer-3-8-03-034-103"
+      ]
+    },
+    {
+      "token": "kondanser",
+      "count": 317,
+      "domains": [
+        "esensogutma.com"
+      ],
+      "samples": [
+        "https://esensogutma.com/urun/esnbox-100y-10m2-poz-1-hp-neg-1-5-hp-kabinli-kondanser-1-350-87-159-001",
+        "https://esensogutma.com/urun/gunay-12-m2-gk-12-230-cift-davlumbazli-kondanser-18-134-026"
+      ]
+    },
+    {
+      "token": "emici",
+      "count": 308,
+      "domains": [
+        "esensogutma.com"
+      ],
+      "samples": [
+        "https://esensogutma.com/urun/lobster-300-mm-emici-aksiyel-fan-220v-1400-d-d-19-461-002",
+        "https://esensogutma.com/urun/sanmu-500-mm-emici-aksiyel-fan-ywf-k-4e500s-z-220v-1400-d-d-19-142-206"
+      ]
+    },
+    {
+      "token": "refco",
+      "count": 275,
+      "domains": [
+        "esensogutma.com"
+      ],
+      "samples": [
+        "https://esensogutma.com/urun/refco-sarj-istasyonu-r-600a-r-134a-10964-no-4661563-47-074-090",
+        "https://esensogutma.com/urun/refco-m2-10-95-r-4-komple-vana-tamir-seti-no-4687105-k50-1126-muadili-43-074-022"
+      ]
+    },
+    {
+      "token": "vidali",
+      "count": 228,
+      "domains": [
+        "esensogutma.com"
+      ],
+      "samples": [
+        "https://esensogutma.com/urun/bitzer-hsn7451-60-eqp-yari-hermetik-vidali-kompresor-02-007-189",
+        "https://esensogutma.com/urun/bitzer-csh9593-240y-yari-hermetik-vidali-kompresor-02-007-161"
+      ]
+    },
+    {
+      "token": "copeland",
+      "count": 202,
+      "domains": [
+        "esensogutma.com"
+      ],
+      "samples": [
+        "https://esensogutma.com/urun/copeland-ljp-30-x-ewl-yari-hermetik-kompresor-4636572-02-016-176",
+        "https://esensogutma.com/urun/copeland-zb-57-kce-tfd-591-8-hp-380v-scroll-kompresor-02-016-418"
+      ]
+    },
+    {
+      "token": "likit",
+      "count": 190,
+      "domains": [
+        "esensogutma.com"
+      ],
+      "samples": [
+        "https://esensogutma.com/urun/gvn-hlr-a-33b-08-b3-c3-8-lt-yatay-depo-likit-deposu-33-bar-16-046-094",
+        "https://esensogutma.com/urun/esen-ltg-1-5lt-12-b-fg1-likit-tutucu-14-181-001"
+      ]
+    },
+    {
+      "token": "bitzer",
+      "count": 171,
+      "domains": [
+        "esensogutma.com"
+      ],
+      "samples": [
+        "https://esensogutma.com/urun/bitzer-hsn7451-60-eqp-yari-hermetik-vidali-kompresor-02-007-189",
+        "https://esensogutma.com/urun/bitzer-8ge-60y-ecoline-yari-hermetik-kompresor-02-007-115"
+      ]
+    },
+    {
+      "token": "sogutma",
+      "count": 171,
+      "domains": [
+        "esensogutma.com"
+      ],
+      "samples": [
+        "https://esensogutma.com/urun/danfoss-084b8030-ak-cc-550a-sogutma-cihazi-kontrolleri-28-020-001",
+        "https://esensogutma.com/urun/frigocraft-eb-230bc8-a03-s-split-sogutma-grubu-ic-unitesi-17-350-005"
+      ]
+    },
+    {
+      "token": "ufleme",
+      "count": 170,
+      "domains": [
+        "esensogutma.com"
+      ],
+      "samples": [
+        "https://esensogutma.com/urun/ziehl-abegg-450-mm-ufleme-aksiyel-fan-fn045-4ew-2f-a7p2-141711-220v-1400-d-d-19-096-044",
+        "https://esensogutma.com/urun/aras-1500-kcall-pls-sac-karaman-evaporator-tek-fan-cift-ufleme-17-209-450"
+      ]
+    },
+    {
+      "token": "pompasi",
+      "count": 155,
+      "domains": [
+        "esensogutma.com"
+      ],
+      "samples": [
+        "https://esensogutma.com/urun/wipcool-r2-manuel-yag-pompasi-pco-2-food-tip",
+        "https://esensogutma.com/urun/wipcool-2f4r-vakum-pompasi-21-055-005"
+      ]
+    },
+    {
+      "token": "embraco",
+      "count": 149,
+      "domains": [
+        "esensogutma.com"
+      ],
+      "samples": [
+        "https://esensogutma.com/urun/embraco-nek-6170-z-dual-frekans-1-3-hp-kompresor-02-005-144",
+        "https://esensogutma.com/urun/embraco-neu-2168-u-3-4-hp-220v-kompresor-02-005-161"
+      ]
+    },
+    {
+      "token": "gazli",
+      "count": 144,
+      "domains": [
+        "esensogutma.com"
+      ],
+      "samples": [
+        "https://esensogutma.com/urun/mitsubishi-nn31ycamt-r-410a-gazli-27-501-btu-380v-kompresor-27k-02-062-050",
+        "https://esensogutma.com/urun/embraco-neu-6217-u-3-4-hp-kompresor-r-290-gazli-02-005-042"
+      ]
+    },
+    {
+      "token": "frascold",
+      "count": 136,
+      "domains": [
+        "esensogutma.com"
+      ],
+      "samples": [
+        "https://esensogutma.com/urun/frascold-z-25-106-y-25-hp-380v-yari-hermetik-kompresor-5-45-02-169-093",
+        "https://esensogutma.com/urun/frascold-q-5-25-1-y-5hp-380v-yari-hermetik-pistonlu-kompresor-5-40-02-169-124"
+      ]
+    },
+    {
+      "token": "davlumbazli",
+      "count": 128,
+      "domains": [
+        "esensogutma.com"
+      ],
+      "samples": [
+        "https://esensogutma.com/urun/gunay-12-m2-gk-12-230-cift-davlumbazli-kondanser-18-134-026",
+        "https://esensogutma.com/urun/karyer-ke-45-0-3-40-sc2-9362-watt-3-400-davlumbazli-evaporator-17-140-012"
+      ]
+    },
+    {
+      "token": "kuresel",
+      "count": 128,
+      "domains": [
+        "esensogutma.com"
+      ],
+      "samples": [
+        "https://esensogutma.com/urun/danfoss-009l7058-gbc-42s-kaynakli-sarjli-kuresel-vana-1-5-8",
+        "https://esensogutma.com/urun/eca-kaynakli-sarjli-kuresel-vana-1-1-8"
+      ]
+    },
+    {
+      "token": "govdesi",
+      "count": 127,
+      "domains": [
+        "esensogutma.com"
+      ],
+      "samples": [
+        "https://esensogutma.com/urun/danfoss-067b4021-te-12-20-alt-govde-aci-g-7-8-1-1-8-valf-govdesi-05-020-206",
+        "https://esensogutma.com/urun/danfoss-067b4034-mp32-te-5-kaynakli-valf-govdesi"
+      ]
+    },
+    {
+      "token": "dorin",
+      "count": 127,
+      "domains": [
+        "esensogutma.com"
+      ],
+      "samples": [
+        "https://esensogutma.com/urun/dorin-h-1003-cc-semi-hermetik-kompresor-02-025-054",
+        "https://esensogutma.com/urun/dorin-2s-h2000-cift-kademeli-yari-hermetik-kompresor-02-025-093"
+      ]
+    },
+    {
+      "token": "value",
+      "count": 126,
+      "domains": [
+        "esensogutma.com"
+      ],
+      "samples": [
+        "https://esensogutma.com/urun/value-ves-50b-solenoid-valfli-dijital-gaz-terazisi-50-kg-93-090-004",
+        "https://esensogutma.com/urun/value-vrp-u-r-b-y-150-cm-gaz-hortumu-r-22-42-090-018"
+      ]
+    },
+    {
+      "token": "vanasi",
+      "count": 125,
+      "domains": [
+        "esensogutma.com"
+      ],
+      "samples": [
+        "https://esensogutma.com/urun/dixell-iev24d-1n1c0-elektronik-genlesme-vanasi-icin-surucu-26-023-060",
+        "https://esensogutma.com/urun/blue-cift-tarafi-kaynakli-blr-3acv-1-4-1-4-split-klima-servis-vanasi-102-199-010"
+      ]
+    },
+    {
+      "token": "deposu",
+      "count": 122,
+      "domains": [
+        "esensogutma.com"
+      ],
+      "samples": [
+        "https://esensogutma.com/urun/gvn-hlr-a-33b-08-b3-c3-8-lt-yatay-depo-likit-deposu-33-bar-16-046-094",
+        "https://esensogutma.com/urun/blue-blr-vlra-1055-dikey-likit-deposu-10-lt-yandan-cikisli-5-8-16-199-007"
+      ]
+    },
+    {
+      "token": "refcomp",
+      "count": 118,
+      "domains": [
+        "esensogutma.com"
+      ],
+      "samples": [
+        "https://esensogutma.com/urun/refcomp-sp4lf-120e-12-hp-yari-hermetik-kompresor-alcak-ve-orta-basinc-02-115-008",
+        "https://esensogutma.com/urun/refcomp-spc4-27l-6-hp-yari-hermetik-kompresor-alcak-ve-orta-basinc-02-115-003"
+      ]
+    },
+    {
+      "token": "typhoon",
+      "count": 113,
+      "domains": [
+        "esensogutma.com"
+      ],
+      "samples": [
+        "https://esensogutma.com/urun/typhoon-500mm-aksiyel-fan-220v-900-d-d",
+        "https://esensogutma.com/urun/typhoon-630-mm-emici-aksiyel-fan-220v-900-dd"
+      ]
+    },
+    {
+      "token": "saginomiya",
+      "count": 113,
+      "domains": [
+        "esensogutma.com"
+      ],
+      "samples": [
+        "https://esensogutma.com/urun/saginomiya-scx-0445d-buc-4-0-ton-r-404a-dus-denge-expansiyon-valfi",
+        "https://esensogutma.com/urun/danfoss-saginomiya-061f9077-acb-2uc-85w-otomatik-yuksek-basinc-switch-20-25-bar"
+      ]
+    },
+    {
+      "token": "rezistans",
+      "count": 110,
+      "domains": [
+        "esensogutma.com"
+      ],
+      "samples": [
+        "https://esensogutma.com/urun/karyer-ea-230bc8-c01-sc3-3121-watt-evaporator-2-300-rezistans-dahil-17-140-040",
+        "https://esensogutma.com/urun/thermotrick-325-cm-fisek-rezistans-8-5-mm-kablo-50cm-32-195-422"
+      ]
+    },
+    {
+      "token": "izolasyon",
+      "count": 109,
+      "domains": [
+        "esensogutma.com"
+      ],
+      "samples": [
+        "https://esensogutma.com/urun/izolasyon-borusu-19-89mm-19-90mm-13-064-062",
+        "https://esensogutma.com/urun/izolasyon-borusu-25-66mm-25-64mm"
+      ]
+    },
+    {
+      "token": "refricomp",
+      "count": 108,
+      "domains": [
+        "esensogutma.com"
+      ],
+      "samples": [
+        "https://esensogutma.com/urun/refricomp-ra-1-12-br18-01-12-rotalock-adapter",
+        "https://esensogutma.com/urun/refricomp-vcyg-5-y22-ckv-50-yag-deposu-check-valfi-56-289-001"
+      ]
+    },
+    {
+      "token": "sogutucu",
+      "count": 103,
+      "domains": [
+        "esensogutma.com"
+      ],
+      "samples": [
+        "https://esensogutma.com/urun/refrigerant-r-227ea-sogutucu-gaz-01-038-002",
+        "https://esensogutma.com/urun/d-gas-r-290-5-kg-sogutucu-gaz-01-022-026"
+      ]
+    },
+    {
+      "token": "gozetleme",
+      "count": 102,
+      "domains": [
+        "esensogutma.com"
+      ],
+      "samples": [
+        "https://esensogutma.com/urun/gmc-mi6s-bakir-boru-uzantili-kaynakli-gozetleme-cami-3-4",
+        "https://esensogutma.com/urun/danfoss-014-0185-sgn-19s-kaynakli-gozetleme-cami-3-4"
+      ]
+    },
+    {
+      "token": "radyal",
+      "count": 100,
+      "domains": [
+        "esensogutma.com"
+      ],
+      "samples": [
+        "https://esensogutma.com/urun/aksa-aks-680-180-18-cm-radyal-fan-asansor-havalandirma-fani-38-273-001",
+        "https://esensogutma.com/urun/lionball-lb65180-18-cm-2100-d-d-230v-26-5-watt-radyal-fan-asansor-havalandirma-fani-38-274-001"
+      ]
+    },
+    {
+      "token": "soguk",
+      "count": 99,
+      "domains": [
+        "esensogutma.com"
+      ],
+      "samples": [
+        "https://esensogutma.com/urun/ako-14642-dijital-termostat-soguk-oda-kontrol-cihazi-28-002-004",
+        "https://esensogutma.com/urun/soguk-oda-kasasi-53-210-010"
+      ]
+    },
+    {
+      "token": "sporlan",
+      "count": 99,
+      "domains": [
+        "esensogutma.com"
+      ],
+      "samples": [
+        "https://esensogutma.com/urun/sporlan-oze-20-ga-expansion-valf-r-410a-05-082-085",
+        "https://esensogutma.com/urun/sporlan-seri-gs-elektronik-genlesme-valfi"
+      ]
+    },
+    {
+      "token": "sicaklik",
+      "count": 99,
+      "domains": [
+        "esensogutma.com"
+      ],
+      "samples": [
+        "https://esensogutma.com/urun/ascon-asc-ntc-tpe-ntc-sicaklik-sensoru-1-5-mt-26-002-012",
+        "https://esensogutma.com/urun/klima-sensoru-plastik-uclu-ortam-sicaklik-10k-ohm-termistor-26-141-004"
+      ]
+    },
+    {
+      "token": "carel",
+      "count": 98,
+      "domains": [
+        "esensogutma.com"
+      ],
+      "samples": [
+        "https://esensogutma.com/urun/carel-hyhs0010f2-klima-kumandasi-24-010-001",
+        "https://esensogutma.com/urun/carel-e4v95bst00-elektronik-genlesme-valfi"
+      ]
+    },
+    {
+      "token": "kartus",
+      "count": 98,
+      "domains": [
+        "esensogutma.com"
+      ],
+      "samples": [
+        "https://esensogutma.com/urun/blue-blr-f48-mekanik-kartus-drayer-03-199-040",
+        "https://esensogutma.com/urun/akd-emis-hatti-kartus-filtre-f48-4495-03-122-002"
+      ]
+    },
+    {
+      "token": "cikisli",
+      "count": 97,
+      "domains": [
+        "esensogutma.com"
+      ],
+      "samples": [
+        "https://esensogutma.com/urun/coldgauge-202-yuksek-basinc-alttan-cikisli-manometre-43-203-003",
+        "https://esensogutma.com/urun/fresco-gliserinli-flansli-alttan-cikisli-manometre"
+      ]
+    },
+    {
+      "token": "sanhua",
+      "count": 96,
+      "domains": [
+        "esensogutma.com"
+      ],
+      "samples": [
+        "https://esensogutma.com/urun/sanhua-micro-channel-eu09-kondenser-z011-100-166-022",
+        "https://esensogutma.com/urun/sanhua-z011-eu07-micro-channel-heat-exchanger-100-166-008"
+      ]
+    },
+    {
+      "token": "borusu",
+      "count": 91,
+      "domains": [
+        "esensogutma.com"
+      ],
+      "samples": [
+        "https://esensogutma.com/urun/izolasyon-borusu-19-89mm-19-90mm-13-064-062",
+        "https://esensogutma.com/urun/izolasyon-borusu-25-66mm-25-64mm"
+      ]
+    },
+    {
+      "token": "reduksiyon",
+      "count": 90,
+      "domains": [
+        "esensogutma.com"
+      ],
+      "samples": [
+        "https://esensogutma.com/urun/thermotrick-bakir-reduksiyon-42-18-mm",
+        "https://esensogutma.com/urun/thermotrick-bakir-reduksiyon-76-54-mm-erkek-12-195-612"
+      ]
+    },
+    {
+      "token": "devir",
+      "count": 87,
+      "domains": [
+        "esensogutma.com"
+      ],
+      "samples": [
+        "https://esensogutma.com/urun/ebmpapst-170-mm-emici-aksiyel-fan-a2d170aa0401-380v-tel-kafessiz-yuksek-devir-19-103-320",
+        "https://esensogutma.com/urun/ebmpapst-300-mm-emici-aksiyel-fan-s2e300ba0109-220v-yuksek-devir-19-103-301"
+      ]
+    },
+    {
+      "token": "henry",
+      "count": 85,
+      "domains": [
+        "esensogutma.com"
+      ],
+      "samples": [
+        "https://esensogutma.com/urun/henry-ac-r-sa-7057-likit-tutucu-22-mm-14-138-005",
+        "https://esensogutma.com/urun/henry-ac-r-v-1-1-8-titresim-alici-28-mm-09-138-007"
+      ]
+    },
+    {
+      "token": "tecumseh",
+      "count": 83,
+      "domains": [
+        "esensogutma.com"
+      ],
+      "samples": [
+        "https://esensogutma.com/urun/tecumseh-ag-4561-p-tz-r-404a-vanali-hermetik-kompresor-5-hp-380v",
+        "https://esensogutma.com/urun/tecumseh-ag-4553-p-tz-4-5-hp-380v-r-404a-2-vanali-hermetik-kompresor"
+      ]
+    },
+    {
+      "token": "kabinli",
+      "count": 82,
+      "domains": [
+        "esensogutma.com"
+      ],
+      "samples": [
+        "https://esensogutma.com/urun/esnbox-100y-10m2-poz-1-hp-neg-1-5-hp-kabinli-kondanser-1-350-87-159-001",
+        "https://esensogutma.com/urun/thermobox-k2-11-135-kabinli-kondanser-t-box-0007-87-202-002"
+      ]
+    },
+    {
+      "token": "erkek",
+      "count": 82,
+      "domains": [
+        "esensogutma.com"
+      ],
+      "samples": [
+        "https://esensogutma.com/urun/thermotrick-bakir-dirsek-42-mm-45-erkek",
+        "https://esensogutma.com/urun/thermotrick-bakir-dirsek-35-mm-90-uzun-erkek-1-3-8-12-195-165"
+      ]
+    },
+    {
+      "token": "mitsubishi",
+      "count": 79,
+      "domains": [
+        "esensogutma.com",
+        "vrfklima.com.tr"
+      ],
+      "samples": [
+        "https://esensogutma.com/urun/mitsubishi-nn31ycamt-r-410a-gazli-27-501-btu-380v-kompresor-27k-02-062-050",
+        "https://esensogutma.com/urun/mitsubishi-rb247yfy-r-134a-3-faz-9-800-btu-klima-kompresoru"
+      ]
+    },
+    {
+      "token": "check",
+      "count": 77,
+      "domains": [
+        "esensogutma.com"
+      ],
+      "samples": [
+        "https://esensogutma.com/urun/gmc-cv4-9-bakir-boru-uzantili-kaynakli-check-valf-1-1-8-56-044-015",
+        "https://esensogutma.com/urun/gmc-cv1-3-rakorlu-check-valf-3-8-56-044-001"
+      ]
+    },
+    {
+      "token": "srmtec",
+      "count": 77,
+      "domains": [
+        "esensogutma.com"
+      ],
+      "samples": [
+        "https://esensogutma.com/urun/srmtec-rw3-l030-yari-hermetik-vidali-kompresor-118-hp-30-kw-alcak-basinc-02-402-300",
+        "https://esensogutma.com/urun/srmtec-rw3-l050-yari-hermetik-vidali-kompresor-175-hp-50-kw-alcak-basinc-02-402-302"
+      ]
+    },
+    {
+      "token": "vanali",
+      "count": 76,
+      "domains": [
+        "esensogutma.com"
+      ],
+      "samples": [
+        "https://esensogutma.com/urun/tecumseh-ag-4561-p-tz-r-404a-vanali-hermetik-kompresor-5-hp-380v",
+        "https://esensogutma.com/urun/emir-2-lt-vanali-propan-gaz-tupu-111-450-014"
+      ]
+    },
+    {
+      "token": "buzdolabi",
+      "count": 74,
+      "domains": [
+        "esensogutma.com"
+      ],
+      "samples": [
+        "https://esensogutma.com/urun/endustriyel-buzdolabi-yan-kilit-or-3153-61-182-154",
+        "https://esensogutma.com/urun/endustriyel-buzdolabi-metal-yaprak-mentese-i-12"
+      ]
+    },
+    {
+      "token": "esanjor",
+      "count": 73,
+      "domains": [
+        "esensogutma.com"
+      ],
+      "samples": [
+        "https://esensogutma.com/urun/onda-bphe-s62-026-plakali-esanjor-25kw-r-407-84-237-007",
+        "https://esensogutma.com/urun/mit-mb-05-24-lehimli-esanjor-84-237-025"
+      ]
+    },
+    {
+      "token": "dixell",
+      "count": 68,
+      "domains": [
+        "esensogutma.com"
+      ],
+      "samples": [
+        "https://esensogutma.com/urun/dixell-xweb500d-pro-36-adr-web-tabanli-uzaktan-izleme-cihazi-26-023-038",
+        "https://esensogutma.com/urun/dixell-iev24d-1n1c0-elektronik-genlesme-vanasi-icin-surucu-26-023-060"
+      ]
+    },
+    {
+      "token": "schneider",
+      "count": 67,
+      "domains": [
+        "esensogutma.com"
+      ],
+      "samples": [
+        "https://esensogutma.com/urun/schneider-lc1k1210m7-220v-mini-kontaktor",
+        "https://esensogutma.com/urun/schneider-rm17tg00-role-faz-kaybu-faz-sirasi-1ka-34-079-251"
+      ]
+    },
+    {
+      "token": "evren",
+      "count": 67,
+      "domains": [
+        "esensogutma.com"
+      ],
+      "samples": [
+        "https://esensogutma.com/urun/evren-2-mm-ic-kesme-lulesi-3-20-mm-oksijen-dogalgaz",
+        "https://esensogutma.com/urun/evren-kaynak-kolu-no-2-kod-822-111-501-050"
+      ]
+    },
+    {
+      "token": "tuplu",
+      "count": 65,
+      "domains": [
+        "esensogutma.com"
+      ],
+      "samples": [
+        "https://esensogutma.com/urun/f-gas-r-404a-10-kg-doldurulabilir-tuplu-sogutucu-gaz-01-264-001",
+        "https://esensogutma.com/urun/chemours-freon-r-508b-9-8-kg-doldurulabilir-tuplu-sogutucu-gaz-01-028-010"
+      ]
+    },
+    {
+      "token": "rotalock",
+      "count": 64,
+      "domains": [
+        "esensogutma.com"
+      ],
+      "samples": [
+        "https://esensogutma.com/urun/refricomp-ra-1-12-br18-01-12-rotalock-adapter",
+        "https://esensogutma.com/urun/thermotrick-wrv010-1-3-8-rakorlu-rotalock-vana-55-195-018"
+      ]
+    },
+    {
+      "token": "regulatoru",
+      "count": 63,
+      "domains": [
+        "esensogutma.com"
+      ],
+      "samples": [
+        "https://esensogutma.com/urun/deka-p-n-12091-elektronik-yag-regulatoru-bobini-57-289-006",
+        "https://esensogutma.com/urun/bitzer-302355-35-kapasite-regulatoru-57-007-132"
+      ]
+    },
+    {
+      "token": "sarjli",
+      "count": 62,
+      "domains": [
+        "esensogutma.com"
+      ],
+      "samples": [
+        "https://esensogutma.com/urun/danfoss-009l7058-gbc-42s-kaynakli-sarjli-kuresel-vana-1-5-8",
+        "https://esensogutma.com/urun/eca-kaynakli-sarjli-kuresel-vana-1-1-8"
+      ]
+    },
+    {
+      "token": "fisek",
+      "count": 62,
+      "domains": [
+        "esensogutma.com"
+      ],
+      "samples": [
+        "https://esensogutma.com/urun/thermotrick-325-cm-fisek-rezistans-8-5-mm-kablo-50cm-32-195-422",
+        "https://esensogutma.com/urun/thermotrick-75-cm-fisek-rezistans-8-5-mm-kablo-50cm-32-195-208"
+      ]
+    },
+    {
+      "token": "plakali",
+      "count": 62,
+      "domains": [
+        "esensogutma.com"
+      ],
+      "samples": [
+        "https://esensogutma.com/urun/onda-bphe-s62-026-plakali-esanjor-25kw-r-407-84-237-007",
+        "https://esensogutma.com/urun/onda-bphe-s16-010-plakali-esanjor-3kw-r-407-84-237-001"
+      ]
+    },
+    {
+      "token": "polyester",
+      "count": 61,
+      "domains": [
+        "esensogutma.com"
+      ],
+      "samples": [
+        "https://esensogutma.com/urun/polyester-u-aksesuar-40-120-40-54-212-017",
+        "https://esensogutma.com/urun/elke-poe-68-kompresor-yagi-5-lt-polyester-48-468-004"
+      ]
+    },
+    {
+      "token": "doldurulabilir",
+      "count": 61,
+      "domains": [
+        "esensogutma.com"
+      ],
+      "samples": [
+        "https://esensogutma.com/urun/f-gas-r-404a-10-kg-doldurulabilir-tuplu-sogutucu-gaz-01-264-001",
+        "https://esensogutma.com/urun/chemours-freon-r-508b-9-8-kg-doldurulabilir-tuplu-sogutucu-gaz-01-028-010"
+      ]
+    },
+    {
+      "token": "princ",
+      "count": 60,
+      "domains": [
+        "esensogutma.com"
+      ],
+      "samples": [
+        "https://esensogutma.com/urun/thermotrick-princ-rakor-1-2-ns4-8-89-195-019",
+        "https://esensogutma.com/urun/thermotrick-1-4-manometre-princ-te-erkek-kalin-dis-89-195-045"
+      ]
+    },
+    {
+      "token": "kanat",
+      "count": 60,
+      "domains": [
+        "esensogutma.com"
+      ],
+      "samples": [
+        "https://esensogutma.com/urun/thermotrick-a-200-mm-fan-kanat-34-emici-75-195-006",
+        "https://esensogutma.com/urun/euro-motor-xeu-cfd-146-196d-santrifuj-fan-kanat-109-283-002"
+      ]
+    },
+    {
+      "token": "titresim",
+      "count": 59,
+      "domains": [
+        "esensogutma.com"
+      ],
+      "samples": [
+        "https://esensogutma.com/urun/henry-ac-r-v-1-1-8-titresim-alici-28-mm-09-138-007",
+        "https://esensogutma.com/urun/henry-ac-r-v-1-2-1-2-titresim-09-138-001"
+      ]
+    },
+    {
+      "token": "alici",
+      "count": 59,
+      "domains": [
+        "esensogutma.com"
+      ],
+      "samples": [
+        "https://esensogutma.com/urun/henry-ac-r-v-1-1-8-titresim-alici-28-mm-09-138-007",
+        "https://esensogutma.com/urun/refricomp-d-48-nem-asit-alici-filtre-03-289-138"
+      ]
+    },
+    {
+      "token": "emniyet",
+      "count": 58,
+      "domains": [
+        "esensogutma.com"
+      ],
+      "samples": [
+        "https://esensogutma.com/urun/yks-3-4-13-bar-ce-air-emniyet-ventili-yks-169-no-169-230120-hava-kompresoru-icin-103-286-001",
+        "https://esensogutma.com/urun/olab-33003-fm-02-d-2-3-8-3-bar-yag-deposu-emniyet-valfi-pozitif-78-247-006"
+      ]
+    },
+    {
+      "token": "inverter",
+      "count": 58,
+      "domains": [
+        "esensogutma.com"
+      ],
+      "samples": [
+        "https://esensogutma.com/urun/danfoss-vtz-121-agnr1b-120b0004-380-480v-hermetik-pistonlu-kompresor-inverter",
+        "https://esensogutma.com/urun/hitachi-e655dhd-65d2yg-r-410a-kompresor-inverter-02-049-009"
+      ]
+    },
+    {
+      "token": "kivirma",
+      "count": 56,
+      "domains": [
+        "esensogutma.com"
+      ],
+      "samples": [
+        "https://esensogutma.com/urun/thermotrick-102-08-1-2-spiral-boru-kivirma-yayi-46-195-110",
+        "https://esensogutma.com/urun/rothenberger-boru-kivirma-3lu-minibend-1-4-5-16-3-8-25151"
+      ]
+    },
+    {
+      "token": "kaideli",
+      "count": 56,
+      "domains": [
+        "esensogutma.com"
+      ],
+      "samples": [
+        "https://esensogutma.com/urun/ebmpapst-k3g190rd4503-ec-kaideli-plug-fan-40-103-196",
+        "https://esensogutma.com/urun/ebmpapst-k3g310ph5807-ec-kaideli-plug-fan-40-103-206"
+      ]
+    },
+    {
+      "token": "elektrik",
+      "count": 55,
+      "domains": [
+        "esensogutma.com"
+      ],
+      "samples": [
+        "https://esensogutma.com/urun/blow-tech-6-hp-380v-grup-ici-elektrik-panosu-36-034-015",
+        "https://esensogutma.com/urun/typhoon-300-mm-ufleme-aksiyel-fan-220v-1400-d-d-elektrik-kutusuz-19-045-184"
+      ]
+    },
+    {
+      "token": "xecom",
+      "count": 55,
+      "domains": [
+        "esensogutma.com"
+      ],
+      "samples": [
+        "https://esensogutma.com/urun/xecom-xr91b-a1-101-kaynakli-r404a-scroll-kompresor-5-hp-380v-02-161-012",
+        "https://esensogutma.com/urun/xecom-xa350b-a1-101-kaynakli-r407-scroll-kompresor-12-hp-380v-tandem-uyumlu-02-161-113"
+      ]
+    },
+    {
+      "token": "kovani",
+      "count": 54,
+      "domains": [
+        "esensogutma.com"
+      ],
+      "samples": [
+        "https://esensogutma.com/urun/gmc-csr9617-2-1-8-ikili-kartus-kovani-54-mm-03-044-066",
+        "https://esensogutma.com/urun/gvn-h48-45b-22-1-tekli-kartus-kovani-92-046-006"
+      ]
+    },
+    {
+      "token": "ciftli",
+      "count": 53,
+      "domains": [
+        "esensogutma.com"
+      ],
+      "samples": [
+        "https://esensogutma.com/urun/refnox-rpc-115-m-ciftli-manuel-reset-presostat-026bf1005-27-208-005",
+        "https://esensogutma.com/urun/thermotrick-71-cm-ciftli-cubuk-rezistans-1125w-8-5-mm-32-195-103"
+      ]
+    },
+    {
+      "token": "baglantili",
+      "count": 53,
+      "domains": [
+        "esensogutma.com"
+      ],
+      "samples": [
+        "https://esensogutma.com/urun/danfoss-061f8493-acb-2ub-464w-otomatik-yuksek-basinc-switch-24-31-bar-2k-kaynak-baglantili-31-020-024",
+        "https://esensogutma.com/urun/refco-mr-302-ds-r22-no-7413020-yuksek-basinc-alttan-baglantili-manometre-43-074-006"
+      ]
+    },
+    {
+      "token": "oksijen",
+      "count": 52,
+      "domains": [
+        "esensogutma.com"
+      ],
+      "samples": [
+        "https://esensogutma.com/urun/evren-2-mm-ic-kesme-lulesi-3-20-mm-oksijen-dogalgaz",
+        "https://esensogutma.com/urun/egeser-oksijen-kaynak-seti-piknik-tuplu-luks-6-lt-111-191-002"
+      ]
+    },
+    {
+      "token": "lionball",
+      "count": 52,
+      "domains": [
+        "esensogutma.com"
+      ],
+      "samples": [
+        "https://esensogutma.com/urun/lionball-300-mm-emici-aksiyel-fan-220v-1400-d-d-19-274-003",
+        "https://esensogutma.com/urun/lionball-yjf18-18-65-watt-110v-50-60hz-ul-q-fan-motoru-20-274-018"
+      ]
+    },
+    {
+      "token": "expansiyon",
+      "count": 52,
+      "domains": [
+        "esensogutma.com"
+      ],
+      "samples": [
+        "https://esensogutma.com/urun/saginomiya-scx-0445d-buc-4-0-ton-r-404a-dus-denge-expansiyon-valfi",
+        "https://esensogutma.com/urun/danfoss-068z3284-tex2-dis-denge-kaynakli-expansiyon-valfi"
+      ]
+    },
+    {
+      "token": "milli",
+      "count": 50,
+      "domains": [
+        "esensogutma.com"
+      ],
+      "samples": [
+        "https://esensogutma.com/urun/euro-motor-xeu-103b-5080-1q-80-210w-cift-milli-fancoil-motoru-50-283-005",
+        "https://esensogutma.com/urun/euro-motor-xeu-106b-3045-1q-fancoil-motoru-55-140w-6v-cift-milli-50-283-008"
+      ]
+    },
+    {
+      "token": "buzcelik",
+      "count": 49,
+      "domains": [
+        "esensogutma.com"
+      ],
+      "samples": [
+        "https://esensogutma.com/urun/buzcelik-4035-1-2-10-borulu-reyon-evaporator-5-2-17-158-019",
+        "https://esensogutma.com/urun/buzcelik-mks-1-4-120-hpd-860-watt-tek-davlumbazli-kondanser-20111-18-158-002"
+      ]
+    },
+    {
+      "token": "makasi",
+      "count": 49,
+      "domains": [
+        "esensogutma.com"
+      ],
+      "samples": [
+        "https://esensogutma.com/urun/rothenberger-boru-makasi-minicut-2000",
+        "https://esensogutma.com/urun/value-vrt-101-kilcal-boru-makasi-1-3mm-1-8-46-090-002"
+      ]
+    },
+    {
+      "token": "kondansator",
+      "count": 49,
+      "domains": [
+        "esensogutma.com"
+      ],
+      "samples": [
+        "https://esensogutma.com/urun/kondansator-50-uf-450-vac-50-60-hz-90-133-018",
+        "https://esensogutma.com/urun/kondansator-35-2-5-uf-450-vac-50-60-hz-90-133-072"
+      ]
+    },
+    {
+      "token": "sensor",
+      "count": 48,
+      "domains": [
+        "esensogutma.com"
+      ],
+      "samples": [
+        "https://esensogutma.com/urun/enda-ntc-app-1-5p-silikon-sensor-prop-29-033-004",
+        "https://esensogutma.com/urun/eliwell-demir-uclu-ntc-sensor-5-mt-26-023-100"
+      ]
+    },
+    {
+      "token": "kontaktor",
+      "count": 48,
+      "domains": [
+        "esensogutma.com"
+      ],
+      "samples": [
+        "https://esensogutma.com/urun/schneider-lc1k1210m7-220v-mini-kontaktor",
+        "https://esensogutma.com/urun/schneider-lc1d12m7-220v-kontaktor"
+      ]
+    },
+    {
+      "token": "kirmizi",
+      "count": 48,
+      "domains": [
+        "esensogutma.com"
+      ],
+      "samples": [
+        "https://esensogutma.com/urun/refco-hcl6-36-r-no-9883596-arac-icin-tekli-sarj-hortumu-90-cm-kirmizi-42-074-072",
+        "https://esensogutma.com/urun/weh-tw111-kirmizi-r410-icin-5-16-servis-vanasi-hizli-baglanti-adaptoru-42-259-001"
+      ]
+    },
+    {
+      "token": "orifisli",
+      "count": 47,
+      "domains": [
+        "esensogutma.com"
+      ],
+      "samples": [
+        "https://esensogutma.com/urun/alco-expansion-valf-sabit-orifisli-tx7-n13-9-ton-32-kw-806867-05-003-264",
+        "https://esensogutma.com/urun/danfoss-067n4160-tgez-12-42-r-407c-sabit-orifisli-expansion-valf-05-020-235"
+      ]
+    },
+    {
+      "token": "flansli",
+      "count": 47,
+      "domains": [
+        "esensogutma.com"
+      ],
+      "samples": [
+        "https://esensogutma.com/urun/fresco-gliserinli-flansli-alttan-cikisli-manometre",
+        "https://esensogutma.com/urun/liethenberger-alcak-basinc-alttan-cikisli-gliserinli-flansli-manometre-43-043-004"
+      ]
+    },
+    {
+      "token": "endustriyel",
+      "count": 46,
+      "domains": [
+        "esensogutma.com"
+      ],
+      "samples": [
+        "https://esensogutma.com/urun/endustriyel-buzdolabi-yan-kilit-or-3153-61-182-154",
+        "https://esensogutma.com/urun/endustriyel-buzdolabi-metal-yaprak-mentese-i-12"
+      ]
+    },
+    {
+      "token": "sisirme",
+      "count": 46,
+      "domains": [
+        "esensogutma.com"
+      ],
+      "samples": [
+        "https://esensogutma.com/urun/pm-sisirme-ucu-1-1-8-28-mm-46-171-082",
+        "https://esensogutma.com/urun/pm-96-boru-sisirme-civisi-46-171-014"
+      ]
+    },
+    {
+      "token": "highly",
+      "count": 46,
+      "domains": [
+        "esensogutma.com"
+      ],
+      "samples": [
+        "https://esensogutma.com/urun/highly-ate690uc-68-411-btu-rotary-kompresor",
+        "https://esensogutma.com/urun/highly-asg140tv-11-533-btu-3380-watt-r-410a-220-240v-50hz-rotary-kompresor-02-262-027"
+      ]
+    },
+    {
+      "token": "invotech",
+      "count": 46,
+      "domains": [
+        "esensogutma.com"
+      ],
+      "samples": [
+        "https://esensogutma.com/urun/invotech-yh69t1-103-bk-br-2-hp-scroll-kompresor-02-101-042",
+        "https://esensogutma.com/urun/invotech-yh307t1-211-r407c-scroll-komp-10-hp-02-101-045"
+      ]
+    },
+    {
+      "token": "isitici",
+      "count": 46,
+      "domains": [
+        "esensogutma.com"
+      ],
+      "samples": [
+        "https://esensogutma.com/urun/dorin-200-watt-h6-ve-h7-serisi-icin-karter-isitici-85-025-001",
+        "https://esensogutma.com/urun/frascold-q-serisi-70w-karter-isitici"
+      ]
+    },
+    {
+      "token": "inegal",
+      "count": 45,
+      "domains": [
+        "esensogutma.com"
+      ],
+      "samples": [
+        "https://esensogutma.com/urun/inegal-bakir-t-54-42-42-mm-12-195-614",
+        "https://esensogutma.com/urun/thermotrick-inegal-bakir-t-35-35-22-mm-12-195-448"
+      ]
+    },
+    {
+      "token": "karter",
+      "count": 45,
+      "domains": [
+        "esensogutma.com"
+      ],
+      "samples": [
+        "https://esensogutma.com/urun/dorin-200-watt-h6-ve-h7-serisi-icin-karter-isitici-85-025-001",
+        "https://esensogutma.com/urun/frascold-q-serisi-70w-karter-isitici"
+      ]
+    },
+    {
+      "token": "adaptor",
+      "count": 45,
+      "domains": [
+        "esensogutma.com"
+      ],
+      "samples": [
+        "https://esensogutma.com/urun/refricomp-ra-2-1-4-54-br18-214-54-rotalock-adaptor",
+        "https://esensogutma.com/urun/wipcool-ba-7-devon-icin-batarya-cevirici-adaptor-47-055-016"
+      ]
+    },
+    {
+      "token": "elitech",
+      "count": 43,
+      "domains": [
+        "esensogutma.com"
+      ],
+      "samples": [
+        "https://esensogutma.com/urun/elitech-dhc-100-dijital-termostat-nem-kontrol-cihazi",
+        "https://esensogutma.com/urun/elitech-s1-ic-mekan-hava-kalite-olcer-cihazi-26-013-016"
+      ]
+    },
+    {
+      "token": "buyuk",
+      "count": 42,
+      "domains": [
+        "esensogutma.com"
+      ],
+      "samples": [
+        "https://esensogutma.com/urun/ebmpapst-800-mm-emici-aksiyel-fan-w6d800kg1301-380v-900-d-d-davlumbazli-8317078523-fan-capi-buyuk-19-103-298",
+        "https://esensogutma.com/urun/klima-dis-unite-yer-takozu-buyuk-60x1"
+      ]
+    },
+    {
+      "token": "kompresorler",
+      "count": 42,
+      "domains": [
+        "esensogutma.com"
+      ],
+      "samples": [
+        "https://esensogutma.com/urun/danfoss-bock-hgx34e-215-4s-5-0-hp-yari-hermetik-kompresorler-097c3064-02-020-227",
+        "https://esensogutma.com/urun/danfoss-bock-hgx44e-665-4s-20-hp-yari-hermetik-kompresorler-097c3686-02-020-233"
+      ]
+    },
+    {
+      "token": "kanatli",
+      "count": 42,
+      "domains": [
+        "esensogutma.com"
+      ],
+      "samples": [
+        "https://esensogutma.com/urun/ebmpapst-r4e400ab2305-geriye-egik-seyrek-kanatli-plug-fan-220v-40-103-113",
+        "https://esensogutma.com/urun/ebmpapst-k2e225ra9201-geriye-egik-seyrek-kanatli-plug-fan-220v-kaideli-yuksek-devir-40-103-139"
+      ]
+    },
+    {
+      "token": "ecoline",
+      "count": 41,
+      "domains": [
+        "esensogutma.com"
+      ],
+      "samples": [
+        "https://esensogutma.com/urun/bitzer-8ge-60y-ecoline-yari-hermetik-kompresor-02-007-115",
+        "https://esensogutma.com/urun/bitzer-2hes-1y-ecoline-yari-hermetik-kompresor-02-007-082"
+      ]
+    },
+    {
+      "token": "termostati",
+      "count": 41,
+      "domains": [
+        "esensogutma.com"
+      ],
+      "samples": [
+        "https://esensogutma.com/urun/danfoss-077b7102-k50p-1126-001-dondurma-termostati",
+        "https://esensogutma.com/urun/aldag-fan-coil-termostati-t-6373b1064-109-223-002"
+      ]
+    },
+    {
+      "token": "adaptoru",
+      "count": 41,
+      "domains": [
+        "esensogutma.com"
+      ],
+      "samples": [
+        "https://esensogutma.com/urun/weh-tw111-kirmizi-r410-icin-5-16-servis-vanasi-hizli-baglanti-adaptoru-42-259-001",
+        "https://esensogutma.com/urun/panasonic-yag-seviye-regulator-adaptoru-1-2-rakordan-flansliya-donusturucu-77-16"
+      ]
+    },
+    {
+      "token": "bristol",
+      "count": 40,
+      "domains": [
+        "esensogutma.com"
+      ],
+      "samples": [
+        "https://esensogutma.com/urun/bristol-h2bg-094-dbee-hermetik-kompresor-8-hp-380v-r-22-orta-ve-yuksek-basinc-02-009-020",
+        "https://esensogutma.com/urun/bristol-h2ng-184-dpee-hermetik-kompresor-14-hp-380v-r-22-orta-ve-yuksek-basinc-02-009-021"
+      ]
+    },
+    {
+      "token": "geriye",
+      "count": 40,
+      "domains": [
+        "esensogutma.com"
+      ],
+      "samples": [
+        "https://esensogutma.com/urun/ebmpapst-r4e400ab2305-geriye-egik-seyrek-kanatli-plug-fan-220v-40-103-113",
+        "https://esensogutma.com/urun/ebmpapst-k2e225ra9201-geriye-egik-seyrek-kanatli-plug-fan-220v-kaideli-yuksek-devir-40-103-139"
+      ]
+    },
+    {
+      "token": "errecom",
+      "count": 39,
+      "domains": [
+        "esensogutma.com"
+      ],
+      "samples": [
+        "https://esensogutma.com/urun/errecom-pag-100-yag-0-5-lt-ol6003-m-p2-48-108-030",
+        "https://esensogutma.com/urun/errecom-tbk311-5-16-3-lu-hortum-42-108-001"
+      ]
+    },
+    {
+      "token": "yelken",
+      "count": 39,
+      "domains": [
+        "esensogutma.com"
+      ],
+      "samples": [
+        "https://esensogutma.com/urun/yelken-sbl-84-230-gs-lt-wof-sc3-evaporator-17-363-008",
+        "https://esensogutma.com/urun/yelken-yel-sdz-20-lp-refcomp-kompresorlu-deepfreeze-sogutma-grubu-20-hp-takim-51"
+      ]
+    },
+    {
+      "token": "havalandirma",
+      "count": 38,
+      "domains": [
+        "esensogutma.com"
+      ],
+      "samples": [
+        "https://esensogutma.com/urun/aksa-aks-680-180-18-cm-radyal-fan-asansor-havalandirma-fani-38-273-001",
+        "https://esensogutma.com/urun/lionball-lb65180-18-cm-2100-d-d-230v-26-5-watt-radyal-fan-asansor-havalandirma-fani-38-274-001"
+      ]
+    },
+    {
+      "token": "frigocraft",
+      "count": 37,
+      "domains": [
+        "esensogutma.com"
+      ],
+      "samples": [
+        "https://esensogutma.com/urun/frigocraft-ea-240ac6-a01-kp-split-cihaz-ic-unitesi-17-350-001",
+        "https://esensogutma.com/urun/frigocraft-eb-230bc8-a03-s-split-sogutma-grubu-ic-unitesi-17-350-005"
+      ]
+    },
+    {
+      "token": "metal",
+      "count": 37,
+      "domains": [
+        "esensogutma.com"
+      ],
+      "samples": [
+        "https://esensogutma.com/urun/endustriyel-buzdolabi-metal-yaprak-mentese-i-12",
+        "https://esensogutma.com/urun/pm-352-kondanser-fircasi-metal-46-171-031"
+      ]
+    },
+    {
+      "token": "seyrek",
+      "count": 37,
+      "domains": [
+        "esensogutma.com"
+      ],
+      "samples": [
+        "https://esensogutma.com/urun/ebmpapst-r4e400ab2305-geriye-egik-seyrek-kanatli-plug-fan-220v-40-103-113",
+        "https://esensogutma.com/urun/ebmpapst-k2e225ra9201-geriye-egik-seyrek-kanatli-plug-fan-220v-kaideli-yuksek-devir-40-103-139"
+      ]
+    },
+    {
+      "token": "secop",
+      "count": 37,
+      "domains": [
+        "esensogutma.com"
+      ],
+      "samples": [
+        "https://esensogutma.com/urun/secop-sc15clx-2-r-404a-50-hz-kompresor-104l2896-02-172-015",
+        "https://esensogutma.com/urun/secop-nle12-6mf2-r-134a-50-60-hz-kompresor-neu-6212-z-02-172-033"
+      ]
+    },
+    {
+      "token": "helisel",
+      "count": 37,
+      "domains": [
+        "esensogutma.com"
+      ],
+      "samples": [
+        "https://esensogutma.com/urun/henry-ac-r-s-5185ce-helisel-tip-yag-ayirici-5-8-15-138-002",
+        "https://esensogutma.com/urun/gvn-os-hf-33b-54-2-helisel-tipi-flansli-yag-ayirici-2-1-8-15-046-031"
+      ]
+    },
+    {
+      "token": "vanasiz",
+      "count": 36,
+      "domains": [
+        "esensogutma.com"
+      ],
+      "samples": [
+        "https://esensogutma.com/urun/panasonic-5cf227sa04-20-hp-380v-r-410a-vanasiz-scroll-kompresor-02-160-096",
+        "https://esensogutma.com/urun/panasonic-cscn-903-h8k-12-hp-380v-r-404a-r-407c-r-134a-vanasiz-scroll-kompresor-02-160-011"
+      ]
+    },
+    {
+      "token": "kafessiz",
+      "count": 36,
+      "domains": [
+        "esensogutma.com"
+      ],
+      "samples": [
+        "https://esensogutma.com/urun/ebmpapst-170-mm-emici-aksiyel-fan-a2d170aa0401-380v-tel-kafessiz-yuksek-devir-19-103-320",
+        "https://esensogutma.com/urun/ebmpapst-800-mm-emici-aksiyel-fan-a6d800ad0101-106aa0045-380v-900-d-d-davlumbazsiz-tel-kafessiz-19-103-299"
+      ]
+    },
+    {
+      "token": "suniso",
+      "count": 36,
+      "domains": [
+        "esensogutma.com"
+      ],
+      "samples": [
+        "https://esensogutma.com/urun/suniso-4gs-r-22-kompresor-yagi-20-lt-mineral-48-085-005",
+        "https://esensogutma.com/urun/suniso-sl-46-kompresor-yagi-poe-46-20-lt-polyester-48-085-016"
+      ]
+    },
+    {
+      "token": "kelepce",
+      "count": 36,
+      "domains": [
+        "esensogutma.com"
+      ],
+      "samples": [
+        "https://esensogutma.com/urun/baykara-metal-kelepce-somunlu-3-4-m8-sikma-araligi-25-28-80-315-008",
+        "https://esensogutma.com/urun/kapali-plastik-kelepce-22-mm-sari-80-260-029"
+      ]
+    },
+    {
+      "token": "eliwell",
+      "count": 35,
+      "domains": [
+        "esensogutma.com"
+      ],
+      "samples": [
+        "https://esensogutma.com/urun/eliwell-otomatik-reset-yuksek-basin-presostati-d17p30am1ms400",
+        "https://esensogutma.com/urun/eliwell-demir-uclu-ntc-sensor-5-mt-26-023-100"
+      ]
+    },
+    {
+      "token": "aksesuar",
+      "count": 35,
+      "domains": [
+        "esensogutma.com",
+        "vrfklima.com.tr"
+      ],
+      "samples": [
+        "https://esensogutma.com/urun/polyester-u-aksesuar-40-120-40-54-212-017",
+        "https://esensogutma.com/urun/hijyenik-zemin-aksesuar-i-sp-59-sp059-supurgelik"
+      ]
+    },
+    {
+      "token": "manson",
+      "count": 35,
+      "domains": [
+        "esensogutma.com"
+      ],
+      "samples": [
+        "https://esensogutma.com/urun/thermotrick-bakir-manson-54-mm-2-1-8-12-195-320",
+        "https://esensogutma.com/urun/thermotrick-bakir-manson-12-mm-1-2-12-195-306"
+      ]
+    },
+    {
+      "token": "surucu",
+      "count": 35,
+      "domains": [
+        "esensogutma.com"
+      ],
+      "samples": [
+        "https://esensogutma.com/urun/dixell-iev24d-1n1c0-elektronik-genlesme-vanasi-icin-surucu-26-023-060",
+        "https://esensogutma.com/urun/invt-gd20-0r7g-4-genel-amacli-surucu-380v-0-75-kw-2-5a-47-332-001"
+      ]
+    },
+    {
+      "token": "kilit",
+      "count": 34,
+      "domains": [
+        "esensogutma.com"
+      ],
+      "samples": [
+        "https://esensogutma.com/urun/endustriyel-buzdolabi-yan-kilit-or-3153-61-182-154",
+        "https://esensogutma.com/urun/firin-kilit-or-3333-61-211-199"
+      ]
+    },
+    {
+      "token": "serit",
+      "count": 34,
+      "domains": [
+        "esensogutma.com"
+      ],
+      "samples": [
+        "https://esensogutma.com/urun/t-cold-tcrk-914-t-macunlu-izolasyon-serit-9-14-mt-maymun-sakizi-ptt-bant-ziftli-",
+        "https://esensogutma.com/urun/pvc-serit-perde-120-200-60-219-041"
+      ]
+    },
+    {
+      "token": "levha",
+      "count": 34,
+      "domains": [
+        "esensogutma.com"
+      ],
+      "samples": [
+        "https://esensogutma.com/urun/yapiskanli-kaucuk-levha-izolasyon-19-mm-12-m2-68-064-015",
+        "https://esensogutma.com/urun/yapiskanli-kaucuk-levha-izolasyon-6-mm-38-4-m2-68-064-060"
+      ]
+    },
+    {
+      "token": "emisli",
+      "count": 34,
+      "domains": [
+        "esensogutma.com"
+      ],
+      "samples": [
+        "https://esensogutma.com/urun/ebmpapst-g2e085aa0101-salyangoz-tip-tek-emisli-radyal-fan-220v-38-103-274",
+        "https://esensogutma.com/urun/ebmpapst-d3g160lv1330-ec-cift-emisli-radyal-fan-50-103-016"
+      ]
+    },
+    {
+      "token": "genlesme",
+      "count": 33,
+      "domains": [
+        "esensogutma.com"
+      ],
+      "samples": [
+        "https://esensogutma.com/urun/sporlan-seri-gs-elektronik-genlesme-valfi",
+        "https://esensogutma.com/urun/carel-e4v95bst00-elektronik-genlesme-valfi"
+      ]
+    },
+    {
+      "token": "frigoblock",
+      "count": 33,
+      "domains": [
+        "esensogutma.com"
+      ],
+      "samples": [
+        "https://esensogutma.com/urun/frigoblock-pse-35-22-6-sc2-3-hp-soguk-350mm-evaporator-sc2-6-715-watt-17-265-041",
+        "https://esensogutma.com/urun/frigoblock-pse-40-22-8-fs-315-sz-evaporator-sc2-7-511-watt-17-265-052"
+      ]
+    },
+    {
+      "token": "channel",
+      "count": 33,
+      "domains": [
+        "esensogutma.com"
+      ],
+      "samples": [
+        "https://esensogutma.com/urun/sanhua-micro-channel-eu09-kondenser-z011-100-166-022",
+        "https://esensogutma.com/urun/sanhua-z011-eu07-micro-channel-heat-exchanger-100-166-008"
+      ]
+    },
+    {
+      "token": "alttan",
+      "count": 32,
+      "domains": [
+        "esensogutma.com"
+      ],
+      "samples": [
+        "https://esensogutma.com/urun/coldgauge-202-yuksek-basinc-alttan-cikisli-manometre-43-203-003",
+        "https://esensogutma.com/urun/fresco-gliserinli-flansli-alttan-cikisli-manometre"
+      ]
+    },
+    {
+      "token": "coolmount",
+      "count": 32,
+      "domains": [
+        "esensogutma.com"
+      ],
+      "samples": [
+        "https://esensogutma.com/urun/coolmount-klima-montaj-kiti-al-cu-1-4-3-8-5-mt-23-011-002",
+        "https://esensogutma.com/urun/coolmount-klima-montaj-kiti-al-cu-1-4-5-8-7-mt"
+      ]
+    },
+    {
+      "token": "tandem",
+      "count": 32,
+      "domains": [
+        "esensogutma.com"
+      ],
+      "samples": [
+        "https://esensogutma.com/urun/mitsubishi-an52ybumt-r410a-46-400-btu-tandem-uyumlu-kompresor-02-062-083",
+        "https://esensogutma.com/urun/xecom-xa350b-a1-101-kaynakli-r407-scroll-kompresor-12-hp-380v-tandem-uyumlu-02-161-113"
+      ]
+    },
+    {
+      "token": "takimi",
+      "count": 32,
+      "domains": [
+        "esensogutma.com"
+      ],
+      "samples": [
+        "https://esensogutma.com/urun/thermotrick-ct-278-sisirmeli-havsa-takimi-boru-makasli-46-195-012",
+        "https://esensogutma.com/urun/hijyenik-i-756-hp-01-sp070-sp043t-aksesuar-70-lik-profil-takimi-soguk-oda-icin-54-212-079"
+      ]
+    },
+    {
+      "token": "aluminyum",
+      "count": 31,
+      "domains": [
+        "esensogutma.com"
+      ],
+      "samples": [
+        "https://esensogutma.com/urun/aluminyum-folyo-bant-48x25-mm-takviyeli",
+        "https://esensogutma.com/urun/thermotrick-aluminyum-1-evaporator-gideri-damlalik"
+      ]
+    },
+    {
+      "token": "kondenser",
+      "count": 31,
+      "domains": [
+        "esensogutma.com"
+      ],
+      "samples": [
+        "https://esensogutma.com/urun/gunay-50-m2-gk-50-150-tek-davlumbazli-kondenser-18-134-023",
+        "https://esensogutma.com/urun/sanhua-micro-channel-eu09-kondenser-z011-100-166-022"
+      ]
+    },
+    {
+      "token": "genel",
+      "count": 31,
+      "domains": [
+        "esensogutma.com"
+      ],
+      "samples": [
+        "https://esensogutma.com/urun/invt-gd20-0r7g-4-genel-amacli-surucu-380v-0-75-kw-2-5a-47-332-001",
+        "https://esensogutma.com/urun/invt-gd20-1r5g-4-genel-amacli-surucu-380v-1-50-kw-4-2a-47-332-002"
+      ]
+    },
+    {
+      "token": "perde",
+      "count": 31,
+      "domains": [
+        "esensogutma.com"
+      ],
+      "samples": [
+        "https://esensogutma.com/urun/pvc-serit-perde-120-200-60-219-041",
+        "https://esensogutma.com/urun/pvc-serit-perde-buzlu-80-210-60-219-073"
+      ]
+    },
+    {
+      "token": "karyap",
+      "count": 30,
+      "domains": [
+        "esensogutma.com"
+      ],
+      "samples": [
+        "https://esensogutma.com/urun/karyap-kks-1-800-karaman-evaporator-17-391-002",
+        "https://esensogutma.com/urun/karyap-ozel-evaporator-17-391-034"
+      ]
+    },
+    {
+      "token": "yandan",
+      "count": 29,
+      "domains": [
+        "esensogutma.com"
+      ],
+      "samples": [
+        "https://esensogutma.com/urun/blue-blr-vlra-1055-dikey-likit-deposu-10-lt-yandan-cikisli-5-8-16-199-007",
+        "https://esensogutma.com/urun/refricomp-rdg-15-ods-15-lt-yandan-cikisli-5-8-b17-15-50-a-vlr-16-289-134"
+      ]
+    },
+    {
+      "token": "kangal",
+      "count": 29,
+      "domains": [
+        "esensogutma.com"
+      ],
+      "samples": [
+        "https://esensogutma.com/urun/bakir-kangal-boru-5-8-1-00-mm-15-87-1-00-mm",
+        "https://esensogutma.com/urun/bakir-kangal-boru-06-1-00-mm-vrv-11-047-097"
+      ]
+    },
+    {
+      "token": "sibop",
+      "count": 29,
+      "domains": [
+        "esensogutma.com"
+      ],
+      "samples": [
+        "https://esensogutma.com/urun/gmc-sibop-kapagi-89-044-006",
+        "https://esensogutma.com/urun/refco-a-31999-r-100-sibop-ignesi-100-adet-no-9883854-47-074-114"
+      ]
+    },
+    {
+      "token": "amacli",
+      "count": 29,
+      "domains": [
+        "esensogutma.com"
+      ],
+      "samples": [
+        "https://esensogutma.com/urun/invt-gd20-0r7g-4-genel-amacli-surucu-380v-0-75-kw-2-5a-47-332-001",
+        "https://esensogutma.com/urun/invt-gd20-1r5g-4-genel-amacli-surucu-380v-1-50-kw-4-2a-47-332-002"
+      ]
+    },
+    {
+      "token": "35x35",
+      "count": 28,
+      "domains": [
+        "esensogutma.com"
+      ],
+      "samples": [
+        "https://esensogutma.com/urun/gunay-94-24-1-2-evaporator-35x35-17-134-797",
+        "https://esensogutma.com/urun/gunay-225-24-1-2-evaporator-35x35-17-134-829"
+      ]
+    },
+    {
+      "token": "gliserinli",
+      "count": 28,
+      "domains": [
+        "esensogutma.com"
+      ],
+      "samples": [
+        "https://esensogutma.com/urun/fresco-gliserinli-flansli-alttan-cikisli-manometre",
+        "https://esensogutma.com/urun/t-cold-tc-250-gfr4-alcak-basinc-gliserinli-arkadan-cikisli-rakorlu-manometre-r-410a-43-165-006"
+      ]
+    },
+    {
+      "token": "arkadan",
+      "count": 28,
+      "domains": [
+        "esensogutma.com"
+      ],
+      "samples": [
+        "https://esensogutma.com/urun/t-cold-tc-250-gfr4-alcak-basinc-gliserinli-arkadan-cikisli-rakorlu-manometre-r-410a-43-165-006",
+        "https://esensogutma.com/urun/blow-tech-63-arkadan-cikisli-yuksek-basinc-gliserinli-flansli-manometre-43-199-005"
+      ]
+    }
+  ],
+  "technicalFieldStandards": [
+    "ölçü/çap (örn. 1/4\", 3/8\", mm)",
+    "debı/vakum/basınç (m³/h, bar, mbar)",
+    "çalışma sıcaklığı (°C)",
+    "gerilim/faz (V, Hz, faz)",
+    "uyumlu cihaz/marka/model",
+    "parça/SKU kodu",
+    "montaj ve servis notu",
+    "paket/kutu içeriği",
+    "stok ve termin durumu"
+  ],
+  "schemaObserved": {
+    "withProductOffer": 0,
+    "withFaq": 0,
+    "note": "Rakip sitemap/ana sayfa sinyalleri; ürün sayfaları tek tek taranmadı"
+  },
+  "manualItems": [
+    "Eksik ürün aileleri için tedarikçi fiyat/stok teyidi",
+    "Yeni kategori ağacı kararı",
+    "Ürün bazlı teknik değerlerin tedarikçi kataloglarından doğrulanması"
+  ],
+  "sitemapLocsByDomain": {
+    "yedepa.com": 16,
+    "esensogutma.com": 11944,
+    "brulorparcasi.com": 42,
+    "isk-market.com": 19,
+    "ventecihaz.com": 11,
+    "iklimyedekparca.com": 28,
+    "sogutmamarketim.com": 0,
+    "sogutmamarket.com": 4,
+    "karmakmarket.com": 19,
+    "liderklima.com.tr": 8,
+    "vrfklima.com.tr": 187,
+    "termmarket.com.tr": 10,
+    "dogaliklimlendirme.com": 7
+  }
+}

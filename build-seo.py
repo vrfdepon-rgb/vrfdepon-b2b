@@ -73,6 +73,7 @@ def load_products() -> list[dict]:
                 "stock": p.get("stock"),
                 "fullDesc": str(p.get("fullDesc") or "").strip(),
                 "video": str(p.get("video") or "").strip(),
+                "specs": p.get("specs") or {},
             }
         )
     return cleaned

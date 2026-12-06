@@ -1793,6 +1793,10 @@ function renderFilterOptions(){
           ['Fiyatlandırma', 'Net + %20 KDV (B2B)'],
           ['Teknik Özet', p.aeoSummary || p.seoDesc || '-']
         ];
+        if(p && p.specs){
+          var sp=p.specs;
+          [['Ölçü / Çap',sp['ölçü_çap']],['Debi / Vakum / Basınç',sp['debı_vakum_basınç']],['Çalışma Sıcaklığı',sp['çalışma_sıcaklığı']],['Gerilim / Faz',sp['gerilim_faz']],['Uyumlu Marka',sp['uyumlu_marka']],['Paket / Kutu İçeriği',sp['paket_icerigi']],['Montaj / Servis Notu',sp['montaj_notu']]].forEach(function(r){ if(r[1]) specs.push([r[0],r[1]]); });
+        }
         byId('pdpSpecs').innerHTML = specs.map(function(r){ return '<tr><td>'+esc(r[0])+'</td><td>'+esc(r[1])+'</td></tr>'; }).join('');
         // Teknik özet
         var geo = byId('pdpGeoSummary');
