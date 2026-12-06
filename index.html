@@ -307,9 +307,15 @@
     @media(max-width:800px){.pdp-grid{grid-template-columns:1fr;}}
     .pdp-img-wrap{position:relative;border:1px solid #eee;border-radius:8px;background:#fff;min-height:320px;display:flex;align-items:center;justify-content:center;overflow:hidden;cursor:crosshair}
     .pdp-main-img{max-width:100%;max-height:420px;object-fit:contain;display:block}
-    .pdp-lens{display:none;position:absolute;border:1px solid #9aa7b2;background:rgba(255,255,255,.28);box-shadow:0 0 0 1px rgba(0,0,0,.08) inset;width:140px;height:140px;pointer-events:none}
-    .pdp-zoom-result{display:none;position:absolute;left:calc(100% + 16px);top:0;width:420px;height:420px;border:1px solid #d5d9d9;background-repeat:no-repeat;background-color:#fff;z-index:30;box-shadow:0 8px 24px rgba(0,0,0,.16);border-radius:8px;image-rendering:-webkit-optimize-contrast;image-rendering:crisp-edges;backface-visibility:hidden;transform:translateZ(0)}
+    .pdp-lens{display:none;position:absolute;border:2px solid #007185;background:rgba(255,255,255,.22);box-shadow:0 0 0 1px rgba(0,0,0,.10) inset;width:160px;height:160px;pointer-events:none;z-index:5}
+    .pdp-zoom-result{display:none;position:fixed;border:1px solid #d5d9d9;background-repeat:no-repeat;background-color:#fff;z-index:10050;box-shadow:0 10px 34px rgba(0,0,0,.22);border-radius:10px;image-rendering:auto;backface-visibility:hidden;transform:translateZ(0);max-width:min(72vw, 980px);max-height:min(82vh, 920px)}
     .pdp-zoom-result.is-empty{display:none !important}
+    .pdp-img-wrap{cursor:zoom-in}
+    .pdp-lightbox{display:none;position:fixed;inset:0;background:rgba(15,17,17,.88);z-index:12000;align-items:center;justify-content:center;padding:24px}
+    .pdp-lightbox.show{display:flex}
+    .pdp-lightbox img{max-width:96vw;max-height:92vh;width:auto;height:auto;object-fit:contain;background:#fff;border-radius:8px;image-rendering:auto;box-shadow:0 10px 40px rgba(0,0,0,.45)}
+    .pdp-lightbox-close{position:absolute;top:14px;right:18px;background:#fff;border:none;border-radius:999px;width:44px;height:44px;font-size:28px;line-height:1;cursor:pointer;color:#111}
+    .pdp-lightbox-cap{position:absolute;left:24px;bottom:16px;color:#fff;font-size:13px;max-width:80vw;opacity:.92}
     .pdp-left{position:relative}
     .pdp-thumbs{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
     .pdp-thumbs img{width:56px;height:56px;object-fit:contain;border:1px solid #d5d9d9;border-radius:4px;cursor:pointer;background:#fff}
@@ -676,6 +682,11 @@
               <div id="pdpLens" class="pdp-lens"></div>
             </div>
             <div class="pdp-zoom-result" id="pdpZoomResult"></div>
+          <div class="pdp-lightbox" id="pdpLightbox" aria-hidden="true">
+            <button type="button" class="pdp-lightbox-close" id="pdpLightboxClose" aria-label="Kapat">×</button>
+            <img id="pdpLightboxImg" src="" alt="">
+            <div class="pdp-lightbox-cap" id="pdpLightboxCap"></div>
+          </div>
             <div class="small" style="margin-top:8px;color:#565959;text-align:center">Büyütmek için görselin üzerine gelin (mobilde görsele dokunun)</div>
             <div id="pdpThumbs" class="pdp-thumbs"></div>
           </div>
@@ -1884,6 +1895,122 @@ function renderFilterOptions(){
           return '<button type="button" class="pdp-var'+(active?' active':'')+'" data-variant-sku="'+esc(x.sku)+'">'+esc(variantLabel(x))+'</button>';
         }).join('');
         wrap.style.display='block';
+      }
+      function renderPdpThumbs(p){
+        var box = byId('pdpThumbs'); if(!box) return;
+        var imgs = [];
+        // SADECE seçili ürünün kendi görselleri (başka ürün görseli karıştırma yok)
+        if(p && p.image) imgs.push(String(p.image));
+        if(p && Array.isArray(p.images)){
+          p.images.forEach(function(src){ if(src && imgs.indexOf(String(src))===-1) imgs.push(String(src)); });
+        }
+        imgs = imgs.filter(function(src, i){ return !!src && imgs.indexOf(src)===i; });
+        box.innerHTML = imgs.length ? imgs.map(function(src,i){ return '<img src="'+esc(src)+'" class="'+(i===0?'active':'')+'" data-pdpimg="'+esc(src)+'" alt="'+esc((p&&p.name)||'Ürün görseli')+'" loading="lazy" onerror="this.style.display=\'none\'">'; }).join('') : '';
+        box.querySelectorAll('[data-pdpimg]').forEach(function(im){
+          im.addEventListener('click', function(){
+            box.querySelectorAll('img').forEach(function(x){x.classList.remove('active');});
+            im.classList.add('active');
+            var main=byId('seoImg'); if(main){ main.src=im.getAttribute('data-pdpimg'); main.style.display='block'; main.alt=(p&&p.name)||''; }
+            setupPdpZoom();
+          });
+        });
+      }
+
+      function openPdpLightbox(src, alt){
+        var lb=byId('pdpLightbox'), im=byId('pdpLightboxImg'), cap=byId('pdpLightboxCap');
+        if(!lb||!im) return;
+        if(!src) return;
+        im.src = src;
+        im.alt = alt || '';
+        if(cap) cap.textContent = alt || '';
+        lb.classList.add('show');
+        lb.setAttribute('aria-hidden','false');
+      }
+      function closePdpLightbox(){
+        var lb=byId('pdpLightbox'), im=byId('pdpLightboxImg');
+        if(im) im.src='';
+        if(lb){ lb.classList.remove('show'); lb.setAttribute('aria-hidden','true'); }
+      }
+      (function bindPdpLightbox(){
+        var lb=byId('pdpLightbox'), btn=byId('pdpLightboxClose');
+        if(btn) btn.addEventListener('click', function(e){ e.preventDefault(); e.stopPropagation(); closePdpLightbox(); });
+        if(lb) lb.addEventListener('click', function(e){ if(e.target===lb) closePdpLightbox(); });
+        document.addEventListener('keydown', function(e){ if(e.key==='Escape') closePdpLightbox(); });
+      })();
+      function setupPdpZoom(){
+        var wrap = byId('pdpImgWrap'); var img = byId('seoImg'); var lens = byId('pdpLens'); var result = byId('pdpZoomResult');
+        if(!wrap||!img||!lens||!result) return;
+        lens.style.display='none'; result.style.display='none';
+        result.classList && result.classList.remove('is-empty');
+        if(!img.getAttribute('src') || img.style.display==='none'){
+          result.style.backgroundImage='none';
+          result.classList && result.classList.add('is-empty');
+          wrap.onmousemove=null; wrap.onmouseleave=null; wrap.onclick=null; return;
+        }
+        result.style.backgroundImage = "url('"+(img.currentSrc||img.src||'')+"')";
+        function getScale(rect){
+          var nw = img.naturalWidth || 0;
+          var nh = img.naturalHeight || 0;
+          if(!nw || !nh || !rect.width) return 1.6;
+          var maxByW = nw / rect.width;
+          var maxByH = nh / rect.height;
+          var naturalMax = Math.min(maxByW, maxByH);
+          // Prefer showing real pixels when source is large; cap to avoid absurd size
+          var scale = Math.min(3.0, Math.max(1.6, Math.min(naturalMax, 3.0)));
+          if(naturalMax < 1.4) scale = Math.max(1.15, naturalMax); // very small source: avoid blurry upscale
+          return scale;
+        }
+        function placeResult(rect){
+          var gap = 18;
+          var left = Math.round(rect.right + gap);
+          var top = Math.round(Math.max(12, rect.top));
+          var availW = window.innerWidth - left - 16;
+          var availH = window.innerHeight - top - 16;
+          if(availW < 360){ result.style.display='none'; result.classList && result.classList.add('is-empty'); return null; }
+          var w = Math.max(420, Math.min(980, availW));
+          var h = Math.max(420, Math.min(920, availH, w));
+          // try to align to image height when sensible
+          var desiredH = Math.max(420, Math.min(920, rect.height * 1.15));
+          h = Math.max(420, Math.min(h, desiredH, availH));
+          result.style.left = left + 'px';
+          result.style.top = top + 'px';
+          result.style.width = Math.round(w) + 'px';
+          result.style.height = Math.round(h) + 'px';
+          result.classList && result.classList.remove('is-empty');
+          return {w:w,h:h};
+        }
+        function move(e){
+          if(window.innerWidth <= 900) return;
+          if(!img.src || img.style.display==='none') return;
+          if(!img.naturalWidth || !img.naturalHeight){ lens.style.display='none'; result.style.display='none'; return; }
+          var rect = img.getBoundingClientRect();
+          var placed = placeResult(rect);
+          if(!placed){ lens.style.display='none'; return; }
+          var x = (e.clientX - rect.left); var y = (e.clientY - rect.top);
+          if(x<0||y<0||x>rect.width||y>rect.height){ lens.style.display='none'; result.style.display='none'; return; }
+          var scale = getScale(rect);
+          var lw = Math.max(90, Math.min(260, placed.w / scale));
+          var lh = Math.max(90, Math.min(260, placed.h / scale));
+          lens.style.width = lw + 'px';
+          lens.style.height = lh + 'px';
+          var lx = x - lw/2, ly = y - lh/2;
+          lx = Math.max(0, Math.min(lx, rect.width-lw));
+          ly = Math.max(0, Math.min(ly, rect.height-lh));
+          lens.style.left = (img.offsetLeft + lx) + 'px';
+          lens.style.top = (img.offsetTop + ly) + 'px';
+          lens.style.display='block'; result.style.display='block';
+          result.style.backgroundImage = "url('"+(img.currentSrc||img.src||'')+"')";
+          result.style.backgroundSize = (rect.width * scale) + 'px ' + (rect.height * scale) + 'px';
+          result.style.backgroundPosition = '-' + (lx * scale) + 'px -' + (ly * scale) + 'px';
+        }
+        wrap.onmousemove = move;
+        wrap.onmouseleave = function(){ lens.style.display='none'; result.style.display='none'; };
+        wrap.onclick = function(e){
+          if(e && e.target && e.target.closest && e.target.closest('.pdp-thumb')) return;
+          var src = img.currentSrc || img.src || '';
+          if(src) openPdpLightbox(src, img.alt || '');
+        };
+        img.onload = function(){ result.style.backgroundImage = "url('"+(img.currentSrc||img.src||'')+"')"; };
       }
       function renderPdpThumbs(p){
         var box = byId('pdpThumbs'); if(!box) return;
