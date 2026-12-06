@@ -377,6 +377,23 @@
     .sug-net{color:#B12704;font-weight:700}
     .sug-vat{color:#565959;font-size:11px}
     @media(max-width:700px){.search-suggest{right:0}}
+    #liveSearchDropdown{position:absolute;left:0;right:0;top:100%;background:#fff;border:1px solid #bbb;border-top:0;border-radius:0 0 6px 6px;box-shadow:0 6px 16px rgba(0,0,0,.18);z-index:200;max-height:420px;overflow:auto;}
+    .live-search-head{padding:8px 10px;border-bottom:1px solid #f0f0f0;background:#fafafa;display:flex;flex-wrap:wrap;gap:6px;align-items:center;}
+    .live-search-cat{border:1px solid #d5d9d9;background:#fff;color:#0f1111;border-radius:999px;padding:4px 10px;font-size:12px;cursor:pointer;}
+    .live-search-cat:hover{border-color:#007185;background:#f7fafa;}
+    .live-search-list{border-top:1px solid #f0f0f0;}
+    .live-sug-item{display:flex;gap:10px;align-items:center;padding:8px 10px;cursor:pointer;border-bottom:1px solid #f0f0f0;}
+    .live-sug-item:hover{background:#f7fafa;}
+    .live-sug-img{width:44px;height:44px;object-fit:contain;background:#fff;border:1px solid #eee;border-radius:4px;flex:0 0 44px;}
+    .live-sug-main{min-width:0;flex:1;}
+    .live-sug-name{font-size:13px;color:#0f1111;line-height:1.3;}
+    .live-sug-meta{font-size:11px;color:#565959;margin-top:2px;}
+    .live-sug-stock{font-size:11px;color:#067d62;margin-top:2px;}
+    .live-sug-price{margin-left:auto;text-align:right;white-space:nowrap;font-size:12px;}
+    .live-sug-net{color:#B12704;font-weight:700;}
+    .live-sug-vat{color:#565959;font-size:11px;}
+    .live-sug-foot{padding:8px;border-top:1px solid #f0f0f0;background:#fff;}
+    .live-sug-foot button{width:100%;border:0;background:#febd69;color:#111;font-weight:700;padding:9px;border-radius:6px;cursor:pointer;}
     .pdp-variant-wrap{margin:10px 0}
     .pdp-variant-title{font-size:13px;font-weight:700;margin-bottom:6px}
     .pdp-variants{display:flex;flex-wrap:wrap;gap:8px}
@@ -401,8 +418,9 @@
         <div class="amz-search" role="search" style="position:relative">
           <select id="searchCategory" aria-label="Kategori seçin"><option value="all">Tüm Kategoriler</option></select>
           <input id="searchInput" type="search" placeholder="VRF Depo B2B'de ara: ürün, marka, SKU..." aria-label="Ürün ara" autocomplete="off">
+          <button id="liveSearchClear" type="button" aria-label="Temizle">✕</button>
           <button id="searchBtn" type="button" aria-label="Ara">🔍</button>
-          <div id="searchSuggest" class="search-suggest" style="display:none"></div>
+          <div id="liveSearchDropdown" class="live-search" style="display:none"></div>
         </div>
         <div class="amz-right">
           <button class="amz-link" type="button" id="openQuoteTop"><span>Klimatech B2B</span><strong>Kurumsal &amp; Hızlı Proforma</strong></button>
@@ -1021,6 +1039,8 @@ var CATALOGS = [
       var shownCount = PAGE_SIZE;
       var lastRenderedList = [];
       var highlightSku = '';
+      var liveSearchState = {q:'', items:[], active:0};
+      var liveSearchTimer = null;
 
       function byId(id){
         var el = document.getElementById(id);
@@ -2527,36 +2547,95 @@ function renderFilterOptions(){
         closeLeadModal();
       }
 
-      function renderSearchSuggest(){
-        var box = byId('searchSuggest'); var inp = byId('searchInput'); if(!box||!inp) return;
-        var q = lower(inp.value||'').trim();
-        if(q.length < 2){ box.style.display='none'; box.innerHTML=''; return; }
-        var parts = q.split(/\s+/).filter(Boolean);
-        var matches = PRODUCTS.filter(function(p){
-          var hay = lower((p.name||'')+' '+(p.brand||'')+' '+(p.sku||'')+' '+(p.cat||''));
-          for(var i=0;i<parts.length;i++){ if(hay.indexOf(parts[i])===-1) return false; }
-          return true;
-        }).slice(0,8);
-        if(!matches.length){ box.style.display='none'; box.innerHTML=''; return; }
-        box.innerHTML = matches.map(function(p){
-          var img = p.image ? '<img class="sug-img" src="'+esc(p.image)+'" alt="" loading="lazy" onerror="this.style.display=\'none\'">' : '<div class="sug-img" style="display:flex;align-items:center;justify-content:center;color:#999;font-size:10px">Görsel</div>';
-          return '<div class="sug-item" data-suggest-sku="'+esc(p.sku)+'">' + img +
-            '<div style="min-width:0"><div class="sug-name">'+esc(p.name)+'</div><div class="sug-meta">'+esc(p.brand||'')+' • SKU: '+esc(p.sku||'')+'</div></div>' +
-            '<div class="sug-price"><div class="sug-net">'+money(p.netPrice)+'</div><div class="sug-vat">KDV: '+money(Number(p.netPrice||0)*1.2)+'</div></div>' +
+      function liveSearchTokens(q){ var t=String(q||'').trim().toLocaleLowerCase('tr').split(/\s+/).filter(Boolean); return t; }
+      function liveSearchHay(p){ return lower((p.name||'')+' '+(p.brand||'')+' '+(p.cat||'')+' '+(p.sku||'')+' '+(p.depot||'')+' '+(p.unit||'')+' '+(p.fullDesc||'')+' '+(p.aeoSummary||'')); }
+      function liveSearchScore(p, tokens){
+        var score = 0;
+        var sku = lower(p.sku || '');
+        var name = lower(p.name || '');
+        var brand = lower(p.brand || '');
+        tokens.forEach(function(t){
+          var tk = t;
+          if(sku === tk) score += 100;
+          else if(sku.startsWith(tk)) score += 90;
+          else if(name === tk) score += 80;
+          else if(name.startsWith(tk)) score += 60;
+          else if(name.includes(tk)) score += 40;
+          else if(brand === tk) score += 50;
+          else if(brand.startsWith(tk) || brand.includes(tk)) score += 40;
+          else score += 20;
+        });
+        return score;
+      }
+      function liveSearchProducts(list, q, category){
+        var tokens = liveSearchTokens(q);
+        if(tokens.length === 0) return [];
+        var cat = (category || byId('searchCategory').value || 'all');
+        var out = [];
+        (list || PRODUCTS).forEach(function(p){
+          if(cat && cat !== 'all' && (p.cat || '') !== cat) return;
+          var hay = liveSearchHay(p);
+          var ok = true;
+          for(var i=0;i<tokens.length;i++){ if(hay.indexOf(tokens[i]) === -1){ ok=false; break; } }
+          if(ok) out.push(p);
+        });
+        return out.sort(function(a,b){ return liveSearchScore(b,tokens) - liveSearchScore(a,tokens); });
+      }
+      function renderLiveSearch(){
+        var box = byId('liveSearchDropdown'); var inp = byId('searchInput'); if(!box||!inp) return;
+        var q = lower(inp.value || '');
+        if((q || '').trim().length < 2){ closeLiveSearch(); return; }
+        var items = liveSearchProducts(PRODUCTS, q, byId('searchCategory').value);
+        liveSearchState.items = items;
+        liveSearchState.active = 0;
+        var rows = items.slice(0,10);
+        if(!rows.length){ box.style.display='none'; box.innerHTML=''; return; }
+        var cats = {}; var brands = {};
+        items.forEach(function(p){
+          var c = p.cat || 'Genel'; cats[c] = (cats[c] || 0) + 1;
+          var b = p.brand || 'VRF Depo'; brands[b] = (brands[b] || 0) + 1;
+        });
+        var catHtml = Object.keys(cats).sort(function(a,b){ return a.localeCompare(b,'tr'); }).map(function(c){
+          return '<button type="button" class="live-search-cat" data-live-cat="'+esc(c)+'">Kategori: '+esc(c)+' ('+cats[c]+' ürün)</button>';
+        }).join('');
+        var brandHtml = Object.keys(brands).sort(function(a,b){ return a.localeCompare(b,'tr'); }).map(function(b){
+          return '<button type="button" class="live-search-cat" data-live-brand="'+esc(b)+'">Marka: '+esc(b)+' ('+brands[b]+' ürün)</button>';
+        }).join('');
+        var listHtml = rows.map(function(p){
+          var si = stockInfo(p);
+          var img = p.image ? '<img class="live-sug-img" src="'+esc(p.image)+'" alt="" loading="lazy" onerror="this.style.display=\'none\'">' : '<div class="live-sug-img" style="display:flex;align-items:center;justify-content:center;color:#999;font-size:10px">Görsel</div>';
+          var price = Number(p.netPrice || 0) > 0
+            ? '<div class="live-sug-net">'+money(p.netPrice)+'</div><div class="live-sug-vat">KDV: '+money(Number(p.netPrice||0)*1.2)+'</div>'
+            : '<div class="live-sug-net">Fiyat için teklif isteyin</div>';
+          return '<div class="live-sug-item" data-suggest-sku="'+esc(p.sku)+'">' +
+            img +
+            '<div class="live-sug-main">' +
+              '<div class="live-sug-name">'+esc(p.name)+'</div>' +
+              '<div class="live-sug-meta">'+esc(p.brand||'')+' • SKU: '+esc(p.sku||'')+'</div>' +
+              '<div class="live-sug-stock">'+esc(si.text)+'</div>' +
+            '</div>' +
+            '<div class="live-sug-price">'+price+'</div>' +
           '</div>';
         }).join('');
+        box.innerHTML = '<div class="live-search-head">'+catHtml+brandHtml+'</div><div class="live-search-list">'+listHtml+'</div><div class="live-sug-foot"><button type="button" id="liveSearchAllBtn">Tüm '+items.length+' sonucu görüntüle →</button></div>';
         box.style.display='block';
       }
-      function closeSearchSuggest(){ var box=byId('searchSuggest'); if(box){ box.style.display='none'; } }
+      function closeLiveSearch(){ var box=byId('liveSearchDropdown'); if(box){ box.style.display='none'; box.innerHTML=''; } }
 
       function bindEvents(){
         document.addEventListener('click', function(e){
         try{ if(e.target && e.target.closest && e.target.closest('a[href^="tel:"]')){ trackEvent('contact_phone',{value:0}); trackConversion('phone',0); } }catch(err){}
         var sug = e.target.closest('[data-suggest-sku]');
-        if(sug){ var sku=sug.getAttribute('data-suggest-sku'); closeSearchSuggest(); openProductDetail(sku); return; }
+        if(sug){ var sku=sug.getAttribute('data-suggest-sku'); closeLiveSearch(); openProductDetail(sku); return; }
         var vbtn = e.target.closest('[data-variant-sku]');
         if(vbtn){ var vsku=vbtn.getAttribute('data-variant-sku'); if(vsku) openProductDetail(vsku); return; }
-        if(!e.target.closest('.amz-search')) closeSearchSuggest();
+        var liveAll = e.target.closest('#liveSearchAllBtn');
+        if(liveAll){ shownCount = (liveSearchState.items ? liveSearchState.items.length : 0); renderProducts(false); closeLiveSearch(); return; }
+        var liveBrand = e.target.closest('[data-live-brand]');
+        if(liveBrand){ var brandVal = liveBrand.getAttribute('data-live-brand'); closeLiveSearch(); byId('searchInput').value = brandVal; byId('searchCategory').value='all'; liveSearchState.q = brandVal; liveSearchState.items = liveSearchProducts(PRODUCTS, brandVal, 'all'); liveSearchState.active = 0; shownCount=PAGE_SIZE; renderProducts(false); return; }
+        var liveCat = e.target.closest('[data-live-cat]');
+        if(liveCat){ var catVal = liveCat.getAttribute('data-live-cat'); closeLiveSearch(); byId('searchCategory').value = catVal; shownCount=PAGE_SIZE; renderProducts(false); renderLiveSearch(); return; }
+        if(!e.target.closest('.amz-search')) closeLiveSearch();
         var seoBtn = e.target.closest('[data-seo]');
         if(seoBtn){ openSeoModal(seoBtn.getAttribute('data-seo')); return; }
         var qcat = e.target.closest('[data-qcat]');
@@ -2614,9 +2693,60 @@ function renderFilterOptions(){
         var copyCartBtn = byId('copyCartBtn'); if(copyCartBtn) copyCartBtn.addEventListener('click', copyCartLink);
         window.addEventListener('hashchange', function(){ if(location.hash.indexOf('#urun/')===0 || location.hash.indexOf('#sepet=')===0) handleHashRoute(); else if(seoCurrentSku) { byId('seoModal').classList.remove('show'); document.body.style.overflow=''; seoCurrentSku = ''; if(typeof window!=='undefined') window.seoCurrentSku = ''; var bar=byId('stickyBuyBar'); if(bar) bar.classList.remove('show'); } });
         var leadTop = byId('openLeadModalTop'); if(leadTop) leadTop.addEventListener('click', function(){ seoCurrentSku = ''; if(typeof window!=='undefined') window.seoCurrentSku = ''; openLeadModal(); });
-        byId('searchInput').addEventListener('keydown', function(e){ if(e.key==='Enter'){ e.preventDefault(); shownCount=PAGE_SIZE; renderProducts(false); } });
-        byId('searchInput').addEventListener('input', function(){ shownCount=PAGE_SIZE; renderProducts(false); renderSearchSuggest(); });
-        byId('searchCategory').addEventListener('change', function(){ shownCount=PAGE_SIZE; renderProducts(false); });
+        byId('searchInput').addEventListener('keydown', function(e){
+          if(e.key === 'ArrowDown' || e.key === 'ArrowUp'){
+            e.preventDefault();
+            var lb = byId('liveSearchDropdown');
+            if(!lb || lb.style.display === 'none') return;
+            var items = liveSearchState.items || [];
+            if(!items.length) return;
+            var ni = liveSearchState.active + (e.key === 'ArrowDown' ? 1 : -1);
+            if(ni < 0) ni = 0;
+            if(ni >= items.length) ni = items.length - 1;
+            liveSearchState.active = ni;
+            var rowEl = lb.querySelectorAll('.live-sug-item')[ni];
+            if(rowEl && rowEl.scrollIntoView) rowEl.scrollIntoView({block:'nearest'});
+            return;
+          }
+          if(e.key === 'Enter'){
+            e.preventDefault();
+            var lb2 = byId('liveSearchDropdown');
+            if(lb2 && lb2.style.display && lb2.style.display !== 'none'){
+              if(liveSearchState.items && liveSearchState.items.length){
+                var rowEl2 = lb2.querySelectorAll('.live-sug-item')[liveSearchState.active || 0];
+                var selSku = rowEl2 ? rowEl2.getAttribute('data-suggest-sku') : '';
+                if(selSku) openProductDetail(selSku);
+                return;
+              }
+            }
+            shownCount = PAGE_SIZE;
+            renderProducts(false);
+            return;
+          }
+          if(e.key === 'Escape'){
+            e.preventDefault();
+            closeLiveSearch();
+            return;
+          }
+        });
+        byId('searchInput').addEventListener('input', function(){
+          clearTimeout(liveSearchTimer);
+          var v = byId('searchInput').value || '';
+          if((v || '').trim().length < 2){ closeLiveSearch(); return; }
+          liveSearchTimer = setTimeout(function(){
+            liveSearchState.q = byId('searchInput').value || '';
+            liveSearchState.items = liveSearchProducts(PRODUCTS, liveSearchState.q, byId('searchCategory').value);
+            liveSearchState.active = 0;
+            renderLiveSearch();
+          }, 120);
+        });
+        byId('searchInput').addEventListener('focus', function(){
+          var fv = byId('searchInput').value || '';
+          if((fv || '').trim().length >= 2){ liveSearchState.q = fv; liveSearchState.items = liveSearchProducts(PRODUCTS, fv, byId('searchCategory').value); liveSearchState.active = 0; renderLiveSearch(); }
+        });
+        byId('liveSearchClear').addEventListener('click', function(){ byId('searchInput').value=''; closeLiveSearch(); });
+        byId('liveSearchAllBtn').addEventListener('click', function(){ if(liveSearchState.items){ shownCount = liveSearchState.items.length; } renderProducts(false); closeLiveSearch(); });
+        byId('searchCategory').addEventListener('change', function(){ shownCount=PAGE_SIZE; renderProducts(false); renderLiveSearch(); });
         byId('sortSelect').addEventListener('change', function(){ shownCount=PAGE_SIZE; renderProducts(false); });
         byId('loadMoreBtn').addEventListener('click', function(){ shownCount += PAGE_SIZE; renderProducts(false); });
         byId('clearFilters').addEventListener('click', clearFilters);
