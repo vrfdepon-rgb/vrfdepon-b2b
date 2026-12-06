@@ -295,7 +295,7 @@
       body:not(.print-proforma) #printArea{display:none !important}
       body:not(.print-proforma) #seoModal.show{display:block !important;position:static !important;inset:auto !important;background:#fff !important;padding:0 !important;overflow:visible !important}
       body:not(.print-proforma) #seoModal.show .modal{max-width:none !important;width:100% !important;box-shadow:none !important;border:0 !important;max-height:none !important;overflow:visible !important}
-      body:not(.print-proforma) .pdp-sticky-buy,.pdp-zoom-result,.pdp-lens,.pdp-lightbox,#cartDrawer,#cartBackdrop,.modal-backdrop:not(#seoModal){display:none !important}
+      body:not(.print-proforma) .pdp-sticky-buy,.pdp-zoom-result,.pdp-lens,#cartDrawer,#cartBackdrop,.modal-backdrop:not(#seoModal){display:none !important}
       body:not(.print-proforma) #seoModal .modal .close-btn, body:not(.print-proforma) #seoAdd, body:not(.print-proforma) #seoWa, body:not(.print-proforma) #seoPdf, body:not(.print-proforma) #seoClose2, body:not(.print-proforma) #pdpShareBtn, body:not(.print-proforma) #copySkuBtn, body:not(.print-proforma) #pdpThumbs, body:not(.print-proforma) #pdpBuyNow, body:not(.print-proforma) #pdpAddCart, body:not(.print-proforma) #pdpWhatsApp, body:not(.print-proforma) #pdpQtyMinus, body:not(.print-proforma) #pdpQtyPlus {display:none !important}
       body:not(.print-proforma) #pdpRelatedWrap, body:not(.print-proforma) #pdpFbtWrap, body:not(.print-proforma) .pdp-compare-bar {display:none !important}
       body:not(.print-proforma) .pdp-main-grid{grid-template-columns:280px 1fr !important}
@@ -337,11 +337,14 @@
     .pdp-zoom-result{display:none;position:fixed;border:1px solid #d5d9d9;background-repeat:no-repeat;background-color:#fff;z-index:10050;box-shadow:0 10px 34px rgba(0,0,0,.22);border-radius:10px;image-rendering:auto;backface-visibility:hidden;transform:translateZ(0);max-width:min(72vw, 980px);max-height:min(82vh, 920px)}
     .pdp-zoom-result.is-empty{display:none !important}
     .pdp-img-wrap{cursor:zoom-in}
-    .pdp-lightbox{display:none;position:fixed;inset:0;background:rgba(15,17,17,.88);z-index:12000;align-items:center;justify-content:center;padding:24px}
+    .pdp-lightbox{display:none;position:fixed;inset:0;background:rgba(0,0,0,0.85);z-index:12000;align-items:center;justify-content:center;padding:24px}
     .pdp-lightbox.show{display:flex}
-    .pdp-lightbox img{max-width:96vw;max-height:92vh;width:auto;height:auto;object-fit:contain;background:#fff;border-radius:8px;image-rendering:auto;box-shadow:0 10px 40px rgba(0,0,0,.45)}
-    .pdp-lightbox-close{position:absolute;top:14px;right:18px;background:#fff;border:none;border-radius:999px;width:44px;height:44px;font-size:28px;line-height:1;cursor:pointer;color:#111}
-    .pdp-lightbox-cap{position:absolute;left:24px;bottom:16px;color:#fff;font-size:13px;max-width:80vw;opacity:.92}
+    .pdp-lightbox img{max-width:min(92vw,980px);max-height:82vh;width:auto;height:auto;object-fit:contain;background:#fff;border-radius:8px;image-rendering:auto;box-shadow:0 10px 40px rgba(0,0,0,.45)}
+    .pdp-lightbox-close{position:absolute;top:14px;right:18px;z-index:6;background:#fff;color:#111;border:none;border-radius:999px;width:44px;height:44px;font-size:22px;line-height:1;cursor:pointer;box-shadow:0 4px 14px rgba(0,0,0,.35)}
+    .pdp-lightbox-back{position:absolute;top:14px;left:18px;z-index:6;background:#febd69;color:#111;border:none;border-radius:999px;padding:0 14px;height:44px;font-size:13px;font-weight:700;cursor:pointer;box-shadow:0 4px 14px rgba(0,0,0,.35)}
+    .pdp-lightbox-prev{position:absolute;top:50%;left:16px;transform:translateY(-50%);z-index:6;background:rgba(255,255,255,.92);color:#111;border:none;border-radius:999px;width:44px;height:44px;font-size:24px;cursor:pointer;line-height:1;box-shadow:0 4px 14px rgba(0,0,0,.35)}
+    .pdp-lightbox-next{position:absolute;top:50%;right:16px;transform:translateY(-50%);z-index:6;background:rgba(255,255,255,.92);color:#111;border:none;border-radius:999px;width:44px;height:44px;font-size:24px;cursor:pointer;line-height:1;box-shadow:0 4px 14px rgba(0,0,0,.35)}
+    .pdp-lightbox-cap{position:absolute;left:24px;right:24px;bottom:16px;color:#fff;font-size:13px;max-width:80vw;opacity:.92;text-align:center}
     .pdp-left{position:relative}
     .pdp-thumbs{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
     .pdp-thumbs img{width:56px;height:56px;object-fit:contain;border:1px solid #d5d9d9;border-radius:4px;cursor:pointer;background:#fff}
@@ -729,7 +732,10 @@
             </div>
             <div class="pdp-zoom-result" id="pdpZoomResult"></div>
           <div class="pdp-lightbox" id="pdpLightbox" aria-hidden="true">
-            <button type="button" class="pdp-lightbox-close" id="pdpLightboxClose" aria-label="Kapat">×</button>
+            <button type="button" class="pdp-lightbox-close" id="pdpLightboxClose" aria-label="Kapat">✕</button>
+            <button type="button" class="pdp-lightbox-back" id="pdpLightboxBack" aria-label="Geri">← Ürüne Dön</button>
+            <button type="button" class="pdp-lightbox-prev" id="pdpLightboxPrev" aria-label="Önceki">‹</button>
+            <button type="button" class="pdp-lightbox-next" id="pdpLightboxNext" aria-label="Sonraki">›</button>
             <img id="pdpLightboxImg" src="" alt="">
             <div class="pdp-lightbox-cap" id="pdpLightboxCap"></div>
           </div>
@@ -1041,6 +1047,8 @@ var CATALOGS = [
       var highlightSku = '';
       var liveSearchState = {q:'', items:[], active:0};
       var liveSearchTimer = null;
+      var pdpLightboxImages = [];
+      var pdpLightboxIdx = 0;
 
       function byId(id){
         var el = document.getElementById(id);
@@ -2106,21 +2114,49 @@ function renderFilterOptions(){
           im.addEventListener('click', function(){
             box.querySelectorAll('img').forEach(function(x){x.classList.remove('active');});
             im.classList.add('active');
-            var main=byId('seoImg'); if(main){ main.src=im.getAttribute('data-pdpimg'); main.style.display='block'; main.alt=(p&&p.name)||''; }
+            var src = im.getAttribute('data-pdpimg');
+            var main=byId('seoImg'); if(main && src){ main.src=src; main.style.display='block'; main.alt=(p&&p.name)||''; }
             setupPdpZoom();
+            if(src) openPdpLightbox(src, (p&&p.name)||'');
           });
         });
       }
 
-      function openPdpLightbox(src, alt){
+      function pdpLightboxProductImages(p){
+        var l = [];
+        if(p && p.image) l.push(String(p.image));
+        if(p && Array.isArray(p.images)) p.images.forEach(function(s){ if(s && l.indexOf(String(s)) === -1) l.push(String(s)); });
+        return l;
+      }
+      function openPdpLightboxAt(src, alt){
         var lb=byId('pdpLightbox'), im=byId('pdpLightboxImg'), cap=byId('pdpLightboxCap');
         if(!lb||!im) return;
         if(!src) return;
         im.src = src;
         im.alt = alt || '';
-        if(cap) cap.textContent = alt || '';
+        var p = (typeof seoCurrentSku !== 'undefined') ? getProduct(seoCurrentSku) : null;
+        var list = pdpLightboxProductImages(p);
+        var idx = list.indexOf(String(src));
+        if(idx === -1){ list = [String(src)]; idx = 0; }
+        pdpLightboxImages = list;
+        pdpLightboxIdx = idx;
+        var hasMany = list.length > 1;
+        var prev = byId('pdpLightboxPrev'), next = byId('pdpLightboxNext');
+        if(prev) prev.style.display = hasMany ? '' : 'none';
+        if(next) next.style.display = hasMany ? '' : 'none';
+        var capTxt = (p && (p.name || p.sku)) ? ((p.name || '') + ' — SKU: ' + (p.sku || '')) : (alt || 'Ürün Görseli');
+        if(cap) cap.textContent = capTxt;
         lb.classList.add('show');
         lb.setAttribute('aria-hidden','false');
+      }
+      function openPdpLightbox(src, alt){ openPdpLightboxAt(src, alt); }
+      function pdpLightboxNav(dir){
+        var list = pdpLightboxImages || [];
+        if(!list.length) return;
+        pdpLightboxIdx = (pdpLightboxIdx + dir + list.length) % list.length;
+        var src = list[pdpLightboxIdx];
+        var p = (typeof seoCurrentSku !== 'undefined') ? getProduct(seoCurrentSku) : null;
+        openPdpLightboxAt(src, (p && (p.name || '')) || '');
       }
       function closePdpLightbox(){
         var lb=byId('pdpLightbox'), im=byId('pdpLightboxImg');
@@ -2128,9 +2164,13 @@ function renderFilterOptions(){
         if(lb){ lb.classList.remove('show'); lb.setAttribute('aria-hidden','true'); }
       }
       (function bindPdpLightbox(){
-        var lb=byId('pdpLightbox'), btn=byId('pdpLightboxClose');
+        var lb=byId('pdpLightbox'), btn=byId('pdpLightboxClose'), back=byId('pdpLightboxBack');
         if(btn) btn.addEventListener('click', function(e){ e.preventDefault(); e.stopPropagation(); closePdpLightbox(); });
+        if(back) back.addEventListener('click', function(e){ e.preventDefault(); e.stopPropagation(); closePdpLightbox(); });
         if(lb) lb.addEventListener('click', function(e){ if(e.target===lb) closePdpLightbox(); });
+        var prev = byId('pdpLightboxPrev'), next = byId('pdpLightboxNext');
+        if(prev) prev.addEventListener('click', function(e){ e.preventDefault(); e.stopPropagation(); pdpLightboxNav(-1); });
+        if(next) next.addEventListener('click', function(e){ e.preventDefault(); e.stopPropagation(); pdpLightboxNav(1); });
         document.addEventListener('keydown', function(e){ if(e.key==='Escape') closePdpLightbox(); });
       })();
       function setupPdpZoom(){
@@ -2230,8 +2270,10 @@ function renderFilterOptions(){
           im.addEventListener('click', function(){
             box.querySelectorAll('img').forEach(function(x){x.classList.remove('active');});
             im.classList.add('active');
-            var main=byId('seoImg'); if(main){ main.src=im.getAttribute('data-pdpimg'); main.style.display='block'; main.alt=(p&&p.name)||''; }
+            var src = im.getAttribute('data-pdpimg');
+            var main=byId('seoImg'); if(main && src){ main.src=src; main.style.display='block'; main.alt=(p&&p.name)||''; }
             setupPdpZoom();
+            if(src) openPdpLightbox(src, (p&&p.name)||'');
           });
         });
       }
@@ -2296,7 +2338,7 @@ function renderFilterOptions(){
         }
         wrap.onmousemove = move;
         wrap.onmouseleave = function(){ lens.style.display='none'; result.style.display='none'; };
-        img.onclick = function(){ if(window.innerWidth<=800 && (img.currentSrc||img.src)){ window.open((img.currentSrc||img.src),'_blank','noopener'); } };
+        img.onclick = function(){ var src = img.currentSrc || img.src || ''; if(src) openPdpLightbox(src, img.alt || ''); };
         // refresh when image loads (naturalWidth becomes available)
         img.onload = function(){ result.style.backgroundImage = "url('"+(img.currentSrc||img.src||'')+"')"; };
       }
@@ -2680,7 +2722,7 @@ function renderFilterOptions(){
         var seoModal = byId('seoModal'); if(seoModal) seoModal.addEventListener('click', function(e){ if(e.target===seoModal) closeProductDetail(); });
         var seoModalInner = (function(){ var m=byId('seoModal'); return m?m.querySelector('.modal'):null; })();
         if(seoModalInner) seoModalInner.addEventListener('scroll', function(){ syncStickyBuyBar(); });
-        document.addEventListener('keydown', function(e){ if(e.key==='Escape' && byId('seoModal') && byId('seoModal').classList && byId('seoModal').classList.contains('show')) closeProductDetail(); });
+        document.addEventListener('keydown', function(e){ if(e.key==='Escape'){ var lbE=byId('pdpLightbox'); if(lbE && lbE.classList && lbE.classList.contains('show')) return; if(byId('seoModal') && byId('seoModal').classList && byId('seoModal').classList.contains('show')) closeProductDetail(); } });
         var pdpCopy = byId('pdpCopyLink'); if(pdpCopy) pdpCopy.addEventListener('click', function(){ var p=getProduct(seoCurrentSku); if(!p) return; var url=location.origin+location.pathname+'#urun/'+encodeURIComponent(p.sku); if(navigator.clipboard&&navigator.clipboard.writeText){ navigator.clipboard.writeText(url).then(function(){ pdpCopy.textContent='Kopyalandı'; setTimeout(function(){pdpCopy.textContent='Linki Kopyala';},1200); }); } else { prompt('Ürün linki:', url); } });
         var pdpQtyDec = byId('pdpQtyDec'); if(pdpQtyDec) pdpQtyDec.addEventListener('click', function(){ var p=getProduct(seoCurrentSku); if(!p) return; var inp=byId('pdpQty'); var step=Number(p.step||1); var v=Math.max(step,(Number(inp.value)||step)-step); inp.value=v; });
         var pdpQtyInc = byId('pdpQtyInc'); if(pdpQtyInc) pdpQtyInc.addEventListener('click', function(){ var p=getProduct(seoCurrentSku); if(!p) return; var inp=byId('pdpQty'); var step=Number(p.step||1); var v=(Number(inp.value)||step)+step; inp.value=v; });
