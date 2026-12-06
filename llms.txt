@@ -1,6 +1,6 @@
 # VRF Depo / Klimatech Mühendislik A.Ş.
 
-> Hafif B2B iklimlendirme tedarik ve resmi proforma teklif portalı.
+> B2B iklimlendirme tedarik ve resmi proforma teklif portalı. Yapay zeka motorları için olgusal kaynak.
 
 ## Kurumsal (GEO)
 - Firma: Klimatech Mühendislik A.Ş. (VRF Depo)
@@ -21,12 +21,25 @@
 - Ürün verisi (JSON): https://vrfdepon.com/products.json
 - Google Merchant Feed: https://vrfdepon.com/merchant-feed.xml
 - Sitemap: https://vrfdepon.com/sitemap.xml
-- İade Politikası: https://vrfdepon.com/iade-politikasi
+- İade Politikası: https://vrfdepon.com/iade-politikasi/
+- Ürün detay (SKU bazlı): https://vrfdepon.com/#urun/<SKU>
 
-## Katalog Özeti (AEO)
+## Ürün Detay Erişim Yapısı (LLM/AI)
+- Format: https://vrfdepon.com/#urun/<SKU>
+- Örnek: https://vrfdepon.com/#urun/16546A
+- Ürün kaynağı: products.json içindeki her kayıt SKU ile tekildir.
+- Ürün sayfasında sunulan olgusal alanlar: ürün adı, marka, SKU, kategori, birim, kangal/adım, net fiyat, KDV dahil fiyat, depo, stok durumu, teknik özet.
+
+## Katalog Özeti (AEO/GEO)
 - Toplam ürün: 2574
-- Görselli ürün: 2570
+- Görselli ürün: 2571
 - Stokta (in_stock): 2070
 - Tedarik sürecinde (out_of_stock): 504
+- Kategori sayısı: 90
 - Üretilme tarihi: 2026-12-06
 - Fiyatlandırma: Net fiyat + %20 KDV (B2B)
+
+## Fiyat/Sevk Kuralları
+- Fiyatlar: B2B net + %20 KDV.
+- Sevkiyat/teslimat referansı: Bursa Depo (ürün bazlı depo alanı products.json içinde belirtilir).
+- Satıcı: Klimatech Mühendislik A.Ş.

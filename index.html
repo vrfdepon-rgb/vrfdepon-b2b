@@ -697,6 +697,10 @@
               <div class="pdp-variant-title">Diğer Ölçü / Kapasite Seçenekleri</div>
               <div id="pdpVariants" class="pdp-variants"></div>
             </div>
+            <div id="pdpGeoWrap" style="margin:10px 0;padding:12px 14px;background:#f7fafa;border:1px solid #d5e7e7;border-radius:8px">
+              <div style="font-weight:700;margin-bottom:6px;font-size:14px;color:#0f1111">GEO Teknik Özeti (Doğrudan Bilgi)</div>
+              <div id="pdpGeoSummary" style="font-size:13px;line-height:1.7;color:#0f1111"></div>
+            </div>
             <div style="margin-bottom:10px">
               <div style="font-weight:700;margin-bottom:6px">Bu ürün hakkında</div>
               <ul id="pdpBullets" style="margin:0;padding-left:18px;font-size:14px;line-height:1.6;color:#0f1111"></ul>
@@ -1711,6 +1715,20 @@ function renderFilterOptions(){
           ['Teknik Özet', p.aeoSummary || p.seoDesc || '-']
         ];
         byId('pdpSpecs').innerHTML = specs.map(function(r){ return '<tr><td>'+esc(r[0])+'</td><td>'+esc(r[1])+'</td></tr>'; }).join('');
+        // GEO summary (quotable / factual)
+        var geo = byId('pdpGeoSummary');
+        if(geo){
+          var net=Number(p.netPrice||0), vat=net*1.2;
+          var stepTxt = (Number(p.step)>1) ? (p.step+' '+(p.unit||'mt')+' katları') : ('1 '+(p.unit||'adet'));
+          var peers = PRODUCTS.filter(function(x){ return x.sku!==p.sku && (x.cat===p.cat || x.brand===p.brand); }).slice(0,2);
+          var peerTxt = peers.length ? ('Aynı kategoride/markada muadiller: ' + peers.map(function(x){ return (x.name||x.sku)+' ('+money(x.netPrice)+' net)'; }).join('; ') + '.') : 'Muadil seçiminde marka uyumu, ölçü/kapasite, sipariş adımı ve sevk durumu karşılaştırılmalıdır.';
+          geo.innerHTML = '<strong>'+esc(p.name||'Ürün')+'</strong> (SKU: <strong>'+esc(p.sku||'-')+'</strong>, Marka: '+esc(p.brand||'-')+', Kategori: '+esc(p.cat||'-')+') '+
+            'Klimatech Mühendislik A.Ş. / VRF Depo tarafından B2B olarak sunulur. '+
+            'Birim: '+esc(p.unit||'-')+', sipariş adımı: '+esc(stepTxt)+', sevk/depo: '+esc(p.depot||'Bursa Depo')+', stok durumu: '+(p.inStock?'Stokta':'Fiyat/termin sorunuz')+'. '+
+            'Fiyat: '+money(net)+' net + %20 KDV = '+money(vat)+' KDV dahil ('+esc(p.unit||'birim')+' başına). '+
+            '<span style="color:#565959">'+esc(peerTxt)+'</span>';
+        }
+
         // bullets
         var bullets = [
           (p.name||'Ürün') + ' ('+(p.brand||'Marka')+') – ' + (p.cat||'HVAC') + ' kategorisinde VRF/iklimlendirme projeleri için B2B tedarik (SKU: '+(p.sku||'-')+').',
@@ -2077,10 +2095,19 @@ function renderFilterOptions(){
           "@type":"Product",
           "name": p.name || '',
           "sku": p.sku || '',
+          "mpn": p.sku || '',
           "brand": {"@type":"Brand","name": p.brand || 'VRF Depo'},
           "category": p.cat || '',
           "image": [img],
           "description": p.aeoSummary || p.seoDesc || (p.name + ' - ' + (p.brand||'VRF Depo')),
+          "additionalProperty": [
+            {"@type":"PropertyValue","name":"Birim","value": p.unit || ''},
+            {"@type":"PropertyValue","name":"Sipariş Adımı","value": String(p.step || 1) + ' ' + (p.unit||'')},
+            {"@type":"PropertyValue","name":"Depo","value": p.depot || 'Bursa Depo'},
+            {"@type":"PropertyValue","name":"Net Fiyat (KDV Hariç)","value": String(Number(p.netPrice||0).toFixed(2)) + ' TRY'},
+            {"@type":"PropertyValue","name":"KDV Dahil Fiyat","value": String((Number(p.netPrice||0)*1.2).toFixed(2)) + ' TRY'},
+            {"@type":"PropertyValue","name":"Stok Durumu","value": p.inStock ? 'Stokta' : 'Fiyat/Termin Sorunuz'}
+          ],
           "offers": {
             "@type":"Offer",
             "url": url,
@@ -2088,7 +2115,7 @@ function renderFilterOptions(){
             "price": (price*1.2).toFixed(2),
             "availability": p.inStock ? "https://schema.org/InStock" : "https://schema.org/OutOfStock",
             "itemCondition":"https://schema.org/NewCondition",
-            "seller": {"@type":"Organization","name":"Klimatech Mühendislik A.Ş."}
+            "seller": {"@type":"Organization","name":"Klimatech Mühendislik A.Ş.","url":"https://klimatech.org"}
           }
         };
         var breadcrumb = {
@@ -2100,13 +2127,15 @@ function renderFilterOptions(){
             {"@type":"ListItem","position":3,"name":p.name||p.sku||"Ürün","item":url}
           ]
         };
+        var net = Number(p.netPrice||0), vat = net*1.2;
+        var stepTxt = (Number(p.step)>1) ? (p.step+' '+(p.unit||'mt')+' katları') : ('1 '+(p.unit||'adet'));
         var faq = {
           "@context":"https://schema.org",
           "@type":"FAQPage",
           "mainEntity":[
-            {"@type":"Question","name": (p.name||'Ürün') + " nedir ve nerede kullanılır?","acceptedAnswer":{"@type":"Answer","text": (p.aeoSummary || ((p.name||'Ürün') + ' VRF/HVAC sistemlerinde kullanılan profesyonel bir bileşendir.'))}},
-            {"@type":"Question","name": (p.name||'Ürün') + " için fiyat teklifi nasıl alınır?","acceptedAnswer":{"@type":"Answer","text":"Ürünü sepete ekleyip VRF Depo üzerinden resmi PDF proforma indirebilir veya WhatsApp 0532 680 90 80 hattından anında teklif alabilirsiniz. Fiyatlar net + %20 KDV olarak gösterilir."}},
-            {"@type":"Question","name": (p.name||'Ürün') + " stok ve sevkiyat durumu nedir?","acceptedAnswer":{"@type":"Answer","text": (si.text + '. Bursa depodan Türkiye geneli sevkiyat için satış ekibinden termin teyidi alınır. Satıcı: Klimatech Mühendislik A.Ş.')}} 
+            {"@type":"Question","name": (p.name||'Ürün') + " (SKU: "+(p.sku||'')+") nedir?","acceptedAnswer":{"@type":"Answer","text": ((p.name||'Ürün') + ' ('+(p.brand||'VRF Depo')+', SKU: '+(p.sku||'-')+', kategori: '+(p.cat||'-')+') VRF/HVAC projeleri için B2B tedarik edilen bir üründür. ' + (p.aeoSummary || ''))}},
+            {"@type":"Question","name": (p.sku||'Bu ürün') + " için sipariş adımı ve fiyat nedir?","acceptedAnswer":{"@type":"Answer","text": ('Sipariş adımı: '+stepTxt+'. Net fiyat: '+net.toFixed(2)+' TRY, KDV dahil: '+vat.toFixed(2)+' TRY ('+(p.unit||'birim')+' başına). Satıcı: Klimatech Mühendislik A.Ş., depo: '+(p.depot||'Bursa Depo')+'.')}},
+            {"@type":"Question","name": (p.name||'Ürün') + " nasıl teklif alınır ve sevk edilir?","acceptedAnswer":{"@type":"Answer","text": ('Ürün sayfasından sepete ekleyip PDF proforma alınabilir veya WhatsApp 0532 680 90 80 üzerinden SKU '+(p.sku||'')+' ile teklif istenebilir. Stok durumu: '+(p.inStock?'Stokta':'Fiyat/termin sorunuz')+'. Sevk: '+(p.depot||'Bursa Depo')+' çıkışlı, Türkiye geneli.')}}
           ]
         };
         [{id:'jsonld-product',obj:product},{id:'jsonld-breadcrumb',obj:breadcrumb},{id:'jsonld-faq',obj:faq}].forEach(function(it){
