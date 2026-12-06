@@ -287,6 +287,22 @@ try {
     ok(['path'=>$rel,'url'=>'https://vrfdepon.com/' . $rel]);
   }
 
+  if ($action === 'save_quote' || $action === 'capture_quote') {
+    $quote = $body['quote'] ?? $body;
+    if (!is_array($quote)) err('QUOTE_REQUIRED');
+    $quotes = jread($QUOTES, []);
+    if (!is_array($quotes)) $quotes = [];
+    if (isset($quote['action'])) unset($quote['action']);
+    if (isset($quote['token'])) unset($quote['token']);
+    $quote['id'] = $quote['id'] ?? ($quote['quoteId'] ?? ('quote-' . date('YmdHis') . '-' . substr(bin2hex(random_bytes(3)),0,6)));
+    $quote['createdAt'] = $quote['createdAt'] ?? ($quote['date'] ?? now_iso());
+    $quote['status'] = $quote['status'] ?? 'Yeni';
+    $quotes[] = $quote;
+    backup_file($QUOTES, $BACKUP_DIR);
+    jwrite($QUOTES, $quotes);
+    ok(['quote'=>$quote,'count'=>count($quotes)]);
+  }
+
   if ($action === 'get_quotes' || $action === 'list_quotes') {
     require_auth($AUTH_FILE, $DEFAULT_PASS);
     $quotes = jread($QUOTES, []);
@@ -343,6 +359,8 @@ try {
     $leadsPath = $ROOT . '/leads.json';
     $leads = jread($leadsPath, []);
     if (!is_array($leads)) $leads = [];
+    if (isset($lead['action'])) unset($lead['action']);
+    if (isset($lead['token'])) unset($lead['token']);
     $lead['id'] = $lead['id'] ?? ('lead-' . date('YmdHis') . '-' . substr(bin2hex(random_bytes(3)),0,6));
     $lead['createdAt'] = $lead['createdAt'] ?? now_iso();
     $lead['status'] = $lead['status'] ?? 'Yeni';
