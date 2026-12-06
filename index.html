@@ -221,8 +221,8 @@
     .hc{background:#fff;border:1px solid #dfe6e4;border-radius:4px;padding:18px;box-shadow:0 2px 8px rgba(0,0,0,.06)}
     .hc h3{margin:0 0 12px 0;font-size:21px;color:#0f1111;line-height:1.2}
     .hc-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:12px}
-    .hc-item{background:#f7fafa;border:1px solid #edf2f1;border-radius:4px;padding:0;min-height:132px;display:flex;flex-direction:column;justify-content:flex-start;cursor:pointer;overflow:hidden}
-    .hc-item:hover{border-color:#bfd3cc}
+    .hc-item{background:#f7fafa;border:1px solid #edf2f1;border-radius:4px;padding:0;min-height:132px;display:flex;flex-direction:column;justify-content:flex-start;cursor:pointer;overflow:hidden;transition:transform .18s ease,box-shadow .18s ease,background-color .18s ease}
+    .hc-item:hover{transform:scale(1.03);box-shadow:0 10px 22px rgba(20,35,32,.12);background:#f1f6f4}
     .hc-ico{font-size:26px;margin:0;color:#2d5a4f;display:flex;align-items:center;justify-content:center;min-height:96px;padding:10px;background:#f7fafa}
     .hc-thumb{height:96px;min-height:96px;display:flex;align-items:center;justify-content:center;margin:0;overflow:hidden;border-radius:0;background:#eef4f2;position:relative}
     .hc-thumb img{width:100%;height:100%;max-width:none;max-height:none;object-fit:cover;object-position:center;display:block}
@@ -1271,6 +1271,10 @@ function stockKind(p){
         }).join('') + '<button type="button" class="qcat'+(activeQuickCat===''?' active':'')+'" data-qcat=""><span>Tüm Ürünler</span><small>Filtreyi temizle</small></button>';
       }
 
+      function fallbackQuickTokens(id){
+        var m = { vrf:'VRF klima ekipman VRF dış ünite klima', bakir:'bakır boru kangal boru', gaz:'soğutucu gaz R410A R32 R134a', servis:'vakum pompası servis ekipman ölçüm', otomasyon:'otomasyon vanası kontrol vanası', yerden:'yerden ısıtma ısıtma' };
+        return (m[id] || '').trim();
+      }
       function applyQuickCat(id){
         activeQuickCat = id || '';
         // reset filters first
@@ -1281,6 +1285,20 @@ function stockKind(p){
         var all=document.querySelector('input[name="stock"][value="all"]'); if(all) all.checked=true;
         renderQuickCats();
         renderProducts(true);
+        // fallback: expanded keyword match keeps the catalog from ever showing a dead empty state
+        var meta = byId('resultMeta'); var txt = meta ? (meta.textContent || '') : '';
+        var mm = txt.match(/(\d+)\s+ürün bulundu/);
+        var cnt = mm ? parseInt(mm[1],10) : 0;
+        var fb = fallbackQuickTokens(activeQuickCat);
+        if(cnt === 0 && fb){
+          byId('searchInput').value = fb;
+          byId('searchCategory').value = 'all';
+          Array.prototype.slice.call(document.querySelectorAll('input[name="fcat"],input[name="fbrand"],input[name="kind"]')).forEach(function(i){ i.checked=false; });
+          var all2=document.querySelector('input[name="stock"][value="all"]'); if(all2) all2.checked=true;
+          renderQuickCats();
+          renderProducts(true);
+          byId('activeFilterCount').textContent = '1 aktif filtre';
+        }
         var anchor = byId('urunler') || byId('productGrid');
         if(anchor) anchor.scrollIntoView({behavior:'smooth', block:'start'});
       }
@@ -1361,7 +1379,8 @@ function renderFilterOptions(){
 
         var total = list.length;
         var show = list.slice(0, shownCount);
-        byId('resultMeta').textContent = total + ' ürün bulundu' + (show.length < total ? (' / ' + show.length + ' gösteriliyor') : '') + (f.q ? ' / arama: "'+f.q+'"' : '');
+        var qcatLabel = (activeQuickCat ? ((QUICK_CATS.filter(function(c){ return c.id === activeQuickCat; })[0] || {}).label || '') : '') || '';
+        byId('resultMeta').textContent = (qcatLabel ? qcatLabel + ' — ' : '') + total + ' ürün bulundu' + (show.length < total ? (' / ' + show.length + ' gösteriliyor') : '') + (f.q ? ' / arama: "'+f.q+'"' : '');
 
         var grid = byId('productGrid');
         if(show.length===0){
@@ -2891,6 +2910,9 @@ function renderFilterOptions(){
             e.stopPropagation();
             var q = el.getAttribute('data-qcat');
             if(!q) return;
+            if(el.closest && el.closest('.hero-cards')){
+              try{ window.dataLayer=window.dataLayer||[]; window.dataLayer.push({event:'select_content', category:'vrfdepon_hero', action:q, id:q, value:0}); }catch(err){}
+            }
             applyQuickCat(q);
             try{ showView('urunler'); }catch(err){}
             var anchor = byId('urunler') || byId('productGrid') || document.querySelector('.main');
