@@ -299,6 +299,37 @@
     .p-notes{margin-top:12px;border:1px solid #dbe5e2;border-radius:6px;padding:10px;font-size:10.5px}.p-notes h3{margin:0 0 6px 0;font-size:11px;color:#1f5a4a}
     .p-signs{display:grid;grid-template-columns:1fr 1fr;gap:30px;margin-top:28px}.p-sign{padding-top:8px;border-top:1px solid #888;font-size:11px;min-height:56px}
     .p-foot{margin-top:18px;padding-top:8px;border-top:1px solid #d8e2df;font-size:9.5px;color:#555;display:flex;justify-content:space-between;gap:10px}
+
+    /* PDP */
+    .pdp-grid{display:grid;grid-template-columns:minmax(280px,420px) minmax(0,1fr) 320px;gap:24px;align-items:start}
+    @media(max-width:1180px){.pdp-grid{grid-template-columns:minmax(260px,380px) minmax(0,1fr);}.pdp-right{grid-column:1/-1}}
+    @media(max-width:800px){.pdp-grid{grid-template-columns:1fr;}}
+    .pdp-img-wrap{position:relative;border:1px solid #eee;border-radius:8px;background:#fff;min-height:320px;display:flex;align-items:center;justify-content:center;overflow:hidden;cursor:crosshair}
+    .pdp-main-img{max-width:100%;max-height:420px;object-fit:contain;display:block}
+    .pdp-lens{display:none;position:absolute;border:1px solid #aaa;background:rgba(255,255,255,.25);width:140px;height:140px;pointer-events:none}
+    .pdp-zoom-result{display:none;position:absolute;left:calc(100% + 16px);top:0;width:420px;height:420px;border:1px solid #d5d9d9;background-repeat:no-repeat;background-color:#fff;z-index:30;box-shadow:0 4px 16px rgba(0,0,0,.15);border-radius:6px}
+    .pdp-left{position:relative}
+    .pdp-thumbs{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
+    .pdp-thumbs img{width:56px;height:56px;object-fit:contain;border:1px solid #d5d9d9;border-radius:4px;cursor:pointer;background:#fff}
+    .pdp-thumbs img.active{border-color:#e77600;box-shadow:0 0 0 2px #f90}
+    .pdp-brand-link{text-decoration:none}.pdp-brand-link:hover{text-decoration:underline;color:#c7511f}
+    .pdp-discount-table{border:1px solid #e7e7e7;border-radius:6px;overflow:hidden;font-size:13px}
+    .pdp-disc-row{display:flex;justify-content:space-between;padding:8px 10px;border-top:1px solid #eee}.pdp-disc-row:first-child{border-top:0}
+    .pdp-specs{width:100%;border-collapse:collapse;font-size:13px}
+    .pdp-specs td{padding:7px 8px;border-bottom:1px solid #eee;vertical-align:top}
+    .pdp-specs td:first-child{width:180px;background:#f7f7f7;color:#565959;font-weight:500}
+    .pdp-buybox{border:1px solid #d5d9d9;border-radius:8px;padding:16px;background:#fff;position:sticky;top:70px}
+    .pdp-section{margin:18px 0}
+    .pdp-carousel{display:flex;gap:14px;overflow-x:auto;padding-bottom:8px}
+    .pdp-rec-card{min-width:180px;max-width:180px;border:1px solid #e7e7e7;border-radius:8px;padding:10px;background:#fff;cursor:pointer;flex:0 0 auto}
+    .pdp-rec-card:hover{box-shadow:0 2px 8px rgba(0,0,0,.08)}
+    .pdp-rec-card img{width:100%;height:120px;object-fit:contain;display:block;margin-bottom:8px;background:#fff}
+    .pdp-rec-name{font-size:13px;color:#0f1111;line-height:1.35;height:36px;overflow:hidden;margin-bottom:4px}
+    .pdp-rec-price{font-size:14px;color:#B12704;font-weight:700}
+    .pdp-rec-meta{font-size:11px;color:#565959;margin-top:4px}
+    .pdp-compare th,.pdp-compare td{font-size:13px;padding:8px;border-bottom:1px solid #eee;text-align:left}
+    .pdp-compare th{background:#f7f7f7}
+    @media(max-width:800px){.pdp-zoom-result{display:none !important}.pdp-lens{display:none !important}.pdp-img-wrap{cursor:zoom-in}}
   </style>
 </head>
 <body>
@@ -584,39 +615,117 @@
     </div>
   </footer>
   <!-- SEO / Teknik Bilgi Modal -->
+  
   <div class="modal-backdrop" id="seoModal" aria-hidden="true">
-    <div class="modal modal-lg" role="dialog" aria-modal="true" aria-label="Teknik Bilgi / SEO-AEO">
-      <div class="modal-h"><h3>Teknik Bilgi / SEO-AEO</h3><button class="xbtn" id="closeSeo" type="button" aria-label="Kapat">×</button></div>
-      <div class="modal-b">
-        <div style="display:flex;gap:14px;align-items:flex-start;flex-wrap:wrap;margin-bottom:12px">
-          <img id="seoImg" src="" alt="" style="width:140px;height:140px;object-fit:contain;background:#fff;border:1px solid #e3eae8;border-radius:10px;display:none">
-          <div style="flex:1;min-width:220px">
-            <div class="small" id="seoBrand"></div>
-            <h4 style="margin:4px 0 6px 0;font-size:20px;color:#172a27" id="seoName"></h4>
-            <div class="small" id="seoSku"></div>
-            <div style="margin-top:8px;font-size:20px;font-weight:800;color:#B12704" id="seoPrice"></div>
+    <div class="modal" style="max-width:1400px;width:96vw;margin:1.5vh auto;max-height:97vh;overflow:auto;border-radius:10px" role="dialog" aria-modal="true" aria-label="Ürün Detayı">
+      <div class="modal-h" style="position:sticky;top:0;background:#fff;z-index:5;border-bottom:1px solid #d5d9d9">
+        <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap">
+          <button class="xbtn" id="pdpBack" type="button" aria-label="Geri" style="font-size:18px">←</button>
+          <h3 id="pdpBreadcrumb" style="margin:0;font-size:14px;color:#565959;font-weight:400">Ürün Detayı</h3>
+        </div>
+        <div style="display:flex;gap:8px;align-items:center">
+          <button class="btn btn-ghost" id="pdpCopyLink" type="button">Linki Kopyala</button>
+          <button class="xbtn" id="closeSeo" type="button" aria-label="Kapat">×</button>
+        </div>
+      </div>
+      <div class="modal-b" style="padding:16px 18px;background:#fff">
+        <div class="pdp-grid">
+          <!-- LEFT: image + zoom -->
+          <div class="pdp-left">
+            <div class="pdp-img-wrap" id="pdpImgWrap">
+              <img id="seoImg" class="pdp-main-img" alt="" src="">
+              <div id="pdpLens" class="pdp-lens"></div>
+            </div>
+            <div class="pdp-zoom-result" id="pdpZoomResult"></div>
+            <div class="small" style="margin-top:8px;color:#565959;text-align:center">Büyütmek için görselin üzerine gelin (mobilde görsele dokunun)</div>
+            <div id="pdpThumbs" class="pdp-thumbs"></div>
+          </div>
+          <!-- MIDDLE: info -->
+          <div class="pdp-mid">
+            <a href="#" id="seoBrand" class="pdp-brand-link" style="font-size:13px;color:#007185;font-weight:500"></a>
+            <h1 id="seoName" style="font-size:24px;line-height:1.3;margin:6px 0 8px 0;font-weight:500;color:#0f1111"></h1>
+            <div id="seoSku" class="small" style="color:#565959;margin-bottom:8px"></div>
+            <div id="pdpStockBadge" style="margin-bottom:10px"></div>
+            <hr style="border:0;border-top:1px solid #e7e7e7;margin:12px 0">
+            <div style="margin-bottom:6px"><span style="font-size:13px;color:#565959">Net Fiyat: </span><span id="seoPrice" style="font-size:20px;color:#B12704;font-weight:700"></span></div>
+            <div id="pdpVatPrice" style="font-size:13px;color:#565959;margin-bottom:10px"></div>
+            <div class="pdp-discount-table">
+              <div class="pdp-disc-row"><span>%3 Çoklu Alım (25.000 TL+ net)</span><strong id="pdpDisc3">-</strong></div>
+              <div class="pdp-disc-row"><span>%7 Proje (100.000 TL+ net)</span><strong id="pdpDisc7">-</strong></div>
+            </div>
+            <hr style="border:0;border-top:1px solid #e7e7e7;margin:12px 0">
+            <div style="margin-bottom:10px">
+              <div style="font-weight:700;margin-bottom:6px">Bu ürün hakkında</div>
+              <ul id="pdpBullets" style="margin:0;padding-left:18px;font-size:14px;line-height:1.6;color:#0f1111"></ul>
+            </div>
+            <div style="margin-bottom:10px">
+              <div style="font-weight:700;margin-bottom:6px">Teknik Özellikler</div>
+              <table class="pdp-specs"><tbody id="pdpSpecs"></tbody></table>
+            </div>
+            <div style="margin-bottom:10px">
+              <div style="font-weight:700;margin-bottom:6px">Sıkça Sorulan Teknik Sorular</div>
+              <div id="pdpFaq" style="font-size:13px;line-height:1.6"></div>
+            </div>
+            <details style="margin-top:8px"><summary style="cursor:pointer;color:#007185;font-size:13px">SEO / AEO özeti</summary>
+              <div style="margin-top:8px;font-size:12px;color:#565959"><div><strong>SEO Başlık:</strong> <span id="seoTitle"></span></div><div style="margin-top:4px"><strong>SEO Açıklama:</strong> <span id="seoDesc"></span></div><div style="margin-top:4px"><strong>AEO Özeti:</strong> <span id="seoAeo"></span></div></div>
+            </details>
+          </div>
+          <!-- RIGHT: buy box -->
+          <div class="pdp-right">
+            <div class="pdp-buybox">
+              <div style="font-size:13px;color:#565959">Net birim fiyat</div>
+              <div id="pdpBuyNet" style="font-size:22px;color:#B12704;font-weight:700;margin:2px 0"></div>
+              <div id="pdpBuyVat" style="font-size:13px;color:#565959;margin-bottom:10px"></div>
+              <div id="pdpBuyStock" style="font-size:18px;font-weight:500;margin-bottom:8px"></div>
+              <div style="font-size:13px;color:#0f1111;margin-bottom:4px">Sevk: <strong id="pdpDepotText">Bursa Depo</strong></div>
+              <div style="font-size:12px;color:#067D62;margin-bottom:10px">Bugün <strong>16:30</strong>'a kadar siparişte yarın şantiyede. <span style="color:#565959">Kalan: <span id="pdpCountdown">--:--:--</span></span></div>
+              <div class="field" style="margin-bottom:10px"><label style="font-size:12px;font-weight:700">Miktar</label>
+                <div class="qty" style="max-width:180px"><button type="button" id="pdpQtyDec">-</button><input id="pdpQty" type="number" min="1" value="1"><button type="button" id="pdpQtyInc">+</button></div>
+                <div id="pdpStepNote" class="small" style="margin-top:4px;color:#565959"></div>
+              </div>
+              <button class="btn btn-primary" id="pdpAddCart" type="button" style="width:100%;background:#FFD814;border-color:#FCD200;color:#0f1111;font-weight:500;padding:10px;border-radius:20px;margin-bottom:8px">Teklif Sepetine Ekle</button>
+              <button class="btn btn-wa" id="pdpWhatsApp" type="button" style="width:100%;background:#FFA41C;border-color:#FF8F00;color:#0f1111;font-weight:500;padding:10px;border-radius:20px;margin-bottom:10px">WhatsApp ile Hızlı Teklif Al</button>
+              <button class="btn btn-ghost" id="openLeadModalBtn" type="button" style="width:100%;padding:8px;border-radius:20px">Proje / Rakip Fiyatı Bildir</button>
+              <hr style="border:0;border-top:1px solid #e7e7e7;margin:12px 0">
+              <div style="font-size:12px;color:#565959;line-height:1.7">
+                <div><span style="color:#565959">Satıcı:</span> <span style="color:#007185">Klimatech Mühendislik A.Ş.</span></div>
+                <div><span style="color:#565959">Gönderim:</span> Bursa Depo / Türkiye geneli</div>
+                <div><span style="color:#565959">Fatura:</span> Resmi Proforma & %20 KDV</div>
+                <div><span style="color:#565959">İade:</span> 14 Gün İade / Değişim</div>
+                <div><span style="color:#565959">Ödeme:</span> Havale/EFT / Nakit</div>
+              </div>
+            </div>
           </div>
         </div>
-        <div style="margin:10px 0;padding:10px 12px;background:#f7fafa;border:1px solid #d5e7e7;border-radius:8px">
-          <div style="font-size:13px;font-weight:700;margin-bottom:6px">Sıkça Birlikte Alınanlar (Paket Kancası)</div>
+
+        <hr style="border:0;border-top:1px solid #e7e7e7;margin:18px 0">
+        <div class="pdp-section">
+          <h3 style="margin:0 0 10px 0;font-size:18px">Sıkça Birlikte Alınanlar</h3>
           <div id="fbtBox" class="small">Tamamlayıcı ürünler yükleniyor...</div>
+          <div style="margin-top:10px"><button class="btn btn-primary" id="fbtAddAll" type="button" style="display:none;background:#FFD814;border-color:#FCD200;color:#111;border-radius:20px">Seçili Ürünleri Sepete Ekle</button></div>
         </div>
-        <div style="margin:10px 0;display:flex;gap:10px;flex-wrap:wrap">
-          <button class="btn btn-primary" id="fbtAddAll" type="button" style="display:none">3'lü Paketi Sepete Ekle</button>
-          <button class="btn btn-ghost" id="openLeadModalBtn" type="button">Proje / Rakip Fiyatı Bildir</button>
+
+        <div class="pdp-section">
+          <h3 style="margin:0 0 10px 0;font-size:18px">Benzer Ürünlerle Karşılaştır</h3>
+          <div class="table-wrap"><table class="pdp-compare"><thead><tr><th>Ürün</th><th>Marka</th><th>Net Fiyat</th><th>Birim</th><th>Depo / Stok</th><th></th></tr></thead><tbody id="pdpCompareBody"></tbody></table></div>
         </div>
-        <div class="seo-grid">
-          <div class="seo-box"><h4>SEO Başlık</h4><p id="seoTitle"></p></div>
-          <div class="seo-box"><h4>SEO Açıklama</h4><p id="seoDesc"></p></div>
-          <div class="seo-box" style="grid-column:1/-1"><h4>AEO / Teknik Özet (B2B)</h4><p id="seoAeo"></p></div>
+
+        <div class="pdp-section">
+          <h3 style="margin:0 0 10px 0;font-size:18px">Bu Ürünü İnceleyen Müşteriler Bunlara da Baktı</h3>
+          <div id="pdpRelated" class="pdp-carousel"></div>
+        </div>
+
+        <div class="pdp-section">
+          <h3 style="margin:0 0 10px 0;font-size:18px">Son Görüntülenen Ürünler</h3>
+          <div id="pdpRecent" class="pdp-carousel"></div>
         </div>
       </div>
       <div class="modal-f">
-        <button class="btn btn-wa" id="seoAdd" type="button">Teklif Sepetine Ekle</button>
         <button class="btn btn-ghost" id="seoClose2" type="button">Kapat</button>
       </div>
     </div>
   </div>
+
 
   <!-- N8N Modal -->
   <div class="modal-backdrop" id="n8nModal" aria-hidden="true">
@@ -1032,7 +1141,7 @@ function renderFilterOptions(){
               '<div class="p-brand">'+esc(p.brand)+'</div>' +
               '<h3 class="p-name">'+esc(p.name)+'</h3>' +
               '<div class="p-spec">'+esc(p.cat)+' | SKU: '+esc(p.sku)+'</div>' +
-              '<button class="p-seo-btn" type="button" data-seo="'+esc(p.sku)+'">Teknik Bilgi / SEO-AEO</button>' +
+              '<button class="p-seo-btn" type="button" data-seo="'+esc(p.sku)+'">Ürünü İncele / Teknik Bilgi</button>' +
               ((p.inStock===false)?'<div class="small" style="color:#8a5a00;font-weight:700">Fiyat/termin için teklif isteyiniz.</div>':(((typeof p.stock==='number' && p.stock>0 && p.stock<=10) ? '<div class="small" style="color:#C40000;font-weight:700">Kritik stok: son '+esc(p.stock)+' '+esc(p.unit)+'</div>' : ((p.netPrice>0)?'<div class="small" style="color:#067D62;font-weight:700">Hızlı sevk / proje fiyatı alın</div>':'')))) +
               '<div class="'+stockCls+'">'+esc(stockLabel)+'</div>' +
               '<div class="p-step">'+esc(stepText(p))+'</div>' +
@@ -1398,25 +1507,91 @@ function renderFilterOptions(){
           });
       }
 
-      function openSeoModal(sku){
+      function pdpScrollTop(){ var m=byId('seoModal'); if(m && m.scrollTo) m.scrollTo(0,0); var inner=m ? m.querySelector('.modal') : null; if(inner && inner.scrollTo) inner.scrollTo(0,0); try{ window.scrollTo(0,0);}catch(e){} }
+      function setPdpHash(sku){ try{ var h='#urun/'+encodeURIComponent(sku); if(location.hash!==h) history.replaceState(null,'',h); }catch(e){} }
+      function clearPdpHash(){ try{ if(location.hash.indexOf('#urun/')===0) history.replaceState(null,'', location.pathname + location.search); }catch(e){} }
+      function openSeoModal(sku){ openProductDetail(sku); }
+      function closeSeoModal(){ closeProductDetail(); }
+
+      function openProductDetail(sku, fromHash){
         var p = getProduct(sku); if(!p) return;
         seoCurrentSku = sku;
+        renderProductDetail(p);
+        byId('seoModal').classList.add('show');
+        document.body.style.overflow='hidden';
+        if(!fromHash) setPdpHash(sku);
+        saveRecentSku(sku);
+        renderRecentProducts();
+        pdpScrollTop();
+      }
+      function closeProductDetail(){
+        byId('seoModal').classList.remove('show');
+        document.body.style.overflow='';
+        seoCurrentSku='';
+        clearPdpHash();
+      }
+
+      function renderProductDetail(p){
+        var si = (typeof stockInfo==='function') ? stockInfo(p) : {text:(p.depot||''), cls:''};
         byId('seoBrand').textContent = p.brand || '';
         byId('seoName').textContent = p.name || '';
-        var _si = (typeof stockInfo==='function') ? stockInfo(p) : {text:(p.depot||'')};
-        byId('seoSku').textContent = 'SKU: ' + (p.sku||'') + ' | ' + (p.cat||'') + ' | ' + _si.text;
+        byId('seoSku').textContent = 'SKU: ' + (p.sku||'') + ' | Kategori: ' + (p.cat||'') + ' | ' + si.text;
         byId('seoPrice').textContent = money(p.netPrice) + ' / ' + (p.unit||'') + ' (Net + KDV)';
         byId('seoTitle').textContent = p.seoTitle || '';
         byId('seoDesc').textContent = p.seoDesc || '';
         byId('seoAeo').textContent = p.aeoSummary || '';
-        try { renderFBT(p); } catch(e){}
-        try { injectFaqJsonLd(p); } catch(e){}
+        byId('pdpBreadcrumb').textContent = (p.cat||'Ürün') + ' > ' + (p.brand||'') + ' > ' + (p.sku||'');
+        var net = Number(p.netPrice||0), vat = net*1.20, d3 = net*0.97, d7 = net*0.93;
+        byId('pdpVatPrice').textContent = 'KDV dahil: ' + money(vat) + ' / ' + (p.unit||'');
+        byId('pdpDisc3').textContent = money(d3) + ' net ('+money(d3*1.2)+' KDV dahil)';
+        byId('pdpDisc7').textContent = money(d7) + ' net ('+money(d7*1.2)+' KDV dahil)';
+        byId('pdpBuyNet').textContent = money(net) + ' / ' + (p.unit||'');
+        byId('pdpBuyVat').textContent = 'KDV dahil: ' + money(vat);
+        byId('pdpBuyStock').innerHTML = p.inStock ? '<span style="color:#067D62">Stokta</span>' : '<span style="color:#B12704">Fiyat/Termin Sorunuz</span>';
+        byId('pdpDepotText').textContent = p.depot || 'Bursa Depo';
+        byId('pdpStepNote').textContent = (Number(p.step)>1) ? ('Bu ürün '+p.step+' '+(p.unit||'mt')+' katlarıyla sipariş edilir.') : ('Minimum sipariş: 1 '+(p.unit||'adet')+'.');
+        var q = byId('pdpQty'); if(q) q.value = Number(p.step||1);
+        var stockBadge = byId('pdpStockBadge');
+        if(stockBadge) stockBadge.innerHTML = '<span class="stock '+esc(si.cls||'')+'">'+esc(si.text||'')+'</span>' + (p.inStock===false?'<span class="small" style="margin-left:8px;color:#8a5a00">Termin için teklif isteyin</span>':'');
+        // image
         var img = byId('seoImg');
-        if(p.image){ img.src = p.image; img.alt = p.name||''; img.style.display='block'; img.onerror=function(){ img.style.display='none'; }; }
+        if(p.image){ img.src = p.image; img.alt = p.name||''; img.style.display='block'; img.onerror=function(){ img.style.display='none'; byId('pdpImgWrap').style.minHeight='220px'; }; }
         else { img.removeAttribute('src'); img.style.display='none'; }
-        byId('seoModal').classList.add('show');
+        renderPdpThumbs(p);
+        setupPdpZoom();
+        // specs
+        var specs = [
+          ['Marka', p.brand||'-'],
+          ['SKU / Stok Kodu', p.sku||'-'],
+          ['Kategori / Ürün Tipi', p.cat||'-'],
+          ['Birim', p.unit||'-'],
+          ['Kangal / Sipariş Adımı', (Number(p.step)>1 ? (p.step+' '+(p.unit||'mt')+' katları') : ('1 '+(p.unit||'adet')))],
+          ['Depo', p.depot||'Bursa Depo'],
+          ['Stok Durumu', p.inStock ? 'Stokta / Hızlı Sevk' : 'Fiyat & Termin Sorunuz'],
+          ['Fiyatlandırma', 'Net + %20 KDV (B2B)'],
+          ['Teknik Özet', p.aeoSummary || p.seoDesc || '-']
+        ];
+        byId('pdpSpecs').innerHTML = specs.map(function(r){ return '<tr><td>'+esc(r[0])+'</td><td>'+esc(r[1])+'</td></tr>'; }).join('');
+        // bullets
+        var bullets = [
+          (p.brand||'Markalı') + ' ' + (p.cat||'ürün') + ' – profesyonel VRF/HVAC projeleri için B2B tedarik.',
+          'Sipariş adımı: ' + (Number(p.step)>1 ? (p.step+' '+(p.unit||'mt')+' katları') : ('1 '+(p.unit||'adet'))) + '. ' + (p.inStock ? 'Bursa depodan hızlı sevk.' : 'Termin/fiyat için teklif isteyin.'),
+          'Resmi proforma, %20 KDV dahil faturalandırma ve WhatsApp hızlı teklif desteği.'
+        ];
+        byId('pdpBullets').innerHTML = bullets.map(function(b){ return '<li>'+esc(b)+'</li>'; }).join('');
+        // FAQ
+        var faqs = [
+          ['Bu ürün hangi uygulamada kullanılır?', (p.aeoSummary || (p.name + ' VRF/klima sistemlerinde kullanılan profesyonel bir bileşendir.'))],
+          ['Sipariş adımı ve minimum miktar nedir?', (Number(p.step)>1 ? ('Bu ürün '+p.step+' '+(p.unit||'mt')+' katlarıyla sipariş edilir (kangal/top mantığı).') : ('Minimum sipariş adımı 1 '+(p.unit||'adet')+'dir.'))],
+          ['Teklif ve termin nasıl alınır?', 'Ürünü sepete ekleyip PDF proforma indirebilir veya WhatsApp 0532 680 90 80 üzerinden anında net fiyat/termin alabilirsiniz.']
+        ];
+        byId('pdpFaq').innerHTML = faqs.map(function(f){ return '<div style="margin-bottom:8px"><strong style="color:#0f1111">'+esc(f[0])+'</strong><div style="color:#565959;margin-top:2px">'+esc(f[1])+'</div></div>'; }).join('');
+        try { injectFaqJsonLd(p); } catch(e){}
+        try { renderFBT(p); } catch(e){}
+        try { renderCompare(p); } catch(e){}
+        try { renderRelated(p); } catch(e){}
+        try { renderRecentProducts(); } catch(e){}
       }
-      function closeSeoModal(){ byId('seoModal').classList.remove('show'); seoCurrentSku=''; }
 
       function updateProductJsonLd(list){
         try{
@@ -1475,10 +1650,11 @@ function renderFilterOptions(){
           var deadline=new Date(now);
           deadline.setHours(16,30,0,0);
           var diff=deadline-now;
-          var el=byId('shipCountdown'); if(!el) return;
-          if(diff <= 0){ el.textContent='Bugünkü sevk kapandı (yarın 16:30)'; return; }
-          var h=Math.floor(diff/3600000); var m=Math.floor((diff%3600000)/60000); var sec=Math.floor((diff%60000)/1000);
-          el.textContent = String(h).padStart(2,'0')+':'+String(m).padStart(2,'0')+':'+String(sec).padStart(2,'0');
+          var txt;
+          if(diff <= 0){ txt='Bugünkü sevk kapandı (yarın 16:30)'; }
+          else { var h=Math.floor(diff/3600000); var m=Math.floor((diff%3600000)/60000); var sec=Math.floor((diff%60000)/1000); txt = String(h).padStart(2,'0')+':'+String(m).padStart(2,'0')+':'+String(sec).padStart(2,'0'); }
+          var el=byId('shipCountdown'); if(el) el.textContent=txt;
+          var el2=byId('pdpCountdown'); if(el2) el2.textContent=txt;
         }
         tick(); setInterval(tick,1000);
       }
@@ -1488,7 +1664,115 @@ function renderFilterOptions(){
         if(_heroTimer) clearInterval(_heroTimer);
         _heroTimer = setInterval(function(){ showHero(heroIndex+1); }, 5000);
       }
-var fbtSkus = [];
+      function renderPdpThumbs(p){
+        var box = byId('pdpThumbs'); if(!box) return;
+        var imgs = [];
+        if(p.image) imgs.push(p.image);
+        PRODUCTS.filter(function(x){ return x.sku!==p.sku && x.image && x.cat===p.cat; }).slice(0,3).forEach(function(x){ if(imgs.indexOf(x.image)===-1) imgs.push(x.image); });
+        box.innerHTML = imgs.length ? imgs.map(function(src,i){ return '<img src="'+esc(src)+'" class="'+(i===0?'active':'')+'" data-pdpimg="'+esc(src)+'" alt="görsel">'; }).join('') : '';
+        box.querySelectorAll('[data-pdpimg]').forEach(function(im){
+          im.addEventListener('click', function(){
+            box.querySelectorAll('img').forEach(function(x){x.classList.remove('active');});
+            im.classList.add('active');
+            var main=byId('seoImg'); if(main){ main.src=im.getAttribute('data-pdpimg'); main.style.display='block'; }
+            setupPdpZoom();
+          });
+        });
+      }
+
+      function setupPdpZoom(){
+        var wrap = byId('pdpImgWrap'); var img = byId('seoImg'); var lens = byId('pdpLens'); var result = byId('pdpZoomResult');
+        if(!wrap||!img||!lens||!result) return;
+        lens.style.display='none'; result.style.display='none';
+        result.style.backgroundImage = "url('"+(img.src||'')+"')";
+        function move(e){
+          if(window.innerWidth <= 800) return;
+          if(!img.src || img.style.display==='none') return;
+          var rect = img.getBoundingClientRect();
+          var x = (e.clientX - rect.left); var y = (e.clientY - rect.top);
+          if(x<0||y<0||x>rect.width||y>rect.height){ lens.style.display='none'; result.style.display='none'; return; }
+          var lw = lens.offsetWidth||140, lh=lens.offsetHeight||140;
+          var lx = x - lw/2, ly = y - lh/2;
+          lx = Math.max(0, Math.min(lx, rect.width-lw));
+          ly = Math.max(0, Math.min(ly, rect.height-lh));
+          lens.style.left = (img.offsetLeft + lx) + 'px';
+          lens.style.top = (img.offsetTop + ly) + 'px';
+          lens.style.display='block'; result.style.display='block';
+          var cx = result.offsetWidth / lw;
+          var cy = result.offsetHeight / lh;
+          result.style.backgroundSize = (rect.width * cx) + 'px ' + (rect.height * cy) + 'px';
+          result.style.backgroundPosition = '-' + (lx * cx) + 'px -' + (ly * cy) + 'px';
+        }
+        wrap.onmousemove = move;
+        wrap.onmouseleave = function(){ lens.style.display='none'; result.style.display='none'; };
+        img.onclick = function(){ if(window.innerWidth<=800 && img.src){ window.open(img.src,'_blank'); } };
+      }
+
+      function renderCompare(p){
+        var body = byId('pdpCompareBody'); if(!body) return;
+        var list = PRODUCTS.filter(function(x){ return x.sku!==p.sku && (x.cat===p.cat || x.brand===p.brand); }).slice(0,3);
+        if(!list.length) list = PRODUCTS.filter(function(x){ return x.sku!==p.sku; }).slice(0,3);
+        body.innerHTML = [p].concat(list).map(function(x, idx){
+          var si = (typeof stockInfo==='function') ? stockInfo(x) : {text:x.depot||''};
+          return '<tr'+(idx===0?' style="background:#fffaf0"':'')+'>' +
+            '<td>'+(idx===0?'<strong>Bu ürün: </strong>':'')+esc(x.name)+'</td>' +
+            '<td>'+esc(x.brand||'-')+'</td>' +
+            '<td style="white-space:nowrap;color:#B12704;font-weight:700">'+money(x.netPrice)+'</td>' +
+            '<td>'+esc(x.unit||'-')+(Number(x.step)>1?' ('+x.step+' kat)':'')+'</td>' +
+            '<td>'+esc(x.depot||'-')+'<div class="small" style="color:'+(x.inStock?'#067D62':'#B12704')+'">'+(x.inStock?'Stokta':'Termin sorunuz')+'</div></td>' +
+            '<td>'+(idx===0?'':'<button class="btn btn-ghost" type="button" data-seo="'+esc(x.sku)+'">İncele</button>')+'</td>' +
+          '</tr>';
+        }).join('');
+      }
+
+      function renderRelated(p){
+        var box = byId('pdpRelated'); if(!box) return;
+        var list = PRODUCTS.filter(function(x){ return x.sku!==p.sku && (x.brand===p.brand || x.cat===p.cat); }).slice(0,12);
+        box.innerHTML = list.map(function(x){ return pdpRecCard(x); }).join('') || '<div class="small">Benzer ürün bulunamadı.</div>';
+      }
+
+      function pdpRecCard(x){
+        var img = x.image ? '<img src="'+esc(x.image)+'" alt="'+esc(x.name||'')+'" loading="lazy" onerror="this.style.display=\'none\'">' : '<div style="height:120px;display:flex;align-items:center;justify-content:center;color:#999;background:#fafafa;margin-bottom:8px">Görsel yok</div>';
+        return '<div class="pdp-rec-card" data-seo="'+esc(x.sku)+'">' + img +
+          '<div class="pdp-rec-name">'+esc(x.name||'')+'</div>' +
+          '<div class="pdp-rec-price">'+money(x.netPrice)+'</div>' +
+          '<div class="pdp-rec-meta">'+esc(x.brand||'')+' • '+(x.inStock?'Stokta':'Termin')+'</div>' +
+        '</div>';
+      }
+
+      function saveRecentSku(sku){
+        try{
+          var key='vrfdepon_recent';
+          var arr = JSON.parse(localStorage.getItem(key)||'[]');
+          if(!Array.isArray(arr)) arr=[];
+          arr = arr.filter(function(x){ return x!==sku; });
+          arr.unshift(sku);
+          if(arr.length>8) arr=arr.slice(0,8);
+          localStorage.setItem(key, JSON.stringify(arr));
+        }catch(e){}
+      }
+      function getRecentSkus(){
+        try{ var arr=JSON.parse(localStorage.getItem('vrfdepon_recent')||'[]'); return Array.isArray(arr)?arr:[]; }catch(e){ return []; }
+      }
+      function renderRecentProducts(){
+        var box = byId('pdpRecent'); var home = byId('homeRecentRow');
+        var skus = getRecentSkus();
+        var list = skus.map(function(sku){ return getProduct(sku); }).filter(Boolean);
+        var html = list.length ? list.map(function(x){ return pdpRecCard(x); }).join('') : '<div class="small">Henüz görüntülenen ürün yok.</div>';
+        if(box) box.innerHTML = html;
+        if(home) home.innerHTML = html;
+      }
+
+      function handleHashRoute(){
+        var h = location.hash || '';
+        var m = h.match(/^#urun\/(.+)$/);
+        if(m){
+          var sku = decodeURIComponent(m[1]);
+          if(sku) openProductDetail(sku, true);
+        }
+      }
+
+      var fbtSkus = [];
       function renderFBT(p){
         var sameCat = PRODUCTS.filter(function(x){ return x.sku !== p.sku && x.cat === p.cat && x.inStock !== false; }).slice(0,2);
         if(sameCat.length < 2){
@@ -1514,13 +1798,14 @@ var fbtSkus = [];
       function injectFaqJsonLd(p){
         var old = document.getElementById('jsonld-faq');
         if(old) old.remove();
+        var si = (typeof stockInfo==='function') ? stockInfo(p) : {text:(p.depot||'Bursa Depo')};
         var faq = {
           "@context":"https://schema.org",
           "@type":"FAQPage",
           "mainEntity":[
             {"@type":"Question","name": p.name + " nedir ve nerede kullanılır?","acceptedAnswer":{"@type":"Answer","text": (p.aeoSummary || (p.name + ' VRF/HVAC sistemlerinde kullanılan profesyonel bir bileşendir.'))}},
             {"@type":"Question","name": p.name + " için fiyat teklifi nasıl alınır?","acceptedAnswer":{"@type":"Answer","text":"Ürünü sepete ekleyip VRF Depo üzerinden resmi PDF proforma indirebilir veya WhatsApp 0532 680 90 80 hattından anında teklif alabilirsiniz. Fiyatlar net + %20 KDV olarak gösterilir."}},
-            {"@type":"Question","name": p.name + " stok ve sevkiyat durumu nedir?","acceptedAnswer":{"@type":"Answer","text": ((typeof stockInfo==='function'?stockInfo(p).text:(p.depot||'')) + '. Bursa/Gebze depo çıkışlı sevkiyat ve Türkiye geneli teslimat için satış ekibinden termin teyidi alınır.')}} 
+            {"@type":"Question","name": p.name + " stok ve sevkiyat durumu nedir?","acceptedAnswer":{"@type":"Answer","text": (si.text + '. Bursa/Gebze depo çıkışlı sevkiyat ve Türkiye geneli teslimat için satış ekibinden termin teyidi alınır.')}}
           ]
         };
         var el=document.createElement('script'); el.type='application/ld+json'; el.id='jsonld-faq'; el.textContent=JSON.stringify(faq); document.head.appendChild(el);
@@ -1586,6 +1871,16 @@ var fbtSkus = [];
         var leadClose2 = byId('closeLeadModal2'); if(leadClose2) leadClose2.addEventListener('click', closeLeadModal);
         var leadSend = byId('sendLeadBtn'); if(leadSend) leadSend.addEventListener('click', sendLead);
         var leadModal = byId('leadModal'); if(leadModal) leadModal.addEventListener('click', function(e){ if(e.target===leadModal) closeLeadModal(); });
+        var pdpBack = byId('pdpBack'); if(pdpBack) pdpBack.addEventListener('click', closeProductDetail);
+        var seoModal = byId('seoModal'); if(seoModal) seoModal.addEventListener('click', function(e){ if(e.target===seoModal) closeProductDetail(); });
+        document.addEventListener('keydown', function(e){ if(e.key==='Escape' && byId('seoModal') && byId('seoModal').classList && byId('seoModal').classList.contains('show')) closeProductDetail(); });
+        var pdpCopy = byId('pdpCopyLink'); if(pdpCopy) pdpCopy.addEventListener('click', function(){ var p=getProduct(seoCurrentSku); if(!p) return; var url=location.origin+location.pathname+'#urun/'+encodeURIComponent(p.sku); if(navigator.clipboard&&navigator.clipboard.writeText){ navigator.clipboard.writeText(url).then(function(){ pdpCopy.textContent='Kopyalandı'; setTimeout(function(){pdpCopy.textContent='Linki Kopyala';},1200); }); } else { prompt('Ürün linki:', url); } });
+        var pdpQtyDec = byId('pdpQtyDec'); if(pdpQtyDec) pdpQtyDec.addEventListener('click', function(){ var p=getProduct(seoCurrentSku); if(!p) return; var inp=byId('pdpQty'); var step=Number(p.step||1); var v=Math.max(step,(Number(inp.value)||step)-step); inp.value=v; });
+        var pdpQtyInc = byId('pdpQtyInc'); if(pdpQtyInc) pdpQtyInc.addEventListener('click', function(){ var p=getProduct(seoCurrentSku); if(!p) return; var inp=byId('pdpQty'); var step=Number(p.step||1); var v=(Number(inp.value)||step)+step; inp.value=v; });
+        var pdpQty = byId('pdpQty'); if(pdpQty) pdpQty.addEventListener('change', function(){ var p=getProduct(seoCurrentSku); if(!p) return; var step=Number(p.step||1); var v=Math.max(step, Math.round((Number(pdpQty.value)||step)/step)*step); pdpQty.value=v; });
+        var pdpAdd = byId('pdpAddCart'); if(pdpAdd) pdpAdd.addEventListener('click', function(){ var p=getProduct(seoCurrentSku); if(!p) return; var step=Number(p.step||1); var q=Math.max(step, Math.round((Number(byId('pdpQty').value)||step)/step)*step); var cur=Number(cart[p.sku]||0); setQty(p.sku, cur+q); openCartDrawer(); });
+        var pdpWa = byId('pdpWhatsApp'); if(pdpWa) pdpWa.addEventListener('click', function(){ var p=getProduct(seoCurrentSku); if(!p) return; var step=Number(p.step||1); var q=Math.max(step, Math.round((Number(byId('pdpQty').value)||step)/step)*step); var text=encodeURIComponent('Merhaba, VRF Depo B2B üzerinden hızlı teklif almak istiyorum.\n\nÜrün: '+p.name+'\nSKU: '+p.sku+'\nMiktar: '+q+' '+(p.unit||'')+'\nNet: '+money(p.netPrice)+'\nKDV Dahil: '+money(Number(p.netPrice||0)*1.2)+'\nDepo: '+(p.depot||'Bursa Depo')+'\nLink: '+location.origin+location.pathname+'#urun/'+encodeURIComponent(p.sku)); window.open('https://wa.me/905326809080?text='+text,'_blank','noopener'); });
+        window.addEventListener('hashchange', function(){ if(location.hash.indexOf('#urun/')===0) handleHashRoute(); else if(seoCurrentSku) { byId('seoModal').classList.remove('show'); document.body.style.overflow=''; seoCurrentSku=''; } });
         var leadTop = byId('openLeadModalTop'); if(leadTop) leadTop.addEventListener('click', function(){ seoCurrentSku=''; openLeadModal(); });
         byId('searchInput').addEventListener('keydown', function(e){ if(e.key==='Enter'){ e.preventDefault(); shownCount=PAGE_SIZE; renderProducts(false); } });
         byId('searchInput').addEventListener('input', function(){ shownCount=PAGE_SIZE; renderProducts(false); });
@@ -1683,6 +1978,7 @@ var fbtSkus = [];
         loadProducts().then(function(){
           renderFilterOptions();
           renderBuyAgain();
+          renderRecentProducts();
           if(catalogLoadFailed){
             // hata mesajı loadProducts içinde gösterildi; filtre/panel yine de kurulsun
             renderCart();
@@ -1694,6 +1990,7 @@ var fbtSkus = [];
             var el = document.querySelector('[data-sku="'+CSS.escape(highlightSku)+'"]');
             if(el) el.scrollIntoView({block:'center'});
           }
+          handleHashRoute();
         });
       }
 
