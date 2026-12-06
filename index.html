@@ -342,8 +342,10 @@
     .pdp-thumbs img{width:56px;height:56px;object-fit:contain;border:1px solid #d5d9d9;border-radius:4px;cursor:pointer;background:#fff}
     .pdp-thumbs img.active{border-color:#e77600;box-shadow:0 0 0 2px #f90}
     .pdp-brand-link{text-decoration:none}.pdp-brand-link:hover{text-decoration:underline;color:#c7511f}
+    .pdp-mid{min-width:0}
     .pdp-discount-table{border:1px solid #e7e7e7;border-radius:6px;overflow:hidden;font-size:13px}
-    .pdp-disc-row{display:flex;justify-content:space-between;padding:8px 10px;border-top:1px solid #eee}.pdp-disc-row:first-child{border-top:0}
+    .pdp-disc-row{display:flex;justify-content:space-between;flex-wrap:wrap;gap:4px 10px;padding:8px 10px;border-top:1px solid #eee;min-width:0}.pdp-disc-row:first-child{border-top:0}
+    .pdp-disc-row span,.pdp-disc-row strong{min-width:0;white-space:normal;word-break:break-word}.pdp-disc-row strong{text-align:right;margin-left:auto}
     .pdp-specs{width:100%;border-collapse:collapse;font-size:13px}
     .pdp-specs td{padding:7px 8px;border-bottom:1px solid #eee;vertical-align:top}
     .pdp-specs td:first-child{width:180px;background:#f7f7f7;color:#565959;font-weight:500}
@@ -977,10 +979,11 @@ var CATALOGS = [
       }
       
       function tierHtml(p){
-        var base = Number(p.netPrice)||0;
+        var pr = priceBundle(p);
+        var base = pr.net;
         if(base <= 0) return '<div class="tier"><div class="tier-row"><span>Fiyat için teklif isteyin</span><span>WhatsApp</span></div></div>';
-        var d3 = base * 0.97;
-        var d7 = base * 0.93;
+        var d3 = pr.d3;
+        var d7 = pr.d7;
         return '<div class="tier">' +
           '<div class="tier-row"><span>1+ '+esc(p.unit)+' (Liste Net)</span><span>'+money(base)+'</span></div>' +
           '<div class="tier-row"><span>Çoklu Alım (%3 proje)</span><span>'+money(d3)+'</span></div>' +
@@ -1718,6 +1721,19 @@ function renderFilterOptions(){
         var bar=byId('stickyBuyBar'); if(bar) bar.classList.remove('show');
       }
 
+      function priceBundle(p){
+        var raw = (p && p.netPrice !== undefined && p.netPrice !== null) ? p.netPrice : 0;
+        var net = Number(raw);
+        if(!isFinite(net) || net < 0) net = 0;
+        var vat = net * 0.20, gross = net * 1.20, d3 = net * 0.97, d7 = net * 0.93;
+        if(net > 0){
+          if(!(vat > 0)) vat = net * 0.20;
+          if(!(gross > net)) gross = net * 1.20;
+          if(!(d3 > 0)) d3 = net * 0.97;
+          if(!(d7 > 0)) d7 = net * 0.93;
+        }
+        return {net:net, vat:vat, gross:gross, d3:d3, d7:d7};
+      }
       function renderProductDetail(p){
         var si = (typeof stockInfo==='function') ? stockInfo(p) : {text:(p.depot||''), cls:''};
         byId('seoBrand').textContent = p.brand || '';
@@ -1728,7 +1744,9 @@ function renderFilterOptions(){
         byId('seoDesc').textContent = p.seoDesc || '';
         byId('seoAeo').textContent = p.aeoSummary || '';
         byId('pdpBreadcrumb').textContent = (p.cat||'Ürün') + ' > ' + (p.brand||'') + ' > ' + (p.sku||'');
-        var net = Number(p.netPrice||0), vat = net*1.20, d3 = net*0.97, d7 = net*0.93;
+        var pr = priceBundle(p);
+        var net = pr.net, vat = pr.vat, d3 = pr.d3, d7 = pr.d7;
+        byId('seoPrice').textContent = money(net) + ' / ' + (p.unit||'') + ' (Net + KDV)';
         byId('pdpVatPrice').textContent = 'KDV dahil: ' + money(vat) + ' / ' + (p.unit||'');
         byId('pdpDisc3').textContent = money(d3) + ' net ('+money(d3*1.2)+' KDV dahil)';
         byId('pdpDisc7').textContent = money(d7) + ' net ('+money(d7*1.2)+' KDV dahil)';
@@ -1990,17 +2008,25 @@ function renderFilterOptions(){
         }
         function placeResult(rect){
           var gap = 18;
-          var left = Math.round(rect.right + gap);
+          // Modalın sağındaki boş alanı kullan (orta sütun/buy box üzerine binmesin)
+          var modal = byId('seoModal');
+          var inner = modal && modal.querySelector ? modal.querySelector('.modal') : null;
+          var modalRight = (inner && inner.getBoundingClientRect) ? inner.getBoundingClientRect().right : (rect.right + 420);
+          var left = Math.round(modalRight + gap);
           var top = Math.round(Math.max(12, rect.top));
           var availW = window.innerWidth - left - 16;
           var availH = window.innerHeight - top - 16;
-          if(availW < 360){ result.style.display='none'; result.classList && result.classList.add('is-empty'); return null; }
-          var w = Math.max(420, Math.min(980, availW));
-          var h = Math.max(420, Math.min(920, availH, w));
-          // try to align to image height when sensible
-          var desiredH = Math.max(420, Math.min(920, rect.height * 1.15));
-          h = Math.max(420, Math.min(h, desiredH, availH));
+          if(availW < 420 || availH < 300){
+            // Yeterli boş alan yok: yüzen paneli kapat, kullanıcı tıklamada lightbox açılır
+            result.style.display='none'; result.classList && result.classList.add('is-empty');
+            return null;
+          }
+          var w = Math.min(740, availW - 8);
+          var h = Math.min(820, availH - 8);
+          var desiredH = Math.min(h, Math.max(420, rect.height * 1.15));
+          h = Math.max(300, desiredH);
           result.style.left = left + 'px';
+          result.style.right = 'auto';
           result.style.top = top + 'px';
           result.style.width = Math.round(w) + 'px';
           result.style.height = Math.round(h) + 'px';
