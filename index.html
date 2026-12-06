@@ -66,9 +66,7 @@
     .search-right{font-size:13px;color:#d7e2ea;text-align:right}
     @media (max-width:1100px){.search-right{text-align:left}}
     .main{padding:18px 0 28px}
-    .layout{display:grid;grid-template-columns:280px minmax(0,1fr) 390px;gap:18px;align-items:start}
-    @media (max-width:1280px){.layout{grid-template-columns:260px minmax(0,1fr) 340px}}
-    @media (max-width:1080px){.layout{grid-template-columns:1fr}}
+    /* layout overridden below */
     .panel{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow)}
     .panel-h{padding:14px 16px;border-bottom:1px solid var(--line)} .panel-h h2,.panel-h h3{margin:0;color:var(--brand2);font-size:18px}
     .panel-b{padding:14px 16px}
@@ -141,6 +139,104 @@
     .seo-box p{margin:0;font-size:13px;color:#334846}
     .p-seo-btn{background:none;border:0;color:#2b6a5a;font-size:12px;text-decoration:underline;cursor:pointer;padding:0;text-align:left}
     .b2b-badge{display:inline-block;background:#e8f3ee;color:#1f5a4a;border:1px solid #cfe2d9;border-radius:999px;padding:2px 8px;font-size:11px;font-weight:700}
+    
+    /* Amazon-style header */
+    .amz-top{background:#131921;color:#fff}
+    .amz-top .wrap{display:grid;grid-template-columns:auto 1fr auto;gap:14px;align-items:center;padding:10px 20px;max-width:1500px}
+    @media (max-width:1100px){.amz-top .wrap{grid-template-columns:1fr;gap:10px}}
+    .amz-logo{font-size:28px;font-weight:800;line-height:1;color:#fff;text-decoration:none;white-space:nowrap}
+    .amz-logo span{color:#febd69}
+    .amz-loc{font-size:12px;color:#ccc;margin-top:4px}
+    .amz-loc strong{color:#fff;display:block;font-size:13px}
+    .amz-search{display:flex;border-radius:8px;overflow:hidden;background:#fff;border:2px solid #febd69}
+    .amz-search select{border:0;border-right:1px solid #ddd;background:#f3f3f3;padding:12px 10px;min-width:170px;max-width:220px;color:#333;font-size:13px}
+    .amz-search input{border:0;padding:12px 14px;flex:1;min-width:100px;font-size:15px}
+    .amz-search button{border:0;background:#febd69;color:#111;padding:0 18px;font-weight:800;cursor:pointer;font-size:20px}
+    .amz-search button:hover{background:#f3a847}
+    .amz-right{display:flex;gap:16px;align-items:center;justify-content:flex-end;flex-wrap:wrap}
+    .amz-link{color:#fff;font-size:12px;line-height:1.2;cursor:pointer;background:none;border:0;padding:0;text-align:left}
+    .amz-link strong{display:block;font-size:14px}
+    .amz-cart{display:flex;align-items:end;gap:6px;color:#fff;cursor:pointer;background:none;border:0;padding:0}
+    .amz-cart-icon{position:relative;font-size:30px;line-height:1}
+    .amz-cart-count{position:absolute;top:-6px;left:10px;background:#f08804;color:#111;font-size:13px;font-weight:800;border-radius:999px;min-width:20px;padding:1px 5px;text-align:center}
+    .amz-cart-label{font-size:14px;font-weight:800;padding-bottom:2px}
+
+    .amz-nav{background:#232F3E;color:#fff}
+    .amz-nav .wrap{display:flex;gap:14px;align-items:center;padding:8px 20px;max-width:1500px;overflow:auto}
+    .amz-nav a,.amz-nav button{color:#fff;font-size:14px;white-space:nowrap;background:none;border:0;padding:6px 4px;cursor:pointer;text-decoration:none}
+    .amz-nav a:hover,.amz-nav button:hover{outline:1px solid #fff;border-radius:2px}
+    .amz-nav .all{font-weight:800}
+    .amz-nav .promo{margin-left:auto;color:#febd69;font-weight:800}
+
+    /* Hero */
+    .hero{max-width:1500px;margin:0 auto;padding:0 20px}
+    .hero-frame{position:relative;overflow:hidden;border-radius:0 0 0 0;background:#1a2a3a}
+    .hero-slides{position:relative;min-height:340px}
+    @media (max-width:900px){.hero-slides{min-height:260px}}
+    .hero-slide{display:none;min-height:340px;padding:44px 56px 120px;background:linear-gradient(110deg,#0f2027 0%,#203a43 45%,#2c5364 100%);color:#fff;align-items:center}
+    @media (max-width:900px){.hero-slide{min-height:260px;padding:28px 24px 110px}}
+    .hero-slide.active{display:flex}
+    .hero-slide.s2{background:linear-gradient(110deg,#1a2a1a 0%,#2d4a2d 45%,#4a7c59 100%)}
+    .hero-slide.s3{background:linear-gradient(110deg,#2a1f14 0%,#5a3e2b 45%,#8b5a2b 100%)}
+    .hero-copy{max-width:700px}
+    .hero-kicker{display:inline-block;background:rgba(254,189,105,.18);color:#febd69;border:1px solid rgba(254,189,105,.4);padding:5px 10px;border-radius:999px;font-size:12px;font-weight:800;margin-bottom:12px}
+    .hero-copy h2{margin:0 0 10px 0;font-size:40px;line-height:1.1}
+    @media (max-width:900px){.hero-copy h2{font-size:28px}}
+    .hero-copy p{margin:0 0 16px 0;font-size:17px;color:#e6edf2;max-width:620px}
+    .hero-cta{display:inline-block;background:#febd69;color:#111;padding:12px 20px;border-radius:8px;font-weight:800;text-decoration:none;border:0;cursor:pointer}
+    .hero-cta:hover{background:#f3a847}
+    .hero-arrow{position:absolute;top:38%;transform:translateY(-50%);background:rgba(255,255,255,.15);color:#fff;border:1px solid rgba(255,255,255,.25);width:46px;height:70px;font-size:28px;cursor:pointer;z-index:5}
+    .hero-arrow:hover{background:rgba(255,255,255,.28)}
+    .hero-arrow.prev{left:10px;border-radius:8px}
+    .hero-arrow.next{right:10px;border-radius:8px}
+    .hero-dots{position:absolute;left:0;right:0;bottom:96px;display:flex;justify-content:center;gap:8px;z-index:5}
+    .hero-dot{width:10px;height:10px;border-radius:50%;background:rgba(255,255,255,.4);border:0;cursor:pointer}
+    .hero-dot.active{background:#febd69}
+
+    /* 4 cards overlay */
+    .hero-cards{max-width:1500px;margin:-86px auto 0;padding:0 20px;position:relative;z-index:10}
+    @media (max-width:900px){.hero-cards{margin-top:-40px}}
+    .hero-cards-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}
+    @media (max-width:1200px){.hero-cards-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+    @media (max-width:700px){.hero-cards-grid{grid-template-columns:1fr}}
+    .hc{background:#fff;border:1px solid #dfe6e4;border-radius:4px;padding:18px;box-shadow:0 2px 8px rgba(0,0,0,.06)}
+    .hc h3{margin:0 0 12px 0;font-size:21px;color:#0f1111;line-height:1.2}
+    .hc-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:12px}
+    .hc-item{background:#f7fafa;border:1px solid #edf2f1;border-radius:4px;padding:10px;min-height:96px;display:flex;flex-direction:column;justify-content:flex-end;cursor:pointer}
+    .hc-item:hover{border-color:#bfd3cc}
+    .hc-ico{font-size:26px;margin-bottom:auto;color:#2d5a4f}
+    .hc-name{font-size:12px;color:#0f1111;line-height:1.3}
+    .hc-link{color:#007185;font-size:13px;font-weight:600;text-decoration:none;cursor:pointer;background:none;border:0;padding:0}
+    .hc-link:hover{color:#c7511f;text-decoration:underline}
+
+    /* layout */
+    .main{padding:18px 0 28px}
+    .layout{display:grid;grid-template-columns:260px minmax(0,1fr);gap:18px;align-items:start}
+    @media (max-width:1000px){.layout{grid-template-columns:1fr}}
+    .products{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+    @media (max-width:1400px){.products{grid-template-columns:repeat(3,minmax(0,1fr))}}
+    @media (max-width:1100px){.products{grid-template-columns:repeat(2,minmax(0,1fr))}}
+    @media (max-width:700px){.products{grid-template-columns:1fr}}
+
+    /* Drawer cart */
+    .drawer-backdrop{display:none;position:fixed;inset:0;background:rgba(15,17,17,.45);z-index:120}
+    .drawer-backdrop.show{display:block}
+    .drawer{position:fixed;top:0;right:0;bottom:0;width:min(520px,96vw);background:#fff;border-left:1px solid #d8e2df;box-shadow:-8px 0 30px rgba(0,0,0,.18);transform:translateX(100%);transition:transform .2s ease;z-index:130;display:flex;flex-direction:column}
+    .drawer.show{transform:translateX(0)}
+    .drawer-h{padding:14px 16px;background:#232F3E;color:#fff;display:flex;justify-content:space-between;gap:10px;align-items:center}
+    .drawer-h h3{margin:0;font-size:18px}
+    .drawer-close{background:none;border:0;color:#fff;font-size:28px;cursor:pointer;line-height:1}
+    .drawer-b{padding:14px 16px;overflow:auto;flex:1}
+
+    /* Filter drawer (mobile) */
+    .filter-toggle{display:none;margin-bottom:10px}
+    @media (max-width:1000px){
+      .filter-toggle{display:inline-block;background:#fff;border:1px solid #cfdad6;border-radius:8px;padding:10px 14px;font-weight:700;cursor:pointer}
+      #filterPanel{display:none}
+      #filterPanel.open{display:block;position:fixed;left:0;top:0;bottom:0;width:min(360px,94vw);z-index:140;overflow:auto;border-radius:0}
+      #filterBackdrop{display:none;position:fixed;inset:0;background:rgba(0,0,0,.4);z-index:139}
+      #filterBackdrop.show{display:block}
+    }
     .loadmore-wrap{display:flex;justify-content:center;margin:18px 0 0}
     .btn-more{background:#fff;border:1px solid #bfd3cc;color:var(--brand2);padding:12px 20px;border-radius:10px;font-weight:700;cursor:pointer}
     .sticky{position:sticky;top:92px}
@@ -204,29 +300,123 @@
   </style>
 </head>
 <body>
-  <header class="topbar no-print">
-    <div class="wrap">
-      <div class="brandblock">
-        <h1>VRF Depo <span>B2B</span></h1>
-        <p>Klimatech Mühendislik A.Ş. güvencesiyle net fiyatlı, şeffaf B2B tedarik</p>
+  <header class="no-print">
+    <div class="amz-top">
+      <div class="wrap">
+        <div>
+          <a class="amz-logo" href="https://vrfdepon.com/">vrfdepon<span>.com</span></a>
+          <div class="amz-loc">Teslimat: <strong>Bursa &amp; Türkiye Geneli</strong></div>
+        </div>
+        <div class="amz-search" role="search">
+          <select id="searchCategory" aria-label="Kategori seçin"><option value="all">Tüm Kategoriler</option></select>
+          <input id="searchInput" type="search" placeholder="VRF Depo B2B'de ara: ürün, marka, SKU..." aria-label="Ürün ara">
+          <button id="searchBtn" type="button" aria-label="Ara">🔍</button>
+        </div>
+        <div class="amz-right">
+          <button class="amz-link" type="button" id="openQuoteTop"><span>Klimatech B2B</span><strong>Kurumsal &amp; Hızlı Proforma</strong></button>
+          <button class="amz-cart" type="button" id="openCartBtn" aria-label="Teklif Sepetini Aç">
+            <span class="amz-cart-icon">🛒<span class="amz-cart-count" id="cartBadge">0</span></span>
+            <span class="amz-cart-label">Teklif Sepeti</span>
+          </button>
+        </div>
       </div>
-      <div class="topcontact">
-        <div><strong>Santral:</strong> <a href="tel:+902243230155">0224 323 0 155</a> &nbsp;|&nbsp; <strong>VRF Depo B2B &amp; WhatsApp:</strong> <a href="tel:+905326809080">0532 680 90 80</a></div>
-        <div><strong>Web:</strong> <a href="https://klimatech.org" target="_blank" rel="noopener">klimatech.org</a></div>
-        <div>Bağlarbaşı Mahallesi 1. İhsaniye Caddesi No: 54, Osmangazi, Bursa</div>
+    </div>
+    <div class="amz-nav">
+      <div class="wrap">
+        <button type="button" class="all" id="openFiltersBtn">≡ Tümü</button>
+        <button type="button" data-qcat="vrf">VRF Sistemleri</button>
+        <button type="button" data-qcat="bakir">Bakır Boru</button>
+        <button type="button" data-qcat="gaz">Soğutucu Gazlar</button>
+        <button type="button" data-qcat="servis">Servis &amp; Ölçüm</button>
+        <button type="button" data-qcat="otomasyon">Otomasyon &amp; Vana</button>
+        <button type="button" data-qcat="yerden">Yerden Isıtma</button>
+        <a href="#" id="navCatalogs">Marka Katalogları</a>
+        <a href="/iade-politikasi" target="_blank" rel="noopener">İade Politikası</a>
+        <span class="promo">Toplu Proje İskontosu %7 &gt;</span>
       </div>
     </div>
   </header>
 
-  <div class="searchbar no-print">
-    <div class="wrap">
-      <div class="search-left">vrfdepon<span style="color:#febd69">.com</span> <span style="font-size:12px;font-weight:600;color:#d5dde3;display:block">B2B İşletme Hesabı</span></div>
-      <div class="searchbox" role="search">
-        <select id="searchCategory" aria-label="Kategori seçin"><option value="all">Tüm Kategoriler</option></select>
-        <input id="searchInput" type="search" placeholder="Ürün, marka, SKU veya model ara..." aria-label="Ürün ara">
-        <button id="searchBtn" type="button">Ara</button>
+  <div class="hero no-print">
+    <div class="hero-frame">
+      <button class="hero-arrow prev" type="button" id="heroPrev" aria-label="Önceki">‹</button>
+      <button class="hero-arrow next" type="button" id="heroNext" aria-label="Sonraki">›</button>
+      <div class="hero-slides" id="heroSlides">
+        <div class="hero-slide active">
+          <div class="hero-copy">
+            <span class="hero-kicker">B2B PROJE FIRSATI</span>
+            <h2>Sarkuysan Kangal Bakır Borularda %7 Proje İskontosu</h2>
+            <p>50 mt / 100 mt top kangal siparişlerinde işletme fiyatı + çoklu alım avantajı. Net fiyat, %20 KDV ve resmi proforma ile güvenli tedarik.</p>
+            <button class="hero-cta" type="button" data-hero-cat="bakir">Bakır Boru Ürünlerini Gör</button>
+          </div>
+        </div>
+        <div class="hero-slide s2">
+          <div class="hero-copy">
+            <span class="hero-kicker">STOKTAN TESLİM</span>
+            <h2>Totchem R410A / R32 Soğutucu Gazlarda Bursa &amp; Gebze Stoktan Teslim</h2>
+            <p>Klima ve VRF servis ekipleri için hızlı tedarik. Stok teyidi, net fiyat ve proforma ile aynı gün teklif akışı.</p>
+            <button class="hero-cta" type="button" data-hero-cat="gaz">Soğutucu Gazları Gör</button>
+          </div>
+        </div>
+        <div class="hero-slide s3">
+          <div class="hero-copy">
+            <span class="hero-kicker">PROFORMA TEKLİF HATTI</span>
+            <h2>Bosch &amp; Daikin VRF Sistemleri Proforma Teklif Hattı</h2>
+            <p>VRF/klima sistemleri, servis ekipmanları ve otomasyon ürünlerinde kurumsal teklif. WhatsApp 0532 680 90 80.</p>
+            <button class="hero-cta" type="button" data-hero-cat="vrf">VRF Sistemlerini Gör</button>
+          </div>
+        </div>
       </div>
-      <div class="search-right"><span id="catalogStatus">Katalog yükleniyor...</span><br>Net fiyatlar KDV hariçtir. <strong>%20 KDV</strong> sepette ayrıca hesaplanır.</div>
+      <div class="hero-dots" id="heroDots">
+        <button class="hero-dot active" type="button" data-hero-dot="0" aria-label="Slayt 1"></button>
+        <button class="hero-dot" type="button" data-hero-dot="1" aria-label="Slayt 2"></button>
+        <button class="hero-dot" type="button" data-hero-dot="2" aria-label="Slayt 3"></button>
+      </div>
+    </div>
+  </div>
+
+  <div class="hero-cards no-print">
+    <div class="hero-cards-grid">
+      <div class="hc">
+        <h3>VRF &amp; Klima Sistemleri</h3>
+        <div class="hc-grid">
+          <div class="hc-item" data-qcat="vrf"><div class="hc-ico">❄</div><div class="hc-name">VRF Dış Ünite / Sistem</div></div>
+          <div class="hc-item" data-qcat="vrf"><div class="hc-ico">🏢</div><div class="hc-name">Ticari Klima Çözümleri</div></div>
+          <div class="hc-item" data-qcat="otomasyon"><div class="hc-ico">⚙</div><div class="hc-name">Otomasyon &amp; Vana</div></div>
+          <div class="hc-item" data-qcat="servis"><div class="hc-ico">🧰</div><div class="hc-name">Servis Ekipmanı</div></div>
+        </div>
+        <button class="hc-link" type="button" data-qcat="vrf">Tümünü keşfet</button>
+      </div>
+      <div class="hc">
+        <h3>Bakır Boru &amp; Kangal Grubu</h3>
+        <div class="hc-grid">
+          <div class="hc-item" data-qcat="bakir"><div class="hc-ico">◯</div><div class="hc-name">Sarkuysan Kangal</div></div>
+          <div class="hc-item" data-qcat="bakir"><div class="hc-ico">◯</div><div class="hc-name">Anadolu Bakır Kangal</div></div>
+          <div class="hc-item" data-qcat="bakir"><div class="hc-ico">▭</div><div class="hc-name">Boy Boru (Metre)</div></div>
+          <div class="hc-item" data-qcat="bakir"><div class="hc-ico">⟲</div><div class="hc-name">Çiftli İzole Boru</div></div>
+        </div>
+        <button class="hc-link" type="button" data-qcat="bakir">Tümünü keşfet</button>
+      </div>
+      <div class="hc">
+        <h3>Soğutucu Gazlar</h3>
+        <div class="hc-grid">
+          <div class="hc-item" data-qcat="gaz"><div class="hc-ico">🧪</div><div class="hc-name">R410A</div></div>
+          <div class="hc-item" data-qcat="gaz"><div class="hc-ico">🧪</div><div class="hc-name">R32</div></div>
+          <div class="hc-item" data-qcat="gaz"><div class="hc-ico">🧪</div><div class="hc-name">R134a / Diğer</div></div>
+          <div class="hc-item" data-qcat="gaz"><div class="hc-ico">📦</div><div class="hc-name">Totchem Stok</div></div>
+        </div>
+        <button class="hc-link" type="button" data-qcat="gaz">Tümünü keşfet</button>
+      </div>
+      <div class="hc">
+        <h3>Servis &amp; Vakum Cihazları</h3>
+        <div class="hc-grid">
+          <div class="hc-item" data-qcat="servis"><div class="hc-ico">🔧</div><div class="hc-name">Vakum Pompası</div></div>
+          <div class="hc-item" data-qcat="servis"><div class="hc-ico">📏</div><div class="hc-name">Testo Ölçüm</div></div>
+          <div class="hc-item" data-qcat="servis"><div class="hc-ico">🛠</div><div class="hc-name">Wipcool / Black Diamond</div></div>
+          <div class="hc-item" data-qcat="servis"><div class="hc-ico">💧</div><div class="hc-name">Drenaj Pompası</div></div>
+        </div>
+        <button class="hc-link" type="button" data-qcat="servis">Tümünü keşfet</button>
+      </div>
     </div>
   </div>
 
@@ -238,9 +428,11 @@
       </div>
 
       <div id="view-urunler" class="view active">
+        <button class="filter-toggle" type="button" id="openFiltersBtn2">≡ Filtreler / Kategoriler</button>
+        <div id="filterBackdrop"></div>
         <div class="layout">
-          <aside class="panel">
-            <div class="panel-h"><h2>Amazon B2B Kategori & Filtre</h2></div>
+          <aside class="panel" id="filterPanel">
+            <div class="panel-h" style="display:flex;justify-content:space-between;gap:10px;align-items:center"><h2>Amazon B2B Kategori &amp; Filtre</h2><button type="button" id="closeFiltersBtn" class="xbtn" aria-label="Kapat" style="display:none">×</button></div>
             <div class="panel-b">
               <div class="filter-group"><h4>Hızlı Kategori Ağacı</h4><div id="quickCats" class="quick-cats"></div></div>
               <div class="filter-group"><h4>Kategori (Katalog)</h4><div id="filterCategory"></div></div>
@@ -291,9 +483,33 @@
             <div class="loadmore-wrap"><button id="loadMoreBtn" class="btn-more" type="button" style="display:none">Daha Fazla Göster</button></div>
           </section>
 
-          <aside class="panel sticky">
-            <div class="panel-h"><h3>Sipariş / Proforma Teklif Özeti</h3><div class="small" id="cartCount">0 kalem</div><div class="small" style="color:#1f6a54;font-weight:700">İşletme fiyatı + çoklu alım avantajı</div></div>
-            <div class="panel-b">
+        </div>
+      </div>
+
+      <div id="view-kataloglar" class="view">
+        <div class="panel">
+          <div class="panel-h"><h2>Marka Katalogları</h2></div>
+          <div class="panel-b">
+            <p class="small" style="margin-top:0;margin-bottom:14px;font-size:14px">Aşağıdaki marka kataloglarını görüntüleyebilir veya indirebilirsiniz. PDF mevcut değilse WhatsApp üzerinden katalog talebi oluşturabilirsiniz.</p>
+            <div id="catalogGrid" class="catalog-grid"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <div class="drawer-backdrop" id="cartBackdrop"></div>
+  <aside class="drawer no-print" id="cartDrawer" aria-hidden="true">
+    <div class="drawer-h">
+      <div>
+        <h3>Sipariş / Proforma Teklif Özeti</h3>
+        <div class="small" id="cartCount" style="color:#d5dde3">0 kalem</div>
+        <div class="small" style="color:#febd69;font-weight:700">İşletme fiyatı + çoklu alım avantajı</div>
+      </div>
+      <button type="button" class="drawer-close" id="closeCartBtn" aria-label="Kapat">×</button>
+    </div>
+    <div class="drawer-b">
+
               <div id="cartArea"></div>
               <div class="totals">
                 <div class="trow"><span>Ara Toplam (Net)</span><strong id="netTotal">0,00 TL</strong></div>
@@ -313,22 +529,9 @@
                 <button class="btn btn-ghost" id="clearBtn" type="button">Sepeti Temizle</button>
               </div>
               <div class="legal">Proforma bilgilendirme amaçlıdır; stok, termin ve nihai teyit satış onayı ile kesinleşir. Fiyatlar KDV hariç net fiyatlardır. Çoklu alım/proje iskontosu teklif teyidinde netleştirilir.</div>
-            </div>
-          </aside>
-        </div>
-      </div>
-
-      <div id="view-kataloglar" class="view">
-        <div class="panel">
-          <div class="panel-h"><h2>Marka Katalogları</h2></div>
-          <div class="panel-b">
-            <p class="small" style="margin-top:0;margin-bottom:14px;font-size:14px">Aşağıdaki marka kataloglarını görüntüleyebilir veya indirebilirsiniz. PDF mevcut değilse WhatsApp üzerinden katalog talebi oluşturabilirsiniz.</p>
-            <div id="catalogGrid" class="catalog-grid"></div>
-          </div>
-        </div>
-      </div>
+            
     </div>
-  </main>
+  </aside>
 
   <footer class="footer no-print">
     <div class="wrap">
@@ -759,7 +962,7 @@ function renderFilterOptions(){
         try{ renderBuyAgain(); }catch(e){}
         var items = cartItems();
         var t = totals();
-        byId('cartCount').textContent = t.count + ' kalem';
+        byId('cartCount').textContent = t.count + ' kalem'; var badge = byId('cartBadge'); if(badge) badge.textContent = String(t.count);
         if(items.length===0){
           byId('cartArea').innerHTML = '<div class="cart-empty">Sepet boş. Ürünlerden miktar seçip sepete ekleyin. Kangal ürünlerde miktar otomatik 50/100 mt katlarına ayarlanır.</div>';
         } else {
@@ -1126,6 +1329,25 @@ function renderFilterOptions(){
           document.head.appendChild(el);
         }catch(e){ /* no-op */ }
       }
+
+      function openCartDrawer(){ var d=byId('cartDrawer'); var b=byId('cartBackdrop'); if(d) d.classList.add('show'); if(b) b.classList.add('show'); }
+      function closeCartDrawer(){ var d=byId('cartDrawer'); var b=byId('cartBackdrop'); if(d) d.classList.remove('show'); if(b) b.classList.remove('show'); }
+      function openFilters(){ var p=byId('filterPanel'); var b=byId('filterBackdrop'); if(p) p.classList.add('open'); if(b) b.classList.add('show'); var x=byId('closeFiltersBtn'); if(x) x.style.display='inline-block'; }
+      function closeFilters(){ var p=byId('filterPanel'); var b=byId('filterBackdrop'); if(p) p.classList.remove('open'); if(b) b.classList.remove('show'); }
+
+      var heroIndex = 0;
+      function showHero(i){
+        var slides = Array.prototype.slice.call(document.querySelectorAll('.hero-slide'));
+        var dots = Array.prototype.slice.call(document.querySelectorAll('.hero-dot'));
+        if(!slides.length) return;
+        heroIndex = (i + slides.length) % slides.length;
+        slides.forEach(function(s,idx){ s.classList.toggle('active', idx===heroIndex); });
+        dots.forEach(function(d,idx){ d.classList.toggle('active', idx===heroIndex); });
+      }
+      function startHero(){
+        showHero(0);
+        setInterval(function(){ showHero(heroIndex+1); }, 5000);
+      }
 function bindEvents(){
         document.addEventListener('click', function(e){
         var seoBtn = e.target.closest('[data-seo]');
@@ -1139,7 +1361,7 @@ function bindEvents(){
             if(action==='inc') changeQty(sku,1);
             else if(action==='dec') changeQty(sku,-1);
             else if(action==='remove') setQty(sku,0);
-            else if(action==='add'){ if((cart[sku]||0)===0) changeQty(sku,1); else { /* already in cart - bump by step */ changeQty(sku,1); } }
+            else if(action==='add'){ if((cart[sku]||0)===0) changeQty(sku,1); else { /* already in cart - bump by step */ changeQty(sku,1); } openCartDrawer(); }
             return;
           }
           var catBtn = e.target.closest('[data-catalog]');
@@ -1148,6 +1370,19 @@ function bindEvents(){
           if(catWa){ openCatalogWhatsApp(catWa.getAttribute('data-catalog-wa'), catWa.getAttribute('data-file')); return; }
         });
 
+                var cartBtn = byId('openCartBtn'); if(cartBtn) cartBtn.addEventListener('click', openCartDrawer);
+        var cartBtn2 = byId('openQuoteTop'); if(cartBtn2) cartBtn2.addEventListener('click', openCartDrawer);
+        var closeCart = byId('closeCartBtn'); if(closeCart) closeCart.addEventListener('click', closeCartDrawer);
+        var cartBack = byId('cartBackdrop'); if(cartBack) cartBack.addEventListener('click', closeCartDrawer);
+        var ofb = byId('openFiltersBtn'); if(ofb) ofb.addEventListener('click', function(){ openFilters(); showView('urunler'); });
+        var ofb2 = byId('openFiltersBtn2'); if(ofb2) ofb2.addEventListener('click', openFilters);
+        var cfb = byId('closeFiltersBtn'); if(cfb) cfb.addEventListener('click', closeFilters);
+        var fb = byId('filterBackdrop'); if(fb) fb.addEventListener('click', closeFilters);
+        var hp = byId('heroPrev'); if(hp) hp.addEventListener('click', function(){ showHero(heroIndex-1); });
+        var hn = byId('heroNext'); if(hn) hn.addEventListener('click', function(){ showHero(heroIndex+1); });
+        Array.prototype.slice.call(document.querySelectorAll('[data-hero-dot]')).forEach(function(d){ d.addEventListener('click', function(){ showHero(Number(d.getAttribute('data-hero-dot')||0)); }); });
+        Array.prototype.slice.call(document.querySelectorAll('[data-hero-cat]')).forEach(function(b){ b.addEventListener('click', function(){ applyQuickCat(b.getAttribute('data-hero-cat')); showView('urunler'); window.scrollTo({top: document.querySelector('.main').offsetTop-80, behavior:'smooth'}); }); });
+        var navCat = byId('navCatalogs'); if(navCat) navCat.addEventListener('click', function(e){ e.preventDefault(); showView('kataloglar'); closeFilters(); });
         byId('searchBtn').addEventListener('click', function(){ shownCount=PAGE_SIZE; renderProducts(false); });
         byId('searchInput').addEventListener('keydown', function(e){ if(e.key==='Enter'){ e.preventDefault(); shownCount=PAGE_SIZE; renderProducts(false); } });
         byId('searchInput').addEventListener('input', function(){ shownCount=PAGE_SIZE; renderProducts(false); });
@@ -1171,7 +1406,7 @@ function bindEvents(){
         byId('openN8n').addEventListener('click', openN8nModal);
         byId('closeSeo').addEventListener('click', closeSeoModal);
         byId('seoClose2').addEventListener('click', closeSeoModal);
-        byId('seoAdd').addEventListener('click', function(){ if(seoCurrentSku){ if((cart[seoCurrentSku]||0)===0) changeQty(seoCurrentSku,1); else changeQty(seoCurrentSku,1); closeSeoModal(); } });
+        byId('seoAdd').addEventListener('click', function(){ if(seoCurrentSku){ if((cart[seoCurrentSku]||0)===0) changeQty(seoCurrentSku,1); else changeQty(seoCurrentSku,1); closeSeoModal(); openCartDrawer(); } });
         byId('seoModal').addEventListener('click', function(e){ if(e.target===byId('seoModal')) closeSeoModal(); });
         byId('closeN8n').addEventListener('click', closeN8nModal);
         byId('saveN8n').addEventListener('click', saveN8n);
@@ -1184,6 +1419,7 @@ function bindEvents(){
         bindEvents();
         renderCatalogs();
         renderQuickCats();
+        startHero();
         applyUrlParams();
         loadProducts().then(function(){
           renderFilterOptions();
