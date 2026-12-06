@@ -680,13 +680,27 @@
         {sku:'bd-drain',brand:'Black Diamond',name:'Drenaj Pompası (Max 20L/h)',cat:'Klima Ekipman',unit:'adet',step:1,netPrice:2817.50,depot:'Bursa Depo',stock:null,inStock:true,availability:'in_stock'}];
 
             var QUICK_CATS = [
-        {id:'vrf', label:'VRF Sistemleri', note:'Klima / VRF ekipmanları', q:'vrf klima', brands:[], cats:['Klima Ekipmanı']},
-        {id:'bakir', label:'Bakır Boru', note:'Sarkuysan / Anadolu Bakır', q:'bakır boru', brands:['Sarkuysan','Anadolu Bakır'], cats:['Bakır Boru']},
-        {id:'gaz', label:'Soğutucu Gazlar', note:'Totchem R410A / R32', q:'R410A R32 gaz', brands:['Totchem'], cats:[]},
-        {id:'servis', label:'Servis & Ölçüm Cihazları', note:'Testo / Wipcool / Black Diamond', q:'', brands:['Testo','Wipcool','Black Diamond','Value'], cats:['Servis Ekipmanı']},
-        {id:'otomasyon', label:'Otomasyon & Vana', note:'Danfoss / Siemens', q:'', brands:['Danfoss','Siemens'], cats:['Kontrol & Otomasyon']},
-        {id:'yerden', label:'Yerden Isıtma', note:'Fraenkische', q:'yerden ısıtma', brands:['Fraenkische'], cats:[]}
+        {id:'vrf', label:'VRF Sistemleri', note:'Klima / VRF ekipmanları'},
+        {id:'bakir', label:'Bakır Boru', note:'Sarkuysan / Anadolu Bakır'},
+        {id:'gaz', label:'Soğutucu Gazlar', note:'R410A / R32 / R134a'},
+        {id:'servis', label:'Servis & Ölçüm Cihazları', note:'Testo / Wipcool / Black Diamond'},
+        {id:'otomasyon', label:'Otomasyon & Vana', note:'Danfoss / Siemens / Honeywell'},
+        {id:'yerden', label:'Yerden Isıtma', note:'Yerden ısıtma çözümleri'}
       ];
+      function quickCatMatch(p, id){
+        if(!id) return true;
+        var name = lower(p.name||'');
+        var cat = lower(p.cat||'');
+        var brand = lower(p.brand||'');
+        var hay = name + ' ' + cat + ' ' + brand;
+        if(id==='vrf') return /vrf|klima|fujitherm|daikin|mitsubishi|toshiba|samsung|lg|hitachi|gree|air.?flux|midea|haier|yedek parça|iç ünite|ic unite|dış ünite|dis unite|kaset|kanal|salon tipi/.test(hay) || /vrf sistemleri|hvac|klima/.test(cat);
+        if(id==='bakir') return /bakır|bakir|boru|kangal|copper/.test(hay) || brand.indexOf('sarkuysan')>-1 || brand.indexOf('anadolu bak')>-1;
+        if(id==='gaz') return /r410|r32|r134|r407|r404|r600|r290|gaz|refrigerant|soğutucu gaz|sogutucu gaz/.test(hay) || /totchem/.test(brand) && /gaz|r4|r3|r2/.test(hay);
+        if(id==='servis') return /testo|wipcool|black diamond|fieldpiece|rothenberger|value|witforms|super stars|javac|cps|refco/.test(brand) || /vakum|manifold|kaçak|kacak|dedekt|ölçüm|olcum|termometre|manometre|terazi|havşa|havsa|şarj hortumu|sarj hortumu|pompa|alet|boroskop|azot|recovery|geri toplama/.test(hay) || /servis|el aletleri|ölçüm|olcum|vakum|manifold|drenaj|hortum/.test(cat);
+        if(id==='otomasyon') return /danfoss|siemens|honeywell|suntec|belimo|johnson|schneider|azbil/.test(brand) || /otomasyon|vana|valf|aktüatör|aktuator|selenoid|solenoid|sensör|sensor|basınç anaht|basinc anaht|kontrol|transmitter|termostat|kelem|damper/.test(hay) || /otomasyon|vana|kontrol/.test(cat);
+        if(id==='yerden') return /yerden ısıtma|yerden isitma|yerden ısıtıcı|alttan ısıtma|zemin ısıtma/.test(hay);
+        return true;
+      }
       var activeQuickCat = '';
 var CATALOGS = [
         {brand:'Bosch Air Flux', file:'bosch-air-flux-vrf.pdf', desc:'VRF ve klima sistemleri katalog talebi.'},
@@ -833,6 +847,7 @@ function stockKind(p){
       }
 
       function productMatches(p,f){
+        if(activeQuickCat && !quickCatMatch(p, activeQuickCat)) return false;
         if(f.q){
           var hay = lower(p.name+' '+p.brand+' '+p.cat+' '+p.sku+' '+p.depot+' '+p.unit);
           var parts = f.q.split(/\s+/).filter(Boolean);
@@ -890,25 +905,16 @@ function stockKind(p){
 
       function applyQuickCat(id){
         activeQuickCat = id || '';
-        var c = QUICK_CATS.find(function(x){return x.id===id;});
         // reset filters first
         byId('searchInput').value = '';
         byId('searchCategory').value = 'all';
         byId('minPrice').value=''; byId('maxPrice').value='';
         Array.prototype.slice.call(document.querySelectorAll('input[name="fcat"],input[name="fbrand"],input[name="kind"]')).forEach(function(i){ i.checked=false; });
         var all=document.querySelector('input[name="stock"][value="all"]'); if(all) all.checked=true;
-        if(c){
-          if(c.q) byId('searchInput').value = c.q;
-          // apply brand/category checks if available
-          if(c.brands && c.brands.length){
-            Array.prototype.slice.call(document.querySelectorAll('input[name="fbrand"]')).forEach(function(i){ if(c.brands.indexOf(i.value)!==-1) i.checked=true; });
-          }
-          if(c.cats && c.cats.length){
-            Array.prototype.slice.call(document.querySelectorAll('input[name="fcat"]')).forEach(function(i){ if(c.cats.indexOf(i.value)!==-1) i.checked=true; });
-          }
-        }
         renderQuickCats();
         renderProducts(true);
+        var anchor = byId('urunler') || byId('productGrid');
+        if(anchor) anchor.scrollIntoView({behavior:'smooth', block:'start'});
       }
 
       function findBuyAgainProducts(){
@@ -1080,6 +1086,7 @@ function renderFilterOptions(){
         byId('sortSelect').value='featured';
         Array.prototype.slice.call(document.querySelectorAll('input[name="fcat"],input[name="fbrand"],input[name="kind"]')).forEach(function(i){ i.checked=false; });
         var all=document.querySelector('input[name="stock"][value="all"]'); if(all) all.checked=true;
+        activeQuickCat=''; renderQuickCats();
         highlightSku='';
         // keep URL clean of q/sku when manually clearing
         try{ var u=new URL(window.location.href); u.searchParams.delete('q'); u.searchParams.delete('sku'); history.replaceState(null,'',u.pathname+u.search+u.hash); }catch(e){}
@@ -1339,12 +1346,13 @@ function renderFilterOptions(){
 
       function loadProducts(){
         return fetch('./products.json?v=20261206', {cache:'no-store'})
-          .then(function(res){ if(!res.ok) throw new Error('HTTP '+res.status); return res.json(); })
+          .then(function(res){ if(!res.ok) throw new Error('products.json HTTP '+res.status+' ('+(res.statusText||'')+')'); return res.json(); })
           .then(function(data){
-            if(!Array.isArray(data)) throw new Error('products.json formatı hatalı');
+            var list = Array.isArray(data) ? data : (data && Array.isArray(data.products) ? data.products : (data && Array.isArray(data.items) ? data.items : null));
+            if(!list) throw new Error('products.json formatı hatalı (Array veya {products:[...]} bekleniyor)');
             var cleaned = [];
             var seen = {};
-            data.forEach(function(raw){
+            list.forEach(function(raw){
               var p = normalizeProduct(raw);
               if(!p) return;
               var k = p.sku.toLowerCase();
@@ -1352,19 +1360,21 @@ function renderFilterOptions(){
               seen[k]=true;
               cleaned.push(p);
             });
-            if(cleaned.length===0) throw new Error('Ürün bulunamadı');
+            if(cleaned.length===0) throw new Error('products.json içinde geçerli ürün bulunamadı');
             PRODUCTS = cleaned;
             byId('catalogStatus').textContent = PRODUCTS.length.toLocaleString('tr-TR') + ' ürün yüklendi (products.json)';
+            var st = byId('catalogStatus'); if(st){ st.style.color=''; st.style.fontWeight=''; }
           })
           .catch(function(err){
-            PRODUCTS = EMBEDDED.map(normalizeProduct).filter(Boolean);
-            byId('catalogStatus').textContent = 'Yerel gömülü katalog ('+PRODUCTS.length+' ürün) — ' + (location.protocol==='file:' ? 'file:// modunda products.json yerine gömülü yedek kullanılıyor.' : 'products.json yüklenemedi.');
-            console.warn('products.json yüklenemedi, gömülü yedek kullanılıyor:', err);
+            console.error('products.json yükleme hatası:', err);
+            PRODUCTS = [];
+            var msg = 'Ürünler yüklenemedi: ' + (err && err.message ? err.message : String(err)) + '. Lütfen sayfayı yenileyin (Ctrl+F5).';
+            var st = byId('catalogStatus'); if(st){ st.textContent = msg; st.style.color = '#B12704'; st.style.fontWeight = '700'; }
+            var grid = byId('productGrid'); if(grid){ grid.innerHTML = '<div class="panel" style="grid-column:1/-1;border-color:#f0c14b"><div class="panel-b"><strong style="color:#B12704">Katalog yüklenemedi</strong><div class="small" style="margin-top:8px">'+esc(msg)+'</div><div class="small" style="margin-top:8px">Beklenen dosya: <code>./products.json?v=20261206</code></div></div></div>'; }
+            var r = byId('resultMeta'); if(r) r.textContent = '0 ürün';
           });
       }
 
-      
-      var seoCurrentSku = '';
       function openSeoModal(sku){
         var p = getProduct(sku); if(!p) return;
         seoCurrentSku = sku;
@@ -1546,7 +1556,7 @@ var fbtSkus = [];
         Array.prototype.slice.call(document.querySelectorAll('[data-hero-dot]')).forEach(function(d){ d.addEventListener('click', function(){ showHero(Number(d.getAttribute('data-hero-dot')||0)); }); });
         Array.prototype.slice.call(document.querySelectorAll('[data-hero-cat]')).forEach(function(b){ b.addEventListener('click', function(){ applyQuickCat(b.getAttribute('data-hero-cat')); showView('urunler'); window.scrollTo({top: document.querySelector('.main').offsetTop-80, behavior:'smooth'}); }); });
         var navCat = byId('navCatalogs'); if(navCat) navCat.addEventListener('click', function(e){ e.preventDefault(); showView('kataloglar'); closeFilters(); });
-        byId('searchBtn').addEventListener('click', function(){ shownCount=PAGE_SIZE; renderProducts(false); });
+        byId('searchBtn').addEventListener('click', function(){ activeQuickCat=''; renderQuickCats(); shownCount=PAGE_SIZE; renderProducts(false); });
         var fbtBtn = byId('fbtAddAll'); if(fbtBtn) fbtBtn.addEventListener('click', addFbtAll);
         var leadOpen = byId('openLeadModalBtn'); if(leadOpen) leadOpen.addEventListener('click', openLeadModal);
         var leadClose = byId('closeLeadModal'); if(leadClose) leadClose.addEventListener('click', closeLeadModal);
