@@ -745,6 +745,18 @@
               <div id="pdpAeoDirect" style="font-size:13px;line-height:1.7;color:#0f1111"></div>
               <div id="pdpAeoCompare" style="margin-top:8px;font-size:12px;line-height:1.6;color:#565959"></div>
             </div>
+            <div id="pdpFullDescWrap" style="margin:10px 0;padding:12px 14px;background:#fff;border:1px solid #e7e7e7;border-radius:8px">
+              <div style="font-weight:700;margin-bottom:6px;font-size:14px;color:#0f1111">Teknik Ürün Açıklaması</div>
+              <div id="pdpFullDesc" style="font-size:13px;line-height:1.75;color:#334846"></div>
+            </div>
+            <div id="pdpVideoWrap" style="margin:10px 0;padding:12px 14px;background:#f7fafa;border:1px solid #d5e7e7;border-radius:8px">
+              <div style="font-weight:700;margin-bottom:6px;font-size:14px;color:#0f1111">Ürün Videosu / Kurulum</div>
+              <div id="pdpVideoSlot" style="font-size:13px;line-height:1.7;color:#0f1111"></div>
+            </div>
+            <div id="pdpTrustWrap" style="margin:10px 0;padding:12px 14px;background:#232f3e;color:#fff;border-radius:8px;font-size:12px;line-height:1.8">
+              <div><strong style="color:#febd69">VRF Depon</strong> / Klimatech Mühendislik A.Ş. güvencesi · Hızlı stok teyidi ve Bursa Depo çıkışlı sevk</div>
+              <div>Teknik destek &amp; B2B toptan teklif: <strong style="color:#fff">0532 680 90 80</strong> · Adres: Bağlarbaşı, 1. İhsaniye Cd. No:54, 16160 Osmangazi/Bursa</div>
+            </div>
             <div style="margin-bottom:10px">
               <div style="font-weight:700;margin-bottom:6px">Bu ürün hakkında</div>
               <ul id="pdpBullets" style="margin:0;padding-left:18px;font-size:14px;line-height:1.6;color:#0f1111"></ul>
@@ -1808,6 +1820,24 @@ function renderFilterOptions(){
           aeoCompare.innerHTML = '<strong>Karşılaştırma yanıtı:</strong> '+esc(choice)+' '+esc(peerTxt);
         }
 
+        // Zengin teknik açıklama
+        var fd = byId('pdpFullDesc');
+        if(fd){
+          fd.textContent = p.fullDesc || (p.aeoSummary || p.seoDesc || (p.name + ' - ' + (p.brand||'VRF Depo')));
+        }
+        // Video / kurulum alanı (ürün bazlı video varsa bağlanır, yoksa güvenli yer tutucu)
+        var vs = byId('pdpVideoSlot');
+        if(vs){
+          var vurl = String(p.video||'');
+          if(/^https?:\/\//i.test(vurl)){
+            vs.innerHTML = '<a href="'+esc(vurl)+'" target="_blank" rel="noopener" style="color:#007185;font-weight:700;text-decoration:underline">Ürün videosunu izle ›</a> '+
+              '<span style="color:#565959">· Kaynak: '+(p.brand||'Üretici')+'</span>';
+          } else {
+            vs.innerHTML = '<span style="color:#565959">Bu ürün için özel video henüz yok. Kurulum/kullanım videosu veya ürün tanıtımı için B2B hattımızdan talep edebilirsiniz: </span>'+
+              '<a href="https://wa.me/905326809080?text='+encodeURIComponent('Video talebi: '+(p.sku||'')+' - '+(p.name||''))+'" target="_blank" rel="noopener" style="color:#007185;font-weight:700;text-decoration:underline">0532 680 90 80</a>';
+          }
+        }
+
         // bullets
         var bullets = [
           (p.name||'Ürün') + ' ('+(p.brand||'Marka')+') – ' + (p.cat||'HVAC') + ' kategorisinde VRF/iklimlendirme projeleri için B2B tedarik (SKU: '+(p.sku||'-')+').',
@@ -2314,7 +2344,7 @@ function renderFilterOptions(){
       }
 
       function injectFaqJsonLd(p){
-        ['jsonld-faq','jsonld-product','jsonld-breadcrumb'].forEach(function(id){ var old=document.getElementById(id); if(old) old.remove(); });
+        ['jsonld-faq','jsonld-product','jsonld-breadcrumb','jsonld-video'].forEach(function(id){ var old=document.getElementById(id); if(old) old.remove(); });
         var si = (typeof stockInfo==='function') ? stockInfo(p) : {text:(p.depot||'Bursa Depo')};
         var url = 'https://vrfdepon.com/#urun/' + encodeURIComponent(p.sku||'');
         var img = absUrl(p.image);
@@ -2328,7 +2358,7 @@ function renderFilterOptions(){
           "brand": {"@type":"Brand","name": p.brand || 'VRF Depo'},
           "category": p.cat || '',
           "image": [img],
-          "description": p.aeoSummary || p.seoDesc || (p.name + ' - ' + (p.brand||'VRF Depo')),
+          "description": p.fullDesc || p.aeoSummary || p.seoDesc || (p.name + ' - ' + (p.brand||'VRF Depo')),
           "additionalProperty": [
             {"@type":"PropertyValue","name":"Birim","value": p.unit || ''},
             {"@type":"PropertyValue","name":"Sipariş Adımı","value": String(p.step || 1) + ' ' + (p.unit||'')},
@@ -2367,6 +2397,20 @@ function renderFilterOptions(){
         [{id:'jsonld-product',obj:product},{id:'jsonld-breadcrumb',obj:breadcrumb},{id:'jsonld-faq',obj:faq}].forEach(function(it){
           var el=document.createElement('script'); el.type='application/ld+json'; el.id=it.id; el.textContent=JSON.stringify(it.obj); document.head.appendChild(el);
         });
+        var vurl = String(p.video||'');
+        if(/^https?:\/\//i.test(vurl)){
+          var video = {
+            "@context":"https://schema.org",
+            "@type":"VideoObject",
+            "name": p.name || p.sku || 'Ürün videosu',
+            "description": p.fullDesc || p.aeoSummary || (p.name || ''),
+            "thumbnailUrl": img,
+            "contentUrl": vurl,
+            "embedUrl": vurl,
+            "publisher": {"@type":"Organization","name":"Klimatech Mühendislik A.Ş."}
+          };
+          var vel=document.createElement('script'); vel.type='application/ld+json'; vel.id='jsonld-video'; vel.textContent=JSON.stringify(video); document.head.appendChild(vel);
+        }
       }
       function openLeadModal(){
         var p = seoCurrentSku ? getProduct(seoCurrentSku) : null;

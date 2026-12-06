@@ -71,6 +71,8 @@ def load_products() -> list[dict]:
                 "inStock": p.get("inStock"),
                 "availability": str(p.get("availability") or "").strip(),
                 "stock": p.get("stock"),
+                "fullDesc": str(p.get("fullDesc") or "").strip(),
+                "video": str(p.get("video") or "").strip(),
             }
         )
     return cleaned
@@ -86,7 +88,7 @@ def build_merchant_feed(products: list[dict]) -> str:
         link = f"{BASE_URL}?sku={quote(str(p['sku']), safe='')}"
         brand = p["brand"] or BRAND_NAME
         cat = p["cat"] or "İklimlendirme"
-        desc = str(p.get("aeoSummary") or (
+        desc = str(p.get("fullDesc") or p.get("aeoSummary") or (
             f"{p['name']} - {brand} - {cat}. "
             f"B2B net fiyat, KDV dahil liste fiyatı. {ORG_NAME} / {BRAND_NAME}."
         ))[:4900]
