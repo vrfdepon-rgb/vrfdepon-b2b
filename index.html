@@ -722,7 +722,24 @@ var CATALOGS = [
       var lastRenderedList = [];
       var highlightSku = '';
 
-      function byId(id){ return document.getElementById(id); }
+      function byId(id){
+        var el = document.getElementById(id);
+        if(el) return el;
+        // Güvenli shim: eksik ID katalog akışını kırmasın
+        var noop=function(){};
+        var shim = {
+          __missing:true, id:id,
+          textContent:'', innerText:'', innerHTML:'', value:'', checked:false, disabled:false,
+          style:{}, dataset:{}, classList:{add:noop,remove:noop,toggle:noop,contains:function(){return false;}},
+          addEventListener:noop, removeEventListener:noop, appendChild:noop, remove:noop, focus:noop, blur:noop,
+          setAttribute:noop, getAttribute:function(){return null;}, removeAttribute:noop,
+          querySelector:function(){return null;}, querySelectorAll:function(){return [];},
+          scrollIntoView:noop, click:noop,
+          getBoundingClientRect:function(){return {top:0,left:0,width:0,height:0,right:0,bottom:0};}
+        };
+        shim.children=[]; shim.options=[];
+        return shim;
+      }
       function money(n){ return Number(n||0).toLocaleString('tr-TR',{minimumFractionDigits:2,maximumFractionDigits:2}) + ' TL'; }
       function num(n){ var v=Number(n||0); return v.toLocaleString('tr-TR',{maximumFractionDigits:2}); }
       function esc(s){ return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;'); }
