@@ -701,6 +701,11 @@
               <div style="font-weight:700;margin-bottom:6px;font-size:14px;color:#0f1111">GEO Teknik Özeti (Doğrudan Bilgi)</div>
               <div id="pdpGeoSummary" style="font-size:13px;line-height:1.7;color:#0f1111"></div>
             </div>
+            <div id="pdpAeoWrap" style="margin:10px 0;padding:12px 14px;background:#fffaf0;border:1px solid #f0e2b6;border-radius:8px">
+              <div style="font-weight:700;margin-bottom:6px;font-size:14px;color:#0f1111">Hızlı Yanıt (AEO Özet)</div>
+              <div id="pdpAeoDirect" style="font-size:13px;line-height:1.7;color:#0f1111"></div>
+              <div id="pdpAeoCompare" style="margin-top:8px;font-size:12px;line-height:1.6;color:#565959"></div>
+            </div>
             <div style="margin-bottom:10px">
               <div style="font-weight:700;margin-bottom:6px">Bu ürün hakkında</div>
               <ul id="pdpBullets" style="margin:0;padding-left:18px;font-size:14px;line-height:1.6;color:#0f1111"></ul>
@@ -1717,16 +1722,28 @@ function renderFilterOptions(){
         byId('pdpSpecs').innerHTML = specs.map(function(r){ return '<tr><td>'+esc(r[0])+'</td><td>'+esc(r[1])+'</td></tr>'; }).join('');
         // GEO summary (quotable / factual)
         var geo = byId('pdpGeoSummary');
+        var net=Number(p.netPrice||0), vat=net*1.2;
+        var stepTxt = (Number(p.step)>1) ? (p.step+' '+(p.unit||'mt')+' katları') : ('1 '+(p.unit||'adet'));
+        var peers = PRODUCTS.filter(function(x){ return x.sku!==p.sku && (x.cat===p.cat || x.brand===p.brand); }).slice(0,3);
+        var peerTxt = peers.length ? ('Muadiller: ' + peers.map(function(x){ return (x.name||x.sku)+' ('+money(x.netPrice)+' net, '+(x.unit||'')+')'; }).join('; ') + '.') : 'Muadil seçiminde marka uyumu, ölçü/kapasite, sipariş adımı ve sevk durumu karşılaştırılmalıdır.';
         if(geo){
-          var net=Number(p.netPrice||0), vat=net*1.2;
-          var stepTxt = (Number(p.step)>1) ? (p.step+' '+(p.unit||'mt')+' katları') : ('1 '+(p.unit||'adet'));
-          var peers = PRODUCTS.filter(function(x){ return x.sku!==p.sku && (x.cat===p.cat || x.brand===p.brand); }).slice(0,2);
-          var peerTxt = peers.length ? ('Aynı kategoride/markada muadiller: ' + peers.map(function(x){ return (x.name||x.sku)+' ('+money(x.netPrice)+' net)'; }).join('; ') + '.') : 'Muadil seçiminde marka uyumu, ölçü/kapasite, sipariş adımı ve sevk durumu karşılaştırılmalıdır.';
           geo.innerHTML = '<strong>'+esc(p.name||'Ürün')+'</strong> (SKU: <strong>'+esc(p.sku||'-')+'</strong>, Marka: '+esc(p.brand||'-')+', Kategori: '+esc(p.cat||'-')+') '+
             'Klimatech Mühendislik A.Ş. / VRF Depo tarafından B2B olarak sunulur. '+
             'Birim: '+esc(p.unit||'-')+', sipariş adımı: '+esc(stepTxt)+', sevk/depo: '+esc(p.depot||'Bursa Depo')+', stok durumu: '+(p.inStock?'Stokta':'Fiyat/termin sorunuz')+'. '+
-            'Fiyat: '+money(net)+' net + %20 KDV = '+money(vat)+' KDV dahil ('+esc(p.unit||'birim')+' başına). '+
-            '<span style="color:#565959">'+esc(peerTxt)+'</span>';
+            'Fiyat: '+money(net)+' net + %20 KDV = '+money(vat)+' KDV dahil ('+esc(p.unit||'birim')+' başına).';
+        }
+
+        // AEO direct answer + comparison
+        var aeoDirect = byId('pdpAeoDirect');
+        if(aeoDirect){
+          aeoDirect.innerHTML = '<strong>Doğrudan yanıt:</strong> '+esc(p.name||'Ürün')+' ('+esc(p.brand||'Marka')+', SKU: '+esc(p.sku||'-')+') '+esc(p.cat||'HVAC')+' kategorisinde B2B tedarik edilir. '+
+            'Sipariş birimi '+esc(p.unit||'-')+', minimum adım '+esc(stepTxt)+'; fiyat '+money(net)+' net + %20 KDV = '+money(vat)+' KDV dahil. '+
+            'Sevk: '+esc(p.depot||'Bursa Depo')+' çıkışlı, satıcı Klimatech Mühendislik A.Ş. Proforma/teklif: WhatsApp 0532 680 90 80.';
+        }
+        var aeoCompare = byId('pdpAeoCompare');
+        if(aeoCompare){
+          var choice = 'Seçim kriteri: önce marka/seri uyumu, sonra ölçü-kapasite ('+esc(p.unit||'birim')+'), sipariş adımı ('+esc(stepTxt)+'), stok/termin ve net+KDV toplam maliyeti karşılaştırın.';
+          aeoCompare.innerHTML = '<strong>Karşılaştırma yanıtı:</strong> '+esc(choice)+' '+esc(peerTxt);
         }
 
         // bullets
@@ -1736,13 +1753,10 @@ function renderFilterOptions(){
           'Klimatech Mühendislik A.Ş. güvencesiyle resmi proforma, net + %20 KDV faturalandırma ve 0532 680 90 80 WhatsApp hızlı teklif desteği.'
         ];
         byId('pdpBullets').innerHTML = bullets.map(function(b){ return '<li>'+esc(b)+'</li>'; }).join('');
-        // FAQ
-        var faqs = [
-          [(p.name||'Ürün') + ' nerede kullanılır?', (p.aeoSummary || ((p.name||'Ürün') + ', ' + (p.brand||'ilgili marka') + ' tarafından sunulan ve ' + (p.cat||'HVAC') + ' uygulamalarında kullanılan profesyonel bir bileşendir.'))],
-          ['Sipariş adımı ve paketleme nasıl?', (Number(p.step)>1 ? ((p.name||'Bu ürün') + ' için sipariş adımı '+p.step+' '+(p.unit||'mt')+' katlarıdır; sepete ekleme ve teklif hesabı bu adıma göre yapılır.') : ((p.name||'Bu ürün') + ' 1 '+(p.unit||'adet')+' adımıyla sipariş verilir.'))],
-          [p.sku + ' için fiyat ve termin nasıl alınır?', 'Ürünü sepete ekleyip PDF proforma alabilir veya WhatsApp 0532 680 90 80 üzerinden "SKU: '+(p.sku||'')+'" ile anında net fiyat/termin talep edebilirsiniz. Teslimat: '+(p.depot||'Bursa Depo')+' çıkışlı.']
-        ];
-        byId('pdpFaq').innerHTML = faqs.map(function(f){ return '<div style="margin-bottom:8px"><strong style="color:#0f1111">'+esc(f[0])+'</strong><div style="color:#565959;margin-top:2px">'+esc(f[1])+'</div></div>'; }).join('');
+
+        // FAQ (4 niyet odaklı)
+        var faqs = buildProductFaqs(p);
+        byId('pdpFaq').innerHTML = faqs.map(function(f){ return '<div style="margin-bottom:8px"><strong style="color:#0f1111">'+esc(f.q)+'</strong><div style="color:#565959;margin-top:2px">'+esc(f.a)+'</div></div>'; }).join('');
         try { injectFaqJsonLd(p); } catch(e){}
         try { renderFBT(p); } catch(e){}
         try { renderCompare(p); } catch(e){}
@@ -2084,6 +2098,35 @@ function renderFilterOptions(){
         if(seoCurrentSku && (cart[seoCurrentSku]||0)===0) { changeQty(seoCurrentSku,1); added++; }
         if(added>0){ openCartDrawer(); closeSeoModal(); }
       }
+      function buildProductFaqs(p){
+        var si = (typeof stockInfo==='function') ? stockInfo(p) : {text:(p.depot||'Bursa Depo')};
+        var net = Number(p.netPrice||0), vat = net*1.2;
+        var stepTxt = (Number(p.step)>1) ? (p.step+' '+(p.unit||'mt')+' katları') : ('1 '+(p.unit||'adet'));
+        var name = p.name||'Ürün';
+        var sku = p.sku||'-';
+        var brand = p.brand||'VRF Depo';
+        var cat = p.cat||'HVAC';
+        var unit = p.unit||'birim';
+        return [
+          {
+            q: name + ' ne için kullanılır, hangi sistemlerle uyumludur?',
+            a: name + ' ('+brand+', SKU: '+sku+', kategori: '+cat+'), VRF/klima ve ilgili HVAC uygulamalarında kullanılan bir '+cat+' ürünüdür. Seçim yaparken sistem uyumu, marka/seri uyumu, ölçü-kapasite ve montaj koşulları proje gereksinimine göre doğrulanmalıdır.'
+          },
+          {
+            q: sku + ' için sipariş birimi ve minimum adım nedir?',
+            a: 'Sipariş birimi: '+unit+'. Minimum sipariş adımı: '+stepTxt+'. ' + (Number(p.step)>1 ? 'Kangal/top ürünlerde siparişler '+p.step+' '+(p.unit||'mt')+' katları halinde planlanır.' : 'Bu ürün adet/birim bazında sipariş edilir.')
+          },
+          {
+            q: name + ' fiyatı nasıl hesaplanır, KDV ve proforma nasıl alınır?',
+            a: 'B2B net fiyat: '+net.toFixed(2)+' TRY ('+unit+' başına). %20 KDV dahil fiyat: '+vat.toFixed(2)+' TRY. Resmi proforma için ürünü sepete ekleyip PDF proforma indirebilir veya WhatsApp 0532 680 90 80 üzerinden SKU '+sku+' ile teklif isteyebilirsiniz. Satıcı: Klimatech Mühendislik A.Ş.'
+          },
+          {
+            q: sku + ' için sevkiyat ve teknik tedarik süreci nasıldır?',
+            a: 'Sevk noktası: '+(p.depot||'Bursa Depo')+'. Stok durumu: '+(p.inStock?'Stokta / hızlı sevk planlanabilir':'Fiyat ve termin teyidi gerekir')+'. Türkiye geneli B2B sevkiyat için sipariş öncesi stok/termin teyidi WhatsApp 0532 680 90 80 veya proforma akışı üzerinden yapılır. ('+si.text+')'
+          }
+        ];
+      }
+
       function injectFaqJsonLd(p){
         ['jsonld-faq','jsonld-product','jsonld-breadcrumb'].forEach(function(id){ var old=document.getElementById(id); if(old) old.remove(); });
         var si = (typeof stockInfo==='function') ? stockInfo(p) : {text:(p.depot||'Bursa Depo')};
@@ -2127,16 +2170,13 @@ function renderFilterOptions(){
             {"@type":"ListItem","position":3,"name":p.name||p.sku||"Ürün","item":url}
           ]
         };
-        var net = Number(p.netPrice||0), vat = net*1.2;
-        var stepTxt = (Number(p.step)>1) ? (p.step+' '+(p.unit||'mt')+' katları') : ('1 '+(p.unit||'adet'));
+        var faqs = (typeof buildProductFaqs==='function') ? buildProductFaqs(p) : [];
         var faq = {
           "@context":"https://schema.org",
           "@type":"FAQPage",
-          "mainEntity":[
-            {"@type":"Question","name": (p.name||'Ürün') + " (SKU: "+(p.sku||'')+") nedir?","acceptedAnswer":{"@type":"Answer","text": ((p.name||'Ürün') + ' ('+(p.brand||'VRF Depo')+', SKU: '+(p.sku||'-')+', kategori: '+(p.cat||'-')+') VRF/HVAC projeleri için B2B tedarik edilen bir üründür. ' + (p.aeoSummary || ''))}},
-            {"@type":"Question","name": (p.sku||'Bu ürün') + " için sipariş adımı ve fiyat nedir?","acceptedAnswer":{"@type":"Answer","text": ('Sipariş adımı: '+stepTxt+'. Net fiyat: '+net.toFixed(2)+' TRY, KDV dahil: '+vat.toFixed(2)+' TRY ('+(p.unit||'birim')+' başına). Satıcı: Klimatech Mühendislik A.Ş., depo: '+(p.depot||'Bursa Depo')+'.')}},
-            {"@type":"Question","name": (p.name||'Ürün') + " nasıl teklif alınır ve sevk edilir?","acceptedAnswer":{"@type":"Answer","text": ('Ürün sayfasından sepete ekleyip PDF proforma alınabilir veya WhatsApp 0532 680 90 80 üzerinden SKU '+(p.sku||'')+' ile teklif istenebilir. Stok durumu: '+(p.inStock?'Stokta':'Fiyat/termin sorunuz')+'. Sevk: '+(p.depot||'Bursa Depo')+' çıkışlı, Türkiye geneli.')}}
-          ]
+          "mainEntity": faqs.map(function(f){
+            return {"@type":"Question","name": f.q, "acceptedAnswer":{"@type":"Answer","text": f.a}};
+          })
         };
         [{id:'jsonld-product',obj:product},{id:'jsonld-breadcrumb',obj:breadcrumb},{id:'jsonld-faq',obj:faq}].forEach(function(it){
           var el=document.createElement('script'); el.type='application/ld+json'; el.id=it.id; el.textContent=JSON.stringify(it.obj); document.head.appendChild(el);
