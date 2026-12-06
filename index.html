@@ -284,7 +284,24 @@
     .xbtn{background:none;border:0;font-size:22px;cursor:pointer;color:#567}
     .status{font-size:13px;margin-top:8px;color:#456}.status.ok{color:#1f7a45}.status.err{color:#a33}
     #printArea{display:none}
-    @media print{body{background:#fff}.no-print{display:none !important}#printArea{display:block !important}@page{size:A4;margin:12mm}}
+    @media print{
+      body{background:#fff}
+      .no-print{display:none !important}
+      @page{size:A4;margin:12mm}
+      /* Proforma modu: sadece printArea */
+      body.print-proforma #printArea{display:block !important}
+      body.print-proforma #seoModal{display:none !important}
+      /* PDP/normal mod: açık ürün detayını yazdır, boş printArea'yı gizle */
+      body:not(.print-proforma) #printArea{display:none !important}
+      body:not(.print-proforma) #seoModal.show{display:block !important;position:static !important;inset:auto !important;background:#fff !important;padding:0 !important;overflow:visible !important}
+      body:not(.print-proforma) #seoModal.show .modal{max-width:none !important;width:100% !important;box-shadow:none !important;border:0 !important;max-height:none !important;overflow:visible !important}
+      body:not(.print-proforma) .pdp-sticky-buy,.pdp-zoom-result,.pdp-lens,.pdp-lightbox,#cartDrawer,#cartBackdrop,.modal-backdrop:not(#seoModal){display:none !important}
+      body:not(.print-proforma) #seoModal .modal .close-btn, body:not(.print-proforma) #seoAdd, body:not(.print-proforma) #seoWa, body:not(.print-proforma) #seoPdf, body:not(.print-proforma) #seoClose2, body:not(.print-proforma) #pdpShareBtn, body:not(.print-proforma) #copySkuBtn, body:not(.print-proforma) #pdpThumbs, body:not(.print-proforma) #pdpBuyNow, body:not(.print-proforma) #pdpAddCart, body:not(.print-proforma) #pdpWhatsApp, body:not(.print-proforma) #pdpQtyMinus, body:not(.print-proforma) #pdpQtyPlus {display:none !important}
+      body:not(.print-proforma) #pdpRelatedWrap, body:not(.print-proforma) #pdpFbtWrap, body:not(.print-proforma) .pdp-compare-bar {display:none !important}
+      body:not(.print-proforma) .pdp-main-grid{grid-template-columns:280px 1fr !important}
+      body:not(.print-proforma) .pdp-buy-box{border:1px solid #ddd !important}
+      body:not(.print-proforma) a[href]:after{content:'' !important}
+    }
     .a4{width:210mm;min-height:297mm;margin:0 auto;background:#fff;color:#111;padding:0;font-family:Arial,Helvetica,sans-serif;font-size:12px;line-height:1.35}
     .p-head{display:flex;justify-content:space-between;gap:20px;border-bottom:2px solid #2e5f52;padding-bottom:10px;margin-bottom:12px}
     .p-logo{font-size:24px;font-weight:800;color:#1f5a4a;margin:0}.p-sub{margin:3px 0 0 0;color:#444;font-size:11px}
@@ -1441,7 +1458,14 @@ function renderFilterOptions(){
         // fire-and-forget n8n (never block print)
         var payload = buildPayload('pdf_proforma', qn);
         if(payload) sendN8n(payload);
-        window.setTimeout(function(){ window.print(); }, 120);
+
+        // SADECE kullanıcı PDF/Proforma butonuna bastığında yazdır
+        document.body.classList.add('print-proforma');
+        var cleanupPrint = function(){ document.body.classList.remove('print-proforma'); window.removeEventListener('afterprint', cleanupPrint); };
+        window.addEventListener('afterprint', cleanupPrint);
+        window.setTimeout(function(){
+          try{ window.print(); } finally { window.setTimeout(cleanupPrint, 300); }
+        }, 120);
       }
 
       function openCatalog(file, brand){
