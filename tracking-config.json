@@ -22,5 +22,14 @@
     "functionality_storage": "granted",
     "personalization_storage": "granted",
     "security_storage": "granted"
+  },
+  "consentBanner": {
+    "enabled": true,
+    "storageKey": "vrfdepon_consent",
+    "title": "Çerez ve ölçüm izinleri",
+    "description": "Siteyi geliştirmek ve size uygun teklifleri göstermek için ölçüm ve reklam çerezlerini kullanabiliriz. Yalnızca gerekli çerezlerle devam edebilir veya tümünü kabul edebilirsiniz.",
+    "acceptAll": "Tümünü kabul et",
+    "necessaryOnly": "Yalnızca gerekli",
+    "privacyLink": "https://vrfdepon.com/iade-politikasi/"
   }
 }

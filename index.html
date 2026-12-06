@@ -884,6 +884,34 @@
           function gtag(){ window.dataLayer.push(arguments); }
           window.gtag = gtag;
           try{ gtag('consent','default',TRACK.cfg.consentDefault||{}); }catch(e){}
+          var cb=TRACK.cfg.consentBanner||{};
+          function applyConsent(state){ try{ gtag('consent','update',state); }catch(e){} }
+          function initConsentBanner(){
+            if(!cb.enabled) return;
+            var key=cb.storageKey||'vrfdepon_consent';
+            var saved=null; try{ saved=JSON.parse(localStorage.getItem(key)||'null'); }catch(e){}
+            if(saved && typeof saved==='object'){ applyConsent(saved); return; }
+            var box=document.createElement('div'); box.id='consentBanner';
+            box.setAttribute('role','dialog'); box.setAttribute('aria-label',cb.title||'Çerez izinleri');
+            box.style.cssText='position:fixed;left:0;right:0;bottom:0;z-index:20000;background:#232f3e;color:#fff;padding:14px 18px;display:flex;gap:16px;align-items:center;justify-content:space-between;flex-wrap:wrap;box-shadow:0 -4px 16px rgba(0,0,0,.25)';
+            box.innerHTML='<div style="max-width:920px;font-size:13px;line-height:1.6"><strong style="color:#febd69">'+esc(cb.title||'Çerez ve ölçüm izinleri')+'</strong><div style="margin-top:4px">'+esc(cb.description||'')+'</div>'+
+              (cb.privacyLink?'<div style="margin-top:4px"><a href="'+esc(cb.privacyLink)+'" style="color:#fff;text-decoration:underline">Bilgilendirme metni</a></div>':'')+'</div>'+
+              '<div style="display:flex;gap:8px;flex-wrap:wrap"><button type="button" id="consentAll" style="background:#FFD814;border:0;border-radius:999px;padding:9px 15px;font-weight:700;cursor:pointer">'+esc(cb.acceptAll||'Tümünü kabul et')+'</button>'+
+              '<button type="button" id="consentNecessary" style="background:transparent;color:#fff;border:1px solid #fff;border-radius:999px;padding:9px 15px;font-weight:700;cursor:pointer">'+esc(cb.necessaryOnly||'Yalnızca gerekli')+'</button></div>';
+            document.body.appendChild(box);
+            function choose(all){
+              var st={}; var base=TRACK.cfg.consentDefault||{};
+              Object.keys(base).forEach(function(k){ st[k]=base[k]; });
+              if(all){ Object.keys(st).forEach(function(k){ st[k]='granted'; }); }
+              applyConsent(st);
+              try{ localStorage.setItem(key,JSON.stringify(st)); }catch(e){}
+              if(box.parentNode) box.parentNode.removeChild(box);
+            }
+            var b1=document.getElementById('consentAll'), b2=document.getElementById('consentNecessary');
+            if(b1) b1.addEventListener('click',function(){ choose(true); });
+            if(b2) b2.addEventListener('click',function(){ choose(false); });
+          }
+          initConsentBanner();
           function vmeta(name,content){ if(!content) return; var el=document.querySelector('meta[name="'+name+'"]'); if(!el){ el=document.createElement('meta'); el.name=name; document.head.appendChild(el); } el.content=content; }
           vmeta('google-site-verification',TRACK.cfg.searchConsoleVerification);
           vmeta('msvalidate.01',TRACK.cfg.bingVerification);
@@ -916,6 +944,8 @@
           var dl={event:name};
           if(params){ dl.ecommerce={currency:'TRY',value:Number(params.value||0),items:params.items||[]}; Object.keys(params).forEach(function(k){dl[k]=params[k];}); }
           window.dataLayer.push(dl);
+          if(name==='add_to_quote'||name==='add_to_cart'){ try{ window.dataLayer.push({event:'add_to_cart',ecommerce:dl.ecommerce}); }catch(e){} }
+          if(name==='request_quote'||name==='begin_checkout'){ try{ window.dataLayer.push({event:'begin_checkout',ecommerce:dl.ecommerce}); }catch(e){} }
           if(typeof window.gtag==='function') window.gtag('event',name,params||{});
           if(TRACK.cfg && TRACK.cfg.metaPixelId && typeof window.fbq==='function'){
             var m={view_item:'ViewContent',view_item_list:'ViewContent',add_to_quote:'AddToCart',add_to_cart:'AddToCart',request_quote:'Lead',generate_lead:'Lead',contact_whatsapp:'Lead',contact_phone:'Lead'};
