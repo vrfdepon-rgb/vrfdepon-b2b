@@ -23,6 +23,8 @@
 - Sitemap: https://vrfdepon.com/sitemap.xml
 - İade Politikası: https://vrfdepon.com/iade-politikasi/
 - Ürün detay (SKU bazlı): https://vrfdepon.com/#urun/<SKU>
+- Merchant feed ürün linki: https://vrfdepon.com/?sku=<SKU>
+- Not: ?sku=<SKU> ve #urun/<SKU> aynı ürün detay görünümünü açar; /urun/<SKU> istekleri bu yapıya 301 ile yönlendirilir.
 
 ## Ürün Detay Erişim Yapısı (LLM/AI)
 - Format: https://vrfdepon.com/#urun/<SKU>
