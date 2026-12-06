@@ -330,6 +330,28 @@
     .pdp-compare th,.pdp-compare td{font-size:13px;padding:8px;border-bottom:1px solid #eee;text-align:left}
     .pdp-compare th{background:#f7f7f7}
     @media(max-width:800px){.pdp-zoom-result{display:none !important}.pdp-lens{display:none !important}.pdp-img-wrap{cursor:zoom-in}}
+
+    .search-suggest{position:absolute;left:0;right:48px;top:100%;background:#fff;border:1px solid #bbb;border-top:0;border-radius:0 0 6px 6px;box-shadow:0 6px 16px rgba(0,0,0,.18);z-index:200;max-height:420px;overflow:auto}
+    .sug-item{display:flex;gap:10px;align-items:center;padding:8px 10px;cursor:pointer;border-bottom:1px solid #f0f0f0}
+    .sug-item:hover{background:#f7fafa}
+    .sug-img{width:44px;height:44px;object-fit:contain;background:#fff;border:1px solid #eee;border-radius:4px;flex:0 0 44px}
+    .sug-name{font-size:13px;color:#0f1111;line-height:1.3}
+    .sug-meta{font-size:11px;color:#565959;margin-top:2px}
+    .sug-price{margin-left:auto;text-align:right;white-space:nowrap;font-size:12px}
+    .sug-net{color:#B12704;font-weight:700}
+    .sug-vat{color:#565959;font-size:11px}
+    @media(max-width:700px){.search-suggest{right:0}}
+    .pdp-variant-wrap{margin:10px 0}
+    .pdp-variant-title{font-size:13px;font-weight:700;margin-bottom:6px}
+    .pdp-variants{display:flex;flex-wrap:wrap;gap:8px}
+    .pdp-var{border:1px solid #d5d9d9;background:#fff;border-radius:8px;padding:7px 10px;font-size:12px;cursor:pointer}
+    .pdp-var:hover{border-color:#007185;background:#f7fafa}
+    .pdp-var.active{border-color:#e77600;box-shadow:0 0 0 2px #fcd200 inset;font-weight:700}
+    .sticky-buybar{position:fixed;left:0;right:0;bottom:0;background:#fff;border-top:1px solid #d5d9d9;box-shadow:0 -4px 14px rgba(0,0,0,.08);z-index:120;display:none}
+    .sticky-buybar.show{display:block}
+    .sticky-buybar-inner{max-width:1400px;margin:0 auto;padding:10px 16px;display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+    .sticky-buy-name{font-size:13px;font-weight:700;color:#0f1111;max-width:520px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+    .sticky-buy-price{font-size:14px;color:#B12704;font-weight:700}
   </style>
 </head>
 <body>
@@ -340,10 +362,11 @@
           <a class="amz-logo" href="https://vrfdepon.com/">vrfdepon<span>.com</span></a>
           <div class="amz-loc">Teslimat: <strong>Bursa &amp; Türkiye Geneli</strong></div>
         </div>
-        <div class="amz-search" role="search">
+        <div class="amz-search" role="search" style="position:relative">
           <select id="searchCategory" aria-label="Kategori seçin"><option value="all">Tüm Kategoriler</option></select>
-          <input id="searchInput" type="search" placeholder="VRF Depo B2B'de ara: ürün, marka, SKU..." aria-label="Ürün ara">
+          <input id="searchInput" type="search" placeholder="VRF Depo B2B'de ara: ürün, marka, SKU..." aria-label="Ürün ara" autocomplete="off">
           <button id="searchBtn" type="button" aria-label="Ara">🔍</button>
+          <div id="searchSuggest" class="search-suggest" style="display:none"></div>
         </div>
         <div class="amz-right">
           <button class="amz-link" type="button" id="openQuoteTop"><span>Klimatech B2B</span><strong>Kurumsal &amp; Hızlı Proforma</strong></button>
@@ -547,6 +570,19 @@
     </div>
   </main>
 
+  <div class="sticky-buybar" id="stickyBuyBar" aria-hidden="true">
+    <div class="sticky-buybar-inner">
+      <div style="min-width:0">
+        <div class="sticky-buy-name" id="stickyBuyName">Ürün</div>
+        <div class="sticky-buy-price"><span id="stickyBuyNet"></span> <span style="color:#565959;font-weight:400;font-size:12px" id="stickyBuyVat"></span></div>
+      </div>
+      <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">
+        <div class="qty" style="width:140px"><button type="button" id="stickyQtyDec">-</button><input id="stickyQty" type="number" min="1" value="1"><button type="button" id="stickyQtyInc">+</button></div>
+        <button class="btn btn-primary" id="stickyAddCart" type="button" style="background:#FFD814;border-color:#FCD200;color:#111;border-radius:20px">Teklif Sepetine Ekle</button>
+      </div>
+    </div>
+  </div>
+
   <div class="drawer-backdrop" id="cartBackdrop"></div>
   <aside class="drawer no-print" id="cartDrawer" aria-hidden="true">
     <div class="drawer-h">
@@ -580,6 +616,7 @@
               <div class="actions">
                 <button class="btn btn-pdf" id="pdfBtn" type="button">Resmi PDF Proforma Çıktısı Al</button>
                 <button class="btn btn-wa" id="waBtn" type="button">WhatsApp ile Teklif Gönder (0532 680 90 80)</button>
+                <button class="btn btn-ghost" id="copyCartBtn" type="button">Sepeti Link Olarak Kopyala</button>
                 <button class="btn btn-ghost" id="clearBtn" type="button">Sepeti Temizle</button>
               </div>
               <div class="legal">Proforma bilgilendirme amaçlıdır; stok, termin ve nihai teyit satış onayı ile kesinleşir. Fiyatlar KDV hariç net fiyatlardır. Çoklu alım/proje iskontosu teklif teyidinde netleştirilir.</div>
@@ -654,6 +691,10 @@
               <div class="pdp-disc-row"><span>%7 Proje (100.000 TL+ net)</span><strong id="pdpDisc7">-</strong></div>
             </div>
             <hr style="border:0;border-top:1px solid #e7e7e7;margin:12px 0">
+            <div id="pdpVariantWrap" class="pdp-variant-wrap" style="display:none">
+              <div class="pdp-variant-title">Diğer Ölçü / Kapasite Seçenekleri</div>
+              <div id="pdpVariants" class="pdp-variants"></div>
+            </div>
             <div style="margin-bottom:10px">
               <div style="font-weight:700;margin-bottom:6px">Bu ürün hakkında</div>
               <ul id="pdpBullets" style="margin:0;padding-left:18px;font-size:14px;line-height:1.6;color:#0f1111"></ul>
@@ -1524,11 +1565,29 @@ function renderFilterOptions(){
         renderRecentProducts();
         pdpScrollTop();
       }
+      function updateStickyBuyBar(p){
+        if(!p) return;
+        var n=byId('stickyBuyName'); if(n) n.textContent = p.name||'';
+        var net=byId('stickyBuyNet'); if(net) net.textContent = money(p.netPrice)+' net';
+        var vat=byId('stickyBuyVat'); if(vat) vat.textContent = '(KDV dahil '+money(Number(p.netPrice||0)*1.2)+')';
+        var sq=byId('stickyQty'); if(sq) sq.value = Number(p.step||1);
+      }
+      function syncStickyBuyBar(){
+        var bar=byId('stickyBuyBar'); var modal=byId('seoModal');
+        if(!bar||!modal){ return; }
+        var show = modal.classList && modal.classList.contains('show') && !!seoCurrentSku;
+        if(!show){ bar.classList.remove('show'); return; }
+        // show when scrolled down a bit
+        var inner = modal.querySelector('.modal');
+        var scrollTop = inner ? inner.scrollTop : 0;
+        if(scrollTop > 420) bar.classList.add('show'); else bar.classList.remove('show');
+      }
       function closeProductDetail(){
         byId('seoModal').classList.remove('show');
         document.body.style.overflow='';
         seoCurrentSku='';
         clearPdpHash();
+        var bar=byId('stickyBuyBar'); if(bar) bar.classList.remove('show');
       }
 
       function renderProductDetail(p){
@@ -1591,6 +1650,8 @@ function renderFilterOptions(){
         try { renderCompare(p); } catch(e){}
         try { renderRelated(p); } catch(e){}
         try { renderRecentProducts(); } catch(e){}
+        try { renderVariants(p); } catch(e){}
+        try { updateStickyBuyBar(p); } catch(e){}
       }
 
       function updateProductJsonLd(list){
@@ -1663,6 +1724,54 @@ function renderFilterOptions(){
         showHero(0);
         if(_heroTimer) clearInterval(_heroTimer);
         _heroTimer = setInterval(function(){ showHero(heroIndex+1); }, 5000);
+      }
+      function variantBase(name){
+        return lower(String(name||''))
+          .replace(/\b\d+[\.,]?\d*\s*(btu|kw|hp|mm|cm|mt|m|lt|l|kg|gr|g|ah|v|w|a|ton|hp|inç|inc|inch)\b/g,' ')
+          .replace(/\b\d+\s*\/\s*\d+\b/g,' ')
+          .replace(/\b\d+[\.,]?\d*\b/g,' ')
+          .replace(/[()\[\]\/\-_,.+]/g,' ')
+          .replace(/\s+/g,' ').trim();
+      }
+      function variantLabel(p){
+        var m = String(p.name||'').match(/(\d+\s*\/\s*\d+|\d+[\.,]?\d*\s*(?:btu|kw|hp|mm|cm|mt|m|lt|kg|ah|v|w|ton|inç|inc|inch))/i);
+        return m ? m[0].replace(/\s+/g,' ').trim() : (p.sku||p.name||'').slice(0,18);
+      }
+      function renderVariants(p){
+        var wrap = byId('pdpVariantWrap'); var box = byId('pdpVariants');
+        if(!wrap||!box) return;
+        var base = variantBase(p.name);
+        var brand = lower(p.brand||'');
+        var cat = lower(p.cat||'');
+        if(!base || base.length < 4){ wrap.style.display='none'; box.innerHTML=''; return; }
+        var list = PRODUCTS.filter(function(x){
+          if(lower(x.brand||'') !== brand) return false;
+          if(cat && lower(x.cat||'') !== cat && !/(bakır|boru|klima|vrf|gaz)/.test(cat)) return false;
+          var b = variantBase(x.name);
+          if(!b) return false;
+          return b === base;
+        });
+        if(list.length < 2){
+          // looser: same brand+cat and strong token overlap
+          var baseTokens = base.split(' ').filter(function(t){return t.length>2;});
+          list = PRODUCTS.filter(function(x){
+            if(lower(x.brand||'') !== brand) return false;
+            if(cat && lower(x.cat||'') !== cat) return false;
+            var b = variantBase(x.name); if(!b) return false;
+            var score=0; baseTokens.forEach(function(t){ if(b.indexOf(t)>-1) score++; });
+            return score >= Math.min(3, Math.max(2, baseTokens.length-1));
+          });
+        }
+        // unique by sku and cap
+        var seen={}; list = list.filter(function(x){ var k=String(x.sku||''); if(seen[k]) return false; seen[k]=true; return true; }).slice(0,12);
+        if(list.length < 2){ wrap.style.display='none'; box.innerHTML=''; return; }
+        // sort by numeric in label
+        list.sort(function(a,b){ var na=parseFloat((variantLabel(a).match(/[\d\.,]+/)||['999999'])[0].replace(',','.')); var nb=parseFloat((variantLabel(b).match(/[\d\.,]+/)||['999999'])[0].replace(',','.')); return na-nb; });
+        box.innerHTML = list.map(function(x){
+          var active = x.sku===p.sku;
+          return '<button type="button" class="pdp-var'+(active?' active':'')+'" data-variant-sku="'+esc(x.sku)+'">'+esc(variantLabel(x))+'</button>';
+        }).join('');
+        wrap.style.display='block';
       }
       function renderPdpThumbs(p){
         var box = byId('pdpThumbs'); if(!box) return;
@@ -1763,12 +1872,52 @@ function renderFilterOptions(){
         if(home) home.innerHTML = html;
       }
 
+      function encodeCartHash(){
+        var parts = Object.keys(cart).filter(function(sku){ return Number(cart[sku])>0; }).map(function(sku){
+          return encodeURIComponent(sku)+':'+Number(cart[sku]);
+        });
+        return parts.length ? ('#sepet='+parts.join(',')) : '';
+      }
+      function copyCartLink(){
+        var hash = encodeCartHash();
+        if(!hash){ alert('Sepet boş. Önce ürün ekleyin.'); return; }
+        var url = location.origin + location.pathname + hash;
+        var btn = byId('copyCartBtn');
+        function done(){ if(btn){ btn.textContent='Link Kopyalandı'; setTimeout(function(){ btn.textContent='Sepeti Link Olarak Kopyala'; },1400); } }
+        if(navigator.clipboard && navigator.clipboard.writeText){ navigator.clipboard.writeText(url).then(done).catch(function(){ prompt('Sepet linki:', url); }); }
+        else { prompt('Sepet linki:', url); }
+      }
+      function applyCartHash(hash){
+        try{
+          var m = String(hash||'').match(/^#sepet=(.*)$/);
+          if(!m) return false;
+          var raw = m[1] || '';
+          if(!raw) return false;
+          var parts = raw.split(',').filter(Boolean);
+          var added = 0;
+          parts.forEach(function(part){
+            var seg = part.split(':');
+            if(seg.length < 2) return;
+            var sku = decodeURIComponent(seg[0]||'');
+            var qty = Number(seg[1]);
+            var p = getProduct(sku);
+            if(!p || !isFinite(qty) || qty<=0) return;
+            setQty(sku, qty); added++;
+          });
+          if(added>0){ renderCart(); openCartDrawer(); }
+          return added>0;
+        }catch(e){ return false; }
+      }
       function handleHashRoute(){
         var h = location.hash || '';
         var m = h.match(/^#urun\/(.+)$/);
         if(m){
           var sku = decodeURIComponent(m[1]);
           if(sku) openProductDetail(sku, true);
+          return;
+        }
+        if(h.indexOf('#sepet=')===0){
+          applyCartHash(h);
         }
       }
 
@@ -1829,8 +1978,35 @@ function renderFilterOptions(){
         closeLeadModal();
       }
 
+      function renderSearchSuggest(){
+        var box = byId('searchSuggest'); var inp = byId('searchInput'); if(!box||!inp) return;
+        var q = lower(inp.value||'').trim();
+        if(q.length < 2){ box.style.display='none'; box.innerHTML=''; return; }
+        var parts = q.split(/\s+/).filter(Boolean);
+        var matches = PRODUCTS.filter(function(p){
+          var hay = lower((p.name||'')+' '+(p.brand||'')+' '+(p.sku||'')+' '+(p.cat||''));
+          for(var i=0;i<parts.length;i++){ if(hay.indexOf(parts[i])===-1) return false; }
+          return true;
+        }).slice(0,8);
+        if(!matches.length){ box.style.display='none'; box.innerHTML=''; return; }
+        box.innerHTML = matches.map(function(p){
+          var img = p.image ? '<img class="sug-img" src="'+esc(p.image)+'" alt="" loading="lazy" onerror="this.style.display=\'none\'">' : '<div class="sug-img" style="display:flex;align-items:center;justify-content:center;color:#999;font-size:10px">Görsel</div>';
+          return '<div class="sug-item" data-suggest-sku="'+esc(p.sku)+'">' + img +
+            '<div style="min-width:0"><div class="sug-name">'+esc(p.name)+'</div><div class="sug-meta">'+esc(p.brand||'')+' • SKU: '+esc(p.sku||'')+'</div></div>' +
+            '<div class="sug-price"><div class="sug-net">'+money(p.netPrice)+'</div><div class="sug-vat">KDV: '+money(Number(p.netPrice||0)*1.2)+'</div></div>' +
+          '</div>';
+        }).join('');
+        box.style.display='block';
+      }
+      function closeSearchSuggest(){ var box=byId('searchSuggest'); if(box){ box.style.display='none'; } }
+
       function bindEvents(){
         document.addEventListener('click', function(e){
+        var sug = e.target.closest('[data-suggest-sku]');
+        if(sug){ var sku=sug.getAttribute('data-suggest-sku'); closeSearchSuggest(); openProductDetail(sku); return; }
+        var vbtn = e.target.closest('[data-variant-sku]');
+        if(vbtn){ var vsku=vbtn.getAttribute('data-variant-sku'); if(vsku) openProductDetail(vsku); return; }
+        if(!e.target.closest('.amz-search')) closeSearchSuggest();
         var seoBtn = e.target.closest('[data-seo]');
         if(seoBtn){ openSeoModal(seoBtn.getAttribute('data-seo')); return; }
         var qcat = e.target.closest('[data-qcat]');
@@ -1873,6 +2049,8 @@ function renderFilterOptions(){
         var leadModal = byId('leadModal'); if(leadModal) leadModal.addEventListener('click', function(e){ if(e.target===leadModal) closeLeadModal(); });
         var pdpBack = byId('pdpBack'); if(pdpBack) pdpBack.addEventListener('click', closeProductDetail);
         var seoModal = byId('seoModal'); if(seoModal) seoModal.addEventListener('click', function(e){ if(e.target===seoModal) closeProductDetail(); });
+        var seoModalInner = (function(){ var m=byId('seoModal'); return m?m.querySelector('.modal'):null; })();
+        if(seoModalInner) seoModalInner.addEventListener('scroll', function(){ syncStickyBuyBar(); });
         document.addEventListener('keydown', function(e){ if(e.key==='Escape' && byId('seoModal') && byId('seoModal').classList && byId('seoModal').classList.contains('show')) closeProductDetail(); });
         var pdpCopy = byId('pdpCopyLink'); if(pdpCopy) pdpCopy.addEventListener('click', function(){ var p=getProduct(seoCurrentSku); if(!p) return; var url=location.origin+location.pathname+'#urun/'+encodeURIComponent(p.sku); if(navigator.clipboard&&navigator.clipboard.writeText){ navigator.clipboard.writeText(url).then(function(){ pdpCopy.textContent='Kopyalandı'; setTimeout(function(){pdpCopy.textContent='Linki Kopyala';},1200); }); } else { prompt('Ürün linki:', url); } });
         var pdpQtyDec = byId('pdpQtyDec'); if(pdpQtyDec) pdpQtyDec.addEventListener('click', function(){ var p=getProduct(seoCurrentSku); if(!p) return; var inp=byId('pdpQty'); var step=Number(p.step||1); var v=Math.max(step,(Number(inp.value)||step)-step); inp.value=v; });
@@ -1880,10 +2058,14 @@ function renderFilterOptions(){
         var pdpQty = byId('pdpQty'); if(pdpQty) pdpQty.addEventListener('change', function(){ var p=getProduct(seoCurrentSku); if(!p) return; var step=Number(p.step||1); var v=Math.max(step, Math.round((Number(pdpQty.value)||step)/step)*step); pdpQty.value=v; });
         var pdpAdd = byId('pdpAddCart'); if(pdpAdd) pdpAdd.addEventListener('click', function(){ var p=getProduct(seoCurrentSku); if(!p) return; var step=Number(p.step||1); var q=Math.max(step, Math.round((Number(byId('pdpQty').value)||step)/step)*step); var cur=Number(cart[p.sku]||0); setQty(p.sku, cur+q); openCartDrawer(); });
         var pdpWa = byId('pdpWhatsApp'); if(pdpWa) pdpWa.addEventListener('click', function(){ var p=getProduct(seoCurrentSku); if(!p) return; var step=Number(p.step||1); var q=Math.max(step, Math.round((Number(byId('pdpQty').value)||step)/step)*step); var text=encodeURIComponent('Merhaba, VRF Depo B2B üzerinden hızlı teklif almak istiyorum.\n\nÜrün: '+p.name+'\nSKU: '+p.sku+'\nMiktar: '+q+' '+(p.unit||'')+'\nNet: '+money(p.netPrice)+'\nKDV Dahil: '+money(Number(p.netPrice||0)*1.2)+'\nDepo: '+(p.depot||'Bursa Depo')+'\nLink: '+location.origin+location.pathname+'#urun/'+encodeURIComponent(p.sku)); window.open('https://wa.me/905326809080?text='+text,'_blank','noopener'); });
-        window.addEventListener('hashchange', function(){ if(location.hash.indexOf('#urun/')===0) handleHashRoute(); else if(seoCurrentSku) { byId('seoModal').classList.remove('show'); document.body.style.overflow=''; seoCurrentSku=''; } });
+        var sDec=byId('stickyQtyDec'); if(sDec) sDec.addEventListener('click', function(){ var p=getProduct(seoCurrentSku); if(!p) return; var step=Number(p.step||1); var inp=byId('stickyQty'); var v=Math.max(step,(Number(inp.value)||step)-step); inp.value=v; var pq=byId('pdpQty'); if(pq) pq.value=v; });
+        var sInc=byId('stickyQtyInc'); if(sInc) sInc.addEventListener('click', function(){ var p=getProduct(seoCurrentSku); if(!p) return; var step=Number(p.step||1); var inp=byId('stickyQty'); var v=(Number(inp.value)||step)+step; inp.value=v; var pq=byId('pdpQty'); if(pq) pq.value=v; });
+        var sAdd=byId('stickyAddCart'); if(sAdd) sAdd.addEventListener('click', function(){ var p=getProduct(seoCurrentSku); if(!p) return; var step=Number(p.step||1); var q=Math.max(step, Math.round((Number(byId('stickyQty').value)||step)/step)*step); var cur=Number(cart[p.sku]||0); setQty(p.sku, cur+q); openCartDrawer(); });
+        var copyCartBtn = byId('copyCartBtn'); if(copyCartBtn) copyCartBtn.addEventListener('click', copyCartLink);
+        window.addEventListener('hashchange', function(){ if(location.hash.indexOf('#urun/')===0 || location.hash.indexOf('#sepet=')===0) handleHashRoute(); else if(seoCurrentSku) { byId('seoModal').classList.remove('show'); document.body.style.overflow=''; seoCurrentSku=''; var bar=byId('stickyBuyBar'); if(bar) bar.classList.remove('show'); } });
         var leadTop = byId('openLeadModalTop'); if(leadTop) leadTop.addEventListener('click', function(){ seoCurrentSku=''; openLeadModal(); });
         byId('searchInput').addEventListener('keydown', function(e){ if(e.key==='Enter'){ e.preventDefault(); shownCount=PAGE_SIZE; renderProducts(false); } });
-        byId('searchInput').addEventListener('input', function(){ shownCount=PAGE_SIZE; renderProducts(false); });
+        byId('searchInput').addEventListener('input', function(){ shownCount=PAGE_SIZE; renderProducts(false); renderSearchSuggest(); });
         byId('searchCategory').addEventListener('change', function(){ shownCount=PAGE_SIZE; renderProducts(false); });
         byId('sortSelect').addEventListener('change', function(){ shownCount=PAGE_SIZE; renderProducts(false); });
         byId('loadMoreBtn').addEventListener('click', function(){ shownCount += PAGE_SIZE; renderProducts(false); });
