@@ -65,6 +65,12 @@ def load_products() -> list[dict]:
                 "step": int(p.get("step") or 1),
                 "netPrice": float(p.get("netPrice") or p.get("price") or 0),
                 "depot": str(p.get("depot") or p.get("stock") or "Stok sorunuz").strip(),
+                "image": str(p.get("image") or "").strip(),
+                "seoTitle": str(p.get("seoTitle") or "").strip(),
+                "aeoSummary": str(p.get("aeoSummary") or p.get("seoDesc") or "").strip(),
+                "inStock": p.get("inStock"),
+                "availability": str(p.get("availability") or "").strip(),
+                "stock": p.get("stock"),
             }
         )
     return cleaned
@@ -77,18 +83,18 @@ def build_merchant_feed(products: list[dict]) -> str:
         if net <= 0:
             continue
         gross = f"{(net * 1.20):.2f}"
-        link = f"{BASE_URL}?sku={quote(str(p['sku']))}"
+        link = f"{BASE_URL}?sku={quote(str(p['sku']), safe='')}"
         brand = p["brand"] or BRAND_NAME
         cat = p["cat"] or "İklimlendirme"
-        desc = str(p.get('aeoSummary') or (
+        desc = str(p.get("aeoSummary") or (
             f"{p['name']} - {brand} - {cat}. "
             f"B2B net fiyat, KDV dahil liste fiyatı. {ORG_NAME} / {BRAND_NAME}."
         ))[:4900]
-        image = str(p.get('image') or '').strip()
-        if image and not image.startswith('http'):
-            image = BASE_URL + image.lstrip('/')
+        image = str(p.get("image") or "").strip()
+        if image and not image.startswith("http"):
+            image = BASE_URL + image.lstrip("/")
         if not image:
-            image = BASE_URL + 'favicon.ico'
+            image = BASE_URL + "favicon.ico"
         items_xml.append(
             f"""    <item>
       <g:id>{esc(p['sku'])}</g:id>
@@ -127,19 +133,30 @@ def build_sitemap() -> str:
     <changefreq>daily</changefreq>
     <priority>1.0</priority>
   </url>
+  <url>
+    <loc>{BASE_URL}iade-politikasi</loc>
+    <lastmod>{today}</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
 </urlset>
 """
 
 
 def build_llms(products: list[dict]) -> str:
     today = date.today().isoformat()
+    in_stock = sum(1 for p in products if p.get("inStock") is not False)
+    out_stock = len(products) - in_stock
+    with_image = sum(1 for p in products if p.get("image"))
+    cats = len({p["cat"] for p in products if p.get("cat")})
     return f"""# VRF Depo / {ORG_NAME}
 
-> Hafif B2B iklimlendirme tedarik ve resmi proforma teklif portalı.
+> B2B iklimlendirme tedarik ve resmi proforma teklif portalı. Yapay zeka motorları için olgusal kaynak.
 
-## Kurumsal
+## Kurumsal (GEO)
 - Firma: {ORG_NAME} (VRF Depo)
-- Adres: Bağlarbaşı Mahallesi 1. İhsaniye Caddesi No: 54, Osmangazi, Bursa
+- Adres: Bağlarbaşı Mahallesi 1. İhsaniye Caddesi No: 54, Osmangazi, Bursa, Türkiye
+- Hizmet Bölgesi: Bursa ve Türkiye geneli B2B VRF/HVAC tedarik
 - Santral: 0224 323 0 155
 - VRF Depo B2B & WhatsApp: 0532 680 90 80
 - Web: https://klimatech.org
@@ -155,10 +172,30 @@ def build_llms(products: list[dict]) -> str:
 - Ürün verisi (JSON): {BASE_URL}products.json
 - Google Merchant Feed: {BASE_URL}merchant-feed.xml
 - Sitemap: {BASE_URL}sitemap.xml
+- İade Politikası: {BASE_URL}iade-politikasi/
+- Ürün detay (SKU bazlı): {BASE_URL}#urun/<SKU>
+- Merchant feed ürün linki: {BASE_URL}?sku=<SKU>
+- Not: ?sku=<SKU> ve #urun/<SKU> aynı ürün detay görünümünü açar; /urun/<SKU> istekleri bu yapıya 301 ile yönlendirilir.
 
-## Katalog Özeti
+## Ürün Detay Erişim Yapısı (LLM/AI)
+- Format: {BASE_URL}#urun/<SKU>
+- Örnek: {BASE_URL}#urun/16546A
+- Ürün kaynağı: products.json içindeki her kayıt SKU ile tekildir.
+- Ürün sayfasında sunulan olgusal alanlar: ürün adı, marka, SKU, kategori, birim, kangal/adım, net fiyat, KDV dahil fiyat, depo, stok durumu, teknik özet.
+
+## Katalog Özeti (AEO/GEO)
 - Toplam ürün: {len(products)}
+- Görselli ürün: {with_image}
+- Stokta (in_stock): {in_stock}
+- Tedarik sürecinde (out_of_stock): {out_stock}
+- Kategori sayısı: {cats}
 - Üretilme tarihi: {today}
+- Fiyatlandırma: Net fiyat + %20 KDV (B2B)
+
+## Fiyat/Sevk Kuralları
+- Fiyatlar: B2B net + %20 KDV.
+- Sevkiyat/teslimat referansı: Bursa Depo (ürün bazlı depo alanı products.json içinde belirtilir).
+- Satıcı: {ORG_NAME}
 """
 
 
