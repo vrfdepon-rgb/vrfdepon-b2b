@@ -1,0 +1,9 @@
+User-agent: *
+Allow: /
+Disallow: /admin/
+Disallow: /api/
+Disallow: /backups/
+Disallow: /cache/
+Disallow: /.git/
+
+Sitemap: https://vrfdepon.com/sitemap.xml

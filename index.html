@@ -876,6 +876,62 @@
       var VAT_RATE = 0.20;
       var PAGE_SIZE = 48;
       var N8N_KEY = 'vrfdepon_n8n_webhook';
+      var TRACK = {cfg:null};
+      function loadTrackingConfig(){
+        return fetch('./tracking-config.json?v=20261206',{cache:'no-store'}).then(function(r){return r.ok?r.json():null;}).catch(function(){return null;}).then(function(cfg){
+          TRACK.cfg = cfg || {};
+          window.dataLayer = window.dataLayer || [];
+          function gtag(){ window.dataLayer.push(arguments); }
+          window.gtag = gtag;
+          try{ gtag('consent','default',TRACK.cfg.consentDefault||{}); }catch(e){}
+          function vmeta(name,content){ if(!content) return; var el=document.querySelector('meta[name="'+name+'"]'); if(!el){ el=document.createElement('meta'); el.name=name; document.head.appendChild(el); } el.content=content; }
+          vmeta('google-site-verification',TRACK.cfg.searchConsoleVerification);
+          vmeta('msvalidate.01',TRACK.cfg.bingVerification);
+          vmeta('yandex-verification',TRACK.cfg.yandexVerification);
+          if(TRACK.cfg.gtmContainerId){
+            (function(w,d,tag,l,id){ w[l]=w[l]||[]; w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'}); var f=d.getElementsByTagName(tag)[0],j=d.createElement(tag); j.async=true; j.src='https://www.googletagmanager.com/gtm.js?id='+id+'&l='+l; f.parentNode.insertBefore(j,f); })(window,document,'script','dataLayer',TRACK.cfg.gtmContainerId);
+          }
+          var gids=[]; if(TRACK.cfg.ga4MeasurementId) gids.push('id='+TRACK.cfg.ga4MeasurementId); if(TRACK.cfg.googleAdsId) gids.push('id='+TRACK.cfg.googleAdsId);
+          if(gids.length){
+            var gs=document.createElement('script'); gs.async=true; gs.src='https://www.googletagmanager.com/gtag/js?'+gids.join('&'); document.head.appendChild(gs);
+            try{ gtag('js',new Date()); if(TRACK.cfg.ga4MeasurementId) gtag('config',TRACK.cfg.ga4MeasurementId,{send_page_view:false}); if(TRACK.cfg.googleAdsId) gtag('config',TRACK.cfg.googleAdsId); }catch(e){}
+          }
+          if(TRACK.cfg.metaPixelId){
+            if(!window.fbq){ window.fbq=function(){ window.fbq.callMethod?window.fbq.callMethod.apply(window.fbq,arguments):window.fbq.queue.push(arguments); }; window.fbq.queue=[]; }
+            var fs=document.createElement('script'); fs.async=true; fs.src='https://connect.facebook.net/en_US/fbevents.js'; document.head.appendChild(fs);
+            try{ fbq('init',TRACK.cfg.metaPixelId); fbq('track','PageView',{currency:'TRY'}); }catch(e){}
+          }
+          if(TRACK.cfg.clarityId){
+            window.clarity=window.clarity||function(){ (window.clarity.q=window.clarity.q||[]).push(arguments); };
+            var cs=document.createElement('script'); cs.async=true; cs.src='https://www.clarity.ms/tag/'+TRACK.cfg.clarityId; document.head.appendChild(cs);
+          }
+          try{ window.dataLayer.push({event:'page_view',page_type:'home',currency:'TRY'}); }catch(e){}
+          return TRACK.cfg;
+        });
+      }
+      function gaItem(p,qty){ return {item_id:String((p&&p.sku)||''),item_name:String((p&&p.name)||''),item_brand:String((p&&p.brand)||''),item_category:String((p&&p.cat)||''),price:Number((p&&p.netPrice)||0),quantity:Number(qty||1),currency:'TRY'}; }
+      function trackEvent(name,params){
+        try{
+          window.dataLayer=window.dataLayer||[];
+          var dl={event:name};
+          if(params){ dl.ecommerce={currency:'TRY',value:Number(params.value||0),items:params.items||[]}; Object.keys(params).forEach(function(k){dl[k]=params[k];}); }
+          window.dataLayer.push(dl);
+          if(typeof window.gtag==='function') window.gtag('event',name,params||{});
+          if(TRACK.cfg && TRACK.cfg.metaPixelId && typeof window.fbq==='function'){
+            var m={view_item:'ViewContent',view_item_list:'ViewContent',add_to_quote:'AddToCart',add_to_cart:'AddToCart',request_quote:'Lead',generate_lead:'Lead',contact_whatsapp:'Lead',contact_phone:'Lead'};
+            var en=m[name]||'PageView';
+            var ids=(params&&params.items||[]).map(function(it){return it.item_id;}).filter(Boolean);
+            window.fbq('track',en,{content_ids:ids,content_type:'product',value:Number((params&&params.value)||0),currency:'TRY'});
+          }
+        }catch(e){}
+      }
+      function trackConversion(key,value){
+        try{
+          var labels=(TRACK.cfg&&TRACK.cfg.googleAdsConversionLabels)||{};
+          var label=labels[key];
+          if(label && typeof window.gtag==='function') window.gtag('event','conversion',{send_to:label,value:Number(value||0),currency:'TRY'});
+        }catch(e){}
+      }
 
       var EMBEDDED = [
         {sku:'sar-14-50',brand:'Sarkuysan',name:'Bakır Boru 1/4" (6.35mm) Kangal',cat:'Bakır Boru',unit:'mt',step:50,netPrice:166.75,depot:'Bursa Depo',stock:null,inStock:true,availability:'in_stock'},
@@ -1048,10 +1104,12 @@ function stockKind(p){
       }
       function setQty(sku, qty){
         var p = getProduct(sku); if(!p) return;
+        var oldQty = Number(cart[sku]||0);
         qty = normalizeQty(p, qty);
         var maxQ = maxQtyFor(p);
         if(qty > maxQ){ qty = normalizeQty(p, maxQ); if(qty>0) alert('Maksimum mevcut stok: ' + num(maxQ) + ' ' + (p.unit||'')); }
         if(qty <= 0) delete cart[sku]; else cart[sku]=qty;
+        if(qty>oldQty && oldQty===0){ try{ trackEvent('add_to_quote',{items:[gaItem(p,qty-oldQty)],value:Number(p.netPrice||0)*(qty-oldQty)}); }catch(e){} }
         renderProducts();
         renderCart();
       }
@@ -1434,6 +1492,7 @@ function renderFilterOptions(){
         var qn = quoteNo();
         var msg = buildWhatsAppMessage(qn);
         if(!msg) return;
+        try{ var wt=totals(); trackEvent('contact_whatsapp',{value:wt.net,items:cartItems().map(function(it){return gaItem(it.p,it.qty);})}); trackConversion('whatsapp',wt.net); }catch(e){}
         // fire-and-forget n8n (never block)
         var payload = buildPayload('whatsapp', qn);
         if(payload) sendN8n(payload);
@@ -1444,6 +1503,7 @@ function renderFilterOptions(){
         var qn = quoteNo();
         var v = validateForQuote(true);
         if(!v) return;
+        try{ trackEvent('request_quote',{value:v.totals.net,items:v.items.map(function(it){return gaItem(it.p,it.qty);})}); trackConversion('request_quote',v.totals.net); }catch(e){}
         var b=v.buyer, t=v.totals;
         var d=new Date();
         var dateStr = d.toLocaleDateString('tr-TR');
@@ -1702,6 +1762,7 @@ function renderFilterOptions(){
 
       function openProductDetail(sku, fromHash){
         var p = getProduct(sku); if(!p) return;
+        try{ trackEvent('view_item',{items:[gaItem(p,1)],value:Number(p.netPrice||0)}); }catch(e){}
         seoCurrentSku = sku || ''; if(typeof window!=='undefined') window.seoCurrentSku = seoCurrentSku;
         renderProductDetail(p);
         byId('seoModal').classList.add('show');
@@ -2425,6 +2486,7 @@ function renderFilterOptions(){
       async function sendLead(){
         var payload = {name:byId('leadName').value.trim(), phone:byId('leadPhone').value.trim(), email:byId('leadEmail').value.trim(), type:byId('leadType').value, message:byId('leadNote').value.trim(), sku:seoCurrentSku||'', page:location.href};
         if(!payload.name || !payload.phone){ byId('leadMsg').textContent='Lütfen ad/firma ve telefon girin.'; return; }
+        try{ trackEvent('generate_lead',{value:0,sku:payload.sku||''}); trackConversion('lead',0); }catch(e){}
         byId('leadMsg').textContent='Gönderiliyor...';
         try{
           await fetch('./api/api.php?action=save_lead', {method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify({action:'save_lead', lead: payload})});
@@ -2459,6 +2521,7 @@ function renderFilterOptions(){
 
       function bindEvents(){
         document.addEventListener('click', function(e){
+        try{ if(e.target && e.target.closest && e.target.closest('a[href^="tel:"]')){ trackEvent('contact_phone',{value:0}); trackConversion('phone',0); } }catch(err){}
         var sug = e.target.closest('[data-suggest-sku]');
         if(sug){ var sku=sug.getAttribute('data-suggest-sku'); closeSearchSuggest(); openProductDetail(sku); return; }
         var vbtn = e.target.closest('[data-variant-sku]');
@@ -2620,6 +2683,7 @@ function renderFilterOptions(){
       }
 
       function init(){
+        try{ loadTrackingConfig(); }catch(e){}
         bindEvents();
         renderCatalogs();
         renderQuickCats();
@@ -2631,6 +2695,7 @@ function renderFilterOptions(){
         loadProducts().then(function(){
           renderFilterOptions();
           renderBuyAgain();
+          try{ trackEvent('view_item_list',{items:PRODUCTS.slice(0,PAGE_SIZE).map(function(x){return gaItem(x,1);}),value:0}); }catch(e){}
           renderRecentProducts();
           if(catalogLoadFailed){
             // hata mesajı loadProducts içinde gösterildi; filtre/panel yine de kurulsun

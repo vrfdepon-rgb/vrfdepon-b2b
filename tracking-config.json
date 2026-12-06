@@ -1,0 +1,26 @@
+{
+  "_not": "Kendi hesap kimliklerinizi buraya yapıştırın. Boş bırakılan etiketler yüklenmez; gizli anahtar/token buraya yazılmaz.",
+  "ga4MeasurementId": "",
+  "gtmContainerId": "",
+  "googleAdsId": "AW-18546935568",
+  "googleAdsConversionLabels": {
+    "request_quote": "",
+    "whatsapp": "",
+    "phone": "",
+    "lead": ""
+  },
+  "metaPixelId": "",
+  "clarityId": "",
+  "searchConsoleVerification": "",
+  "bingVerification": "",
+  "yandexVerification": "",
+  "consentDefault": {
+    "ad_storage": "denied",
+    "analytics_storage": "denied",
+    "ad_user_data": "denied",
+    "ad_personalization": "denied",
+    "functionality_storage": "granted",
+    "personalization_storage": "granted",
+    "security_storage": "granted"
+  }
+}
