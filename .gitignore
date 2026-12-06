@@ -8,3 +8,7 @@ Thumbs.db
 
 *.zip
 
+
+admin/.admin-auth.json
+backups/
+

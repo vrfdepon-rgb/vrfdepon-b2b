@@ -1,0 +1,134 @@
+{
+  "heroSlides": [
+    {
+      "kicker": "B2B PROJE FIRSATI",
+      "title": "Sarkuysan Kangal Bakır Borularda %7 Proje İskontosu",
+      "desc": "50 mt / 100 mt top kangal siparişlerinde işletme fiyatı + çoklu alım avantajı. Net fiyat, %20 KDV ve resmi proforma ile güvenli tedarik.",
+      "cta": "Bakır Boru Ürünlerini Gör",
+      "action": "bakir",
+      "theme": "s1"
+    },
+    {
+      "kicker": "STOKTAN TESLİM",
+      "title": "Totchem R410A / R32 Soğutucu Gazlarda Bursa & Gebze Stoktan Teslim",
+      "desc": "Klima ve VRF servis ekipleri için hızlı tedarik. Stok teyidi, net fiyat ve proforma ile aynı gün teklif akışı.",
+      "cta": "Soğutucu Gazları Gör",
+      "action": "gaz",
+      "theme": "s2"
+    },
+    {
+      "kicker": "PROFORMA TEKLİF HATTI",
+      "title": "Bosch & Daikin VRF Sistemleri Proforma Teklif Hattı",
+      "desc": "VRF/klima sistemleri, servis ekipmanları ve otomasyon ürünlerinde kurumsal teklif. WhatsApp 0532 680 90 80.",
+      "cta": "VRF Sistemlerini Gör",
+      "action": "vrf",
+      "theme": "s3"
+    }
+  ],
+  "cards": [
+    {
+      "title": "VRF & Klima Sistemleri",
+      "action": "vrf",
+      "items": [
+        {
+          "icon": "❄",
+          "name": "VRF Dış Ünite / Sistem",
+          "q": "vrf"
+        },
+        {
+          "icon": "🏢",
+          "name": "Ticari Klima Çözümleri",
+          "q": "vrf"
+        },
+        {
+          "icon": "⚙",
+          "name": "Otomasyon & Vana",
+          "q": "otomasyon"
+        },
+        {
+          "icon": "🧰",
+          "name": "Servis Ekipmanı",
+          "q": "servis"
+        }
+      ]
+    },
+    {
+      "title": "Bakır Boru & Kangal Grubu",
+      "action": "bakir",
+      "items": [
+        {
+          "icon": "◯",
+          "name": "Sarkuysan Kangal",
+          "q": "bakir"
+        },
+        {
+          "icon": "◯",
+          "name": "Anadolu Bakır Kangal",
+          "q": "bakir"
+        },
+        {
+          "icon": "▭",
+          "name": "Boy Boru (Metre)",
+          "q": "bakir"
+        },
+        {
+          "icon": "⟲",
+          "name": "Çiftli İzole Boru",
+          "q": "bakir"
+        }
+      ]
+    },
+    {
+      "title": "Soğutucu Gazlar",
+      "action": "gaz",
+      "items": [
+        {
+          "icon": "🧪",
+          "name": "R410A",
+          "q": "gaz"
+        },
+        {
+          "icon": "🧪",
+          "name": "R32",
+          "q": "gaz"
+        },
+        {
+          "icon": "🧪",
+          "name": "R134a / Diğer",
+          "q": "gaz"
+        },
+        {
+          "icon": "📦",
+          "name": "Totchem Stok",
+          "q": "gaz"
+        }
+      ]
+    },
+    {
+      "title": "Servis & Vakum Cihazları",
+      "action": "servis",
+      "items": [
+        {
+          "icon": "🔧",
+          "name": "Vakum Pompası",
+          "q": "servis"
+        },
+        {
+          "icon": "📏",
+          "name": "Testo Ölçüm",
+          "q": "servis"
+        },
+        {
+          "icon": "🛠",
+          "name": "Wipcool / Black Diamond",
+          "q": "servis"
+        },
+        {
+          "icon": "💧",
+          "name": "Drenaj Pompası",
+          "q": "servis"
+        }
+      ]
+    }
+  ]
+}

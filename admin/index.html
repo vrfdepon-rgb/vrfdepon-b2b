@@ -1,0 +1,610 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>VRF Depo | Seller Central B2B</title>
+  <style>
+    :root{--nav:#232F3E;--nav2:#131921;--bg:#F3F3F3;--card:#fff;--line:#d5dbdb;--ink:#0f1111;--muted:#565959;--link:#007185;--orange:#FF9900;--orange2:#f08804;--good:#067d62;--bad:#c40000;--warn:#b26a00}
+    *{box-sizing:border-box} body{margin:0;font-family:Arial,Helvetica,sans-serif;background:var(--bg);color:var(--ink)}
+    a{color:var(--link);text-decoration:none} a:hover{text-decoration:underline;color:#c7511f}
+    .top{background:var(--nav);color:#fff;position:sticky;top:0;z-index:50}
+    .topbar{max-width:1600px;margin:0 auto;padding:12px 20px;display:flex;gap:16px;align-items:center;justify-content:space-between}
+    .logo{font-size:22px;font-weight:800}.logo span{color:#febd69}
+    .top-actions{display:flex;gap:14px;align-items:center;flex-wrap:wrap;font-size:13px}
+    .top-actions a,.top-actions button{color:#fff;background:none;border:0;cursor:pointer;font:inherit;padding:0}
+    .pill{background:#37475a;padding:6px 10px;border-radius:4px}
+    .nav{background:#37475a;border-top:1px solid #4a5b70}
+    .nav-inner{max-width:1600px;margin:0 auto;padding:0 20px;display:flex;gap:4px;overflow:auto}
+    .tab{color:#fff;padding:12px 14px;font-size:14px;cursor:pointer;border-bottom:3px solid transparent;white-space:nowrap;background:none;border-top:0;border-left:0;border-right:0}
+    .tab.active{border-bottom-color:var(--orange);font-weight:700}
+    .wrap{max-width:1600px;margin:0 auto;padding:18px 20px}
+    .grid4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+    @media(max-width:1100px){.grid4{grid-template-columns:repeat(2,1fr)}} @media(max-width:640px){.grid4{grid-template-columns:1fr}}
+    .kpi{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:16px}
+    .kpi .label{font-size:13px;color:var(--muted);margin-bottom:6px}.kpi .value{font-size:30px;font-weight:800;color:#0f1111}
+    .kpi .sub{font-size:12px;color:var(--muted);margin-top:6px}
+    .panel{background:var(--card);border:1px solid var(--line);border-radius:8px;margin-top:16px}
+    .panel-h{padding:14px 16px;border-bottom:1px solid var(--line);display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+    .panel-h h2{margin:0;font-size:18px}
+    .panel-b{padding:16px}
+    .row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+    input,select,textarea{font:inherit;border:1px solid #888c8c;border-radius:4px;padding:8px 10px;background:#fff;color:#0f1111}
+    input:focus,select:focus,textarea:focus{outline:2px solid #007185;border-color:#007185}
+    .btn{border:1px solid #d5d9d9;background:#fff;border-radius:8px;padding:8px 14px;cursor:pointer;font-weight:700;font-size:13px}
+    .btn:hover{background:#f7fafa}
+    .btn-primary{background:#FFD814;border-color:#FCD200}.btn-primary:hover{background:#f7ca00}
+    .btn-orange{background:var(--orange);border-color:#e68a00;color:#111}.btn-orange:hover{background:#f3a847}
+    .btn-link{background:none;border:0;color:var(--link);padding:0;cursor:pointer;font-weight:600}
+    .btn-danger{color:var(--bad);border-color:#f1caca}
+    .small{font-size:12px;color:var(--muted)}
+    .table-wrap{overflow:auto}
+    table{width:100%;border-collapse:collapse;font-size:13px}
+    th,td{padding:10px 8px;border-bottom:1px solid #eaeded;text-align:left;vertical-align:middle}
+    th{background:#f7fafa;font-size:12px;color:#333;position:sticky;top:0}
+    tr:hover td{background:#fcfdfd}
+    .inp-sm{width:100px;padding:6px 8px}.inp-xs{width:80px;padding:6px 8px}.inp-med{width:160px;padding:6px 8px}
+    .badge{display:inline-block;padding:3px 8px;border-radius:999px;font-size:11px;font-weight:700}
+    .b-good{background:#e7f7f2;color:#067d62}.b-bad{background:#fdecec;color:#c40000}.b-warn{background:#fff6e6;color:#b26a00}
+    .hidden{display:none !important}
+    .login-wrap{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:20px}
+    .login-card{background:#fff;border:1px solid var(--line);border-radius:8px;padding:28px;max-width:420px;width:100%}
+    .login-card h1{margin:0 0 6px 0;font-size:24px}.login-card p{margin:0 0 18px 0;color:var(--muted);font-size:13px}
+    .field{margin-bottom:12px}.field label{display:block;font-size:13px;font-weight:700;margin-bottom:4px}
+    .field input,.field select,.field textarea{width:100%}
+    .msg{margin-top:10px;font-size:13px}.msg.err{color:var(--bad)}.msg.ok{color:var(--good)}
+    .modal-backdrop{display:none;position:fixed;inset:0;background:rgba(15,17,17,.5);z-index:100;align-items:center;justify-content:center;padding:20px}
+    .modal-backdrop.show{display:flex}
+    .modal{background:#fff;border-radius:8px;max-width:760px;width:100%;max-height:90vh;overflow:auto;border:1px solid var(--line)}
+    .modal-h{padding:14px 16px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center}
+    .modal-h h3{margin:0;font-size:18px}.modal-b{padding:16px}.modal-f{padding:14px 16px;border-top:1px solid var(--line);display:flex;gap:10px;justify-content:flex-end}
+    .form-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px} @media(max-width:700px){.form-grid{grid-template-columns:1fr}}
+    .notice{padding:10px 12px;background:#f7fafa;border:1px solid #d5e7e7;border-radius:6px;font-size:13px;color:#333}
+    .statline{display:flex;gap:16px;flex-wrap:wrap;font-size:13px;color:var(--muted)} .statline strong{color:var(--ink)}
+    .toolbar{display:flex;gap:10px;align-items:end;flex-wrap:wrap;margin-bottom:12px}
+    .toolbar .field{margin:0}
+  </style>
+</head>
+<body>
+  <div id="loginView" class="login-wrap">
+    <div class="login-card">
+      <div style="font-size:12px;color:#565959;margin-bottom:10px">vrfdepon.com | Seller Central B2B</div>
+      <h1>Yönetici Girişi</h1>
+      <p>Stok, fiyat, teklif ve vitrin yönetimi için oturum açın.</p>
+      <div class="field"><label>Yönetici Şifresi</label><input type="password" id="loginPass" placeholder="Şifre"></div>
+      <button class="btn btn-orange" id="loginBtn" style="width:100%">Giriş Yap</button>
+      <div id="loginMsg" class="msg"></div>
+      <div class="small" style="margin-top:14px">Varsayılan şifre ilk kurulumda sunucu tarafından ayarlanır. Girişten sonra panel içinden değiştirebilirsiniz.</div>
+    </div>
+  </div>
+
+  <div id="appView" class="hidden">
+    <header class="top">
+      <div class="topbar">
+        <div>
+          <div class="logo">vrfdepon.com <span>| Seller Central B2B</span></div>
+          <div class="small" style="color:#d5dbdb;margin-top:2px">Klimatech Mühendislik A.Ş. — Bursa Osmangazi</div>
+        </div>
+        <div class="top-actions">
+          <a href="https://vrfdepon.com/" target="_blank" rel="noopener">Mağazayı Gör ↗</a>
+          <span class="pill" id="sessionInfo">Oturum açık</span>
+          <button id="logoutBtn">Çıkış</button>
+        </div>
+      </div>
+      <div class="nav"><div class="nav-inner">
+        <button class="tab active" data-tab="overview">Genel Bakış</button>
+        <button class="tab" data-tab="inventory">Envanter &amp; Fiyat Yönetimi</button>
+        <button class="tab" data-tab="quotes">Proforma Teklifler</button>
+        <button class="tab" data-tab="vitrin">Vitrin &amp; Kampanya Yönetimi</button>
+        <button class="tab" data-tab="seo">SEO &amp; Merchant Feed</button>
+        <button class="tab" data-tab="settings">Ayarlar</button>
+      </div></div>
+    </header>
+
+    <main class="wrap">
+      <div id="tab-overview">
+        <div class="grid4">
+          <div class="kpi"><div class="label">Toplam Ürün</div><div class="value" id="kTotal">-</div><div class="sub">products.json</div></div>
+          <div class="kpi"><div class="label">Bursa Depo / Gebze Depo</div><div class="value" id="kDepo">-</div><div class="sub">Depo dağılımı</div></div>
+          <div class="kpi"><div class="label">Stok Dışı Ürün</div><div class="value" id="kOut">-</div><div class="sub">Tedarik sürecinde</div></div>
+          <div class="kpi"><div class="label">Gelen Teklif</div><div class="value" id="kQuotes">-</div><div class="sub" id="kFeed">Feed: -</div></div>
+        </div>
+        <div class="panel"><div class="panel-h"><h2>Hızlı İşlemler</h2></div><div class="panel-b row">
+          <button class="btn btn-primary" onclick="showTab('inventory')">Envanteri Aç</button>
+          <button class="btn" onclick="showTab('quotes')">Teklifleri Aç</button>
+          <button class="btn" onclick="regenerateFeeds()">Feed'i Yeniden Üret</button>
+          <button class="btn" onclick="loadAll()">Verileri Yenile</button>
+          <span class="small" id="overviewMsg"></span>
+        </div></div>
+      </div>
+
+      <div id="tab-inventory" class="hidden">
+        <div class="panel">
+          <div class="panel-h"><h2>Envanter &amp; Fiyat Yönetimi</h2><div class="row"><button class="btn btn-primary" id="newProductBtn">+ Yeni Ürün</button></div></div>
+          <div class="panel-b">
+            <div class="toolbar">
+              <div class="field"><label>Ara (SKU / Ad / Marka)</label><input id="invQ" placeholder="Ara..." style="min-width:260px"></div>
+              <div class="field"><label>Marka</label><select id="invBrand"><option value="">Tümü</option></select></div>
+              <div class="field"><label>Kategori</label><select id="invCat"><option value="">Tümü</option></select></div>
+              <div class="field"><label>Stok</label><select id="invStock"><option value="">Tümü</option><option value="in">Stokta</option><option value="out">Stok dışı</option></select></div>
+              <div class="field"><label>&nbsp;</label><button class="btn" id="invFilterBtn">Filtrele</button></div>
+            </div>
+            <div class="notice" style="margin-bottom:12px">
+              <strong>Toplu Fiyat Aracı:</strong>
+              <span class="small">Seçili marka/kategori filtresine göre net fiyatı % artır/azalt.</span>
+              <div class="row" style="margin-top:8px">
+                <input id="bulkPct" class="inp-sm" type="number" step="0.1" placeholder="% örn 5">
+                <button class="btn btn-orange" id="bulkApplyBtn">Uygula</button>
+                <span class="small" id="bulkMsg"></span>
+              </div>
+            </div>
+            <div class="statline" style="margin-bottom:8px"><span>Gösterilen: <strong id="invCount">0</strong></span><span>Toplam: <strong id="invTotal">0</strong></span><span class="small">(Değişiklik satırdaki Kaydet ile yazılır)</span></div>
+            <div class="table-wrap"><table>
+              <thead><tr><th>SKU</th><th>Ürün</th><th>Marka</th><th>Kategori</th><th>Net Fiyat</th><th>Stok Adedi</th><th>Depo</th><th>Stok Durumu</th><th>Step</th><th>Görsel</th><th></th></tr></thead>
+              <tbody id="invBody"><tr><td colspan="11" class="small">Yükleniyor...</td></tr></tbody>
+            </table></div>
+            <div class="row" style="margin-top:10px"><button class="btn" id="invPrev">Önceki</button><span class="small" id="invPageInfo"></span><button class="btn" id="invNext">Sonraki</button></div>
+          </div>
+        </div>
+      </div>
+
+      <div id="tab-quotes" class="hidden">
+        <div class="panel">
+          <div class="panel-h"><h2>Proforma Teklifler</h2><div class="row"><button class="btn" id="refreshQuotesBtn">Yenile</button></div></div>
+          <div class="panel-b">
+            <div class="small" id="quotesMsg" style="margin-bottom:8px"></div>
+            <div class="table-wrap"><table>
+              <thead><tr><th>ID/Tarih</th><th>Müşteri / Firma</th><th>İletişim</th><th>Kalemler</th><th>Toplam</th><th>Durum</th><th>İşlem</th></tr></thead>
+              <tbody id="quotesBody"><tr><td colspan="7" class="small">Yükleniyor...</td></tr></tbody>
+            </table></div>
+          </div>
+        </div>
+      </div>
+
+      <div id="tab-vitrin" class="hidden">
+        <div class="panel">
+          <div class="panel-h"><h2>Vitrin &amp; Kampanya Yönetimi</h2><div class="row"><button class="btn btn-primary" id="saveVitrinBtn">Vitrini Kaydet</button></div></div>
+          <div class="panel-b">
+            <div class="small" style="margin-bottom:10px">Ana sayfa hero slider ve 4'lü vitrin kartlarını düzenler. Kayıt <code>vitrin-config.json</code> dosyasına yazılır; ana sayfa bu dosyayı okuyacak şekilde güncellenmiştir.</div>
+            <div id="vitrinEditor"></div>
+            <div id="vitrinMsg" class="msg"></div>
+          </div>
+        </div>
+      </div>
+
+      <div id="tab-seo" class="hidden">
+        <div class="panel">
+          <div class="panel-h"><h2>SEO &amp; Merchant Feed</h2><div class="row"><button class="btn btn-primary" id="regenFeedBtn">Feed + llms Yeniden Üret</button></div></div>
+          <div class="panel-b">
+            <div class="notice" style="margin-bottom:12px">Bu işlem sunucudaki <code>products.json</code> verisinden <code>merchant-feed.xml</code> ve <code>llms.txt</code> dosyalarını yeniden üretir. Ürün kaydı/toplu fiyat sonrası otomatik da çalışır.</div>
+            <div class="row" style="margin-bottom:12px">
+              <button class="btn" id="testUrlsBtn">Canlı URL Durum Testi</button>
+              <span class="small" id="seoMsg"></span>
+            </div>
+            <div class="table-wrap"><table>
+              <thead><tr><th>URL</th><th>Durum</th></tr></thead>
+              <tbody id="urlStatusBody"></tbody>
+            </table></div>
+          </div>
+        </div>
+      </div>
+
+      <div id="tab-settings" class="hidden">
+        <div class="panel">
+          <div class="panel-h"><h2>Ayarlar / Şifre</h2></div>
+          <div class="panel-b" style="max-width:520px">
+            <div class="field"><label>Mevcut Şifre</label><input type="password" id="curPass"></div>
+            <div class="field"><label>Yeni Şifre</label><input type="password" id="newPass"></div>
+            <div class="field"><label>Yeni Şifre (Tekrar)</label><input type="password" id="newPass2"></div>
+            <button class="btn btn-primary" id="changePassBtn">Şifreyi Güncelle</button>
+            <div id="passMsg" class="msg"></div>
+            <div class="small" style="margin-top:14px">Varsayılan ilk şifre: <code>Klimatech2026!</code> (ilk girişten sonra değiştirin).</div>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <div class="modal-backdrop" id="productModal">
+    <div class="modal">
+      <div class="modal-h"><h3 id="productModalTitle">Ürün</h3><button class="btn" id="closeProductModal">Kapat</button></div>
+      <div class="modal-b">
+        <div class="form-grid">
+          <div class="field"><label>SKU</label><input id="pSku"></div>
+          <div class="field"><label>Ürün Adı</label><input id="pName"></div>
+          <div class="field"><label>Marka</label><input id="pBrand"></div>
+          <div class="field"><label>Kategori</label><input id="pCat"></div>
+          <div class="field"><label>Net Fiyat (TL)</label><input id="pNet" type="number" step="0.01"></div>
+          <div class="field"><label>Stok Adedi (sayısal, boş bırakılabilir)</label><input id="pStock" type="number" step="1"></div>
+          <div class="field"><label>Depo</label><select id="pDepot"><option value="Bursa Depo">Bursa Depo</option><option value="Gebze Ana Depo">Gebze Ana Depo</option></select></div>
+          <div class="field"><label>Stok Durumu</label><select id="pInStock"><option value="true">Stokta (in_stock)</option><option value="false">Tedarik Sürecinde (out_of_stock)</option></select></div>
+          <div class="field"><label>Birim</label><select id="pUnit"><option value="adet">adet</option><option value="mt">mt</option></select></div>
+          <div class="field"><label>Step</label><select id="pStep"><option value="1">1</option><option value="50">50</option><option value="100">100</option></select></div>
+          <div class="field" style="grid-column:1/-1"><label>Görsel Yolu/URL</label><input id="pImage" placeholder="urun-gorsel/ornek.jpg"></div>
+          <div class="field" style="grid-column:1/-1"><label>Görsel Yükle</label><input id="pImageFile" type="file" accept="image/*"> <button class="btn" id="uploadImageBtn" type="button">Yükle</button> <span class="small" id="uploadMsg"></span></div>
+        </div>
+        <div class="small" style="margin-top:10px">Kaydetme sonrası SEO alanları (seoTitle/seoDesc/aeoSummary) ve merchant feed/llms otomatik güncellenir.</div>
+        <div id="productMsg" class="msg"></div>
+      </div>
+      <div class="modal-f"><button class="btn" id="deleteProductBtn" style="margin-right:auto">Sil</button><button class="btn btn-primary" id="saveProductBtn">Kaydet</button></div>
+    </div>
+  </div>
+
+<script>
+const API = '../api/api.php';
+let TOKEN = localStorage.getItem('vrf_admin_token') || '';
+let PRODUCTS = [];
+let QUOTES = [];
+let VITRIN = null;
+let invPage = 1;
+const INV_PAGE_SIZE = 50;
+
+function $(id){ return document.getElementById(id); }
+function esc(s){ return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;'); }
+function fmt(n){ return Number(n||0).toLocaleString('tr-TR',{minimumFractionDigits:2,maximumFractionDigits:2}); }
+async function api(action, body={}, isForm=false){
+  const headers = {};
+  if (TOKEN) headers['Authorization'] = 'Bearer ' + TOKEN;
+  let res;
+  if (isForm) {
+    body.append('action', action);
+    res = await fetch(API + '?action=' + encodeURIComponent(action), {method:'POST', headers, body});
+  } else {
+    headers['Content-Type'] = 'application/json';
+    res = await fetch(API + '?action=' + encodeURIComponent(action), {method:'POST', headers, body: JSON.stringify({action, ...body})});
+  }
+  const data = await res.json().catch(()=>({ok:false,error:'BAD_JSON'}));
+  if (!res.ok || data.ok === false) throw new Error(data.error || ('HTTP_' + res.status));
+  return data;
+}
+
+function showApp(){ $('loginView').classList.add('hidden'); $('appView').classList.remove('hidden'); }
+function showLogin(){ $('appView').classList.add('hidden'); $('loginView').classList.remove('hidden'); TOKEN=''; localStorage.removeItem('vrf_admin_token'); }
+function showTab(name){
+  document.querySelectorAll('[id^="tab-"]').forEach(el=>el.classList.add('hidden'));
+  const el = $('tab-'+name); if(el) el.classList.remove('hidden');
+  document.querySelectorAll('.tab').forEach(b=>b.classList.toggle('active', b.dataset.tab===name));
+  if(name==='inventory') renderInventory();
+  if(name==='quotes') renderQuotes();
+  if(name==='vitrin') renderVitrinEditor();
+}
+
+async function login(){
+  $('loginMsg').textContent=''; $('loginMsg').className='msg';
+  try{
+    const pass = $('loginPass').value;
+    const data = await api('login', {password: pass});
+    TOKEN = data.token; localStorage.setItem('vrf_admin_token', TOKEN);
+    showApp(); await loadAll();
+  }catch(e){ $('loginMsg').textContent='Giriş başarısız: ' + e.message; $('loginMsg').className='msg err'; }
+}
+async function loadAll(){
+  try{
+    const [p, q, v] = await Promise.all([api('get_products'), api('get_quotes'), api('get_vitrin_config').catch(()=>({config:null}))]);
+    PRODUCTS = Array.isArray(p.products) ? p.products : [];
+    QUOTES = Array.isArray(q.quotes) ? q.quotes : (q.quotes && Array.isArray(q.quotes.items) ? q.quotes.items : []);
+    VITRIN = v.config || defaultVitrin();
+    renderStats(); fillFilters(); renderInventory(); renderQuotes(); renderVitrinEditor();
+  }catch(e){
+    if(String(e.message).includes('AUTH')){ showLogin(); return; }
+    $('overviewMsg').textContent = 'Yükleme hatası: ' + e.message;
+  }
+}
+function defaultVitrin(){ return {heroSlides:[],cards:[]}; }
+
+function renderStats(){
+  const total = PRODUCTS.length;
+  const bursa = PRODUCTS.filter(p=>String(p.depot||'').toLowerCase().indexOf('gebze')===-1).length;
+  const gebze = total - bursa;
+  const out = PRODUCTS.filter(p=>!p.inStock).length;
+  $('kTotal').textContent = total.toLocaleString('tr-TR');
+  $('kDepo').textContent = bursa.toLocaleString('tr-TR') + ' / ' + gebze.toLocaleString('tr-TR');
+  $('kOut').textContent = out.toLocaleString('tr-TR');
+  $('kQuotes').textContent = String(QUOTES.length);
+}
+function fillFilters(){
+  const brands = [...new Set(PRODUCTS.map(p=>p.brand).filter(Boolean))].sort((a,b)=>a.localeCompare(b,'tr'));
+  const cats = [...new Set(PRODUCTS.map(p=>p.cat).filter(Boolean))].sort((a,b)=>a.localeCompare(b,'tr'));
+  $('invBrand').innerHTML = '<option value="">Tümü</option>' + brands.map(b=>'<option value="'+esc(b)+'">'+esc(b)+'</option>').join('');
+  $('invCat').innerHTML = '<option value="">Tümü</option>' + cats.map(c=>'<option value="'+esc(c)+'">'+esc(c)+'</option>').join('');
+}
+function filteredProducts(){
+  const q = $('invQ').value.trim().toLowerCase();
+  const brand = $('invBrand').value;
+  const cat = $('invCat').value;
+  const stock = $('invStock').value;
+  return PRODUCTS.filter(p=>{
+    if (brand && p.brand !== brand) return false;
+    if (cat && p.cat !== cat) return false;
+    if (stock==='in' && !p.inStock) return false;
+    if (stock==='out' && p.inStock) return false;
+    if (q) {
+      const hay = ((p.sku||'')+' '+(p.name||'')+' '+(p.brand||'')).toLowerCase();
+      if (!hay.includes(q)) return false;
+    }
+    return true;
+  });
+}
+function renderInventory(){
+  const list = filteredProducts();
+  const totalPages = Math.max(1, Math.ceil(list.length/INV_PAGE_SIZE));
+  if (invPage>totalPages) invPage=totalPages;
+  const start=(invPage-1)*INV_PAGE_SIZE;
+  const page=list.slice(start,start+INV_PAGE_SIZE);
+  $('invCount').textContent = list.length.toLocaleString('tr-TR');
+  $('invTotal').textContent = PRODUCTS.length.toLocaleString('tr-TR');
+  $('invPageInfo').textContent = 'Sayfa ' + invPage + ' / ' + totalPages;
+  $('invBody').innerHTML = page.map(p=>{
+    const inStock = !!p.inStock;
+    return '<tr data-sku="'+esc(p.sku)+'">'
+      +'<td><code>'+esc(p.sku)+'</code></td>'
+      +'<td style="min-width:220px">'+esc(p.name)+'</td>'
+      +'<td>'+esc(p.brand||'')+'</td>'
+      +'<td>'+esc(p.cat||'')+'</td>'
+      +'<td><input class="inp-sm" data-f="netPrice" type="number" step="0.01" value="'+esc(p.netPrice)+'"></td>'
+      +'<td><input class="inp-xs" data-f="stock" type="number" step="1" value="'+(p.stock==null?'':esc(p.stock))+'"></td>'
+      +'<td><select class="inp-med" data-f="depot"><option value="Bursa Depo"'+(p.depot==='Bursa Depo'?' selected':'')+'>Bursa Depo</option><option value="Gebze Ana Depo"'+(p.depot==='Gebze Ana Depo'?' selected':'')+'>Gebze Ana Depo</option></select></td>'
+      +'<td><select class="inp-med" data-f="inStock"><option value="true"'+(inStock?' selected':'')+'>Stokta</option><option value="false"'+(!inStock?' selected':'')+'>Tedarik sürecinde</option></select></td>'
+      +'<td><select class="inp-xs" data-f="step"><option value="1"'+(Number(p.step)==1?' selected':'')+'>1</option><option value="50"'+(Number(p.step)==50?' selected':'')+'>50</option><option value="100"'+(Number(p.step)==100?' selected':'')+'>100</option></select></td>'
+      +'<td>'+(p.image?'<span class="small">'+esc(String(p.image).slice(0,28))+(String(p.image).length>28?'…':'')+'</span>':'<span class="small">yok</span>')+'</td>'
+      +'<td class="row"><button class="btn btn-link" data-save="'+esc(p.sku)+'">Kaydet</button><button class="btn btn-link" data-edit="'+esc(p.sku)+'">Düzenle</button></td>'
+      +'</tr>';
+  }).join('') || '<tr><td colspan="11" class="small">Kayıt yok.</td></tr>';
+}
+function rowToProduct(sku){
+  const p = PRODUCTS.find(x=>x.sku===sku);
+  const tr = document.querySelector('tr[data-sku="'+CSS.escape(sku)+'"]');
+  if(!p || !tr) return null;
+  const get = (f)=>tr.querySelector('[data-f="'+f+'"]');
+  return {
+    ...p,
+    netPrice: parseFloat(get('netPrice').value||'0')||0,
+    stock: get('stock').value==='' ? null : Number(get('stock').value),
+    depot: get('depot').value,
+    inStock: get('inStock').value === 'true',
+    step: parseInt(get('step').value,10)||1
+  };
+}
+async function saveRow(sku){
+  const product = rowToProduct(sku);
+  if(!product) return;
+  try{
+    const r = await api('save_product', {product});
+    const idx = PRODUCTS.findIndex(x=>x.sku===sku);
+    if(idx>-1) PRODUCTS[idx]=r.product;
+    $('overviewMsg').textContent = 'Kaydedildi: ' + sku;
+    renderStats(); renderInventory();
+  }catch(e){ alert('Kaydetme hatası: '+e.message); }
+}
+
+function openProductModal(product){
+  $('productModalTitle').textContent = product ? ('Ürünü Düzenle: ' + product.sku) : 'Yeni Ürün';
+  $('pSku').value = product?.sku || '';
+  $('pSku').disabled = !!product;
+  $('pName').value = product?.name || '';
+  $('pBrand').value = product?.brand || '';
+  $('pCat').value = product?.cat || '';
+  $('pNet').value = product?.netPrice ?? 0;
+  $('pStock').value = (product?.stock==null?'':product.stock);
+  $('pDepot').value = product?.depot || 'Bursa Depo';
+  $('pInStock').value = String(product?.inStock !== false);
+  $('pUnit').value = product?.unit || 'adet';
+  $('pStep').value = String(product?.step || 1);
+  $('pImage').value = product?.image || '';
+  $('productMsg').textContent=''; $('productMsg').className='msg';
+  $('deleteProductBtn').style.display = product ? '' : 'none';
+  $('productModal').classList.add('show');
+}
+function closeProductModal(){ $('productModal').classList.remove('show'); }
+function modalProduct(){
+  return {
+    sku: $('pSku').value.trim(),
+    name: $('pName').value.trim(),
+    brand: $('pBrand').value.trim(),
+    cat: $('pCat').value.trim(),
+    netPrice: parseFloat($('pNet').value||'0')||0,
+    stock: $('pStock').value==='' ? null : Number($('pStock').value),
+    depot: $('pDepot').value,
+    inStock: $('pInStock').value === 'true',
+    unit: $('pUnit').value,
+    step: parseInt($('pStep').value,10)||1,
+    image: $('pImage').value.trim()
+  };
+}
+async function saveProductModal(){
+  const product = modalProduct();
+  if(!product.sku || !product.name){ $('productMsg').textContent='SKU ve ürün adı gerekli.'; $('productMsg').className='msg err'; return; }
+  try{
+    const r = await api('save_product', {product});
+    const idx = PRODUCTS.findIndex(x=>x.sku.toLowerCase()===r.product.sku.toLowerCase());
+    if(idx>-1) PRODUCTS[idx]=r.product; else PRODUCTS.push(r.product);
+    $('productMsg').textContent='Kaydedildi.'; $('productMsg').className='msg ok';
+    renderStats(); fillFilters(); renderInventory();
+    setTimeout(closeProductModal, 400);
+  }catch(e){ $('productMsg').textContent='Hata: '+e.message; $('productMsg').className='msg err'; }
+}
+async function deleteProductModal(){
+  const sku = $('pSku').value.trim();
+  if(!sku || !confirm(sku + ' silinsin mi?')) return;
+  try{
+    await api('delete_product', {sku});
+    PRODUCTS = PRODUCTS.filter(p=>p.sku!==sku);
+    renderStats(); fillFilters(); renderInventory(); closeProductModal();
+  }catch(e){ $('productMsg').textContent='Hata: '+e.message; $('productMsg').className='msg err'; }
+}
+async function uploadImage(){
+  const f = $('pImageFile').files[0];
+  if(!f){ $('uploadMsg').textContent='Dosya seçin.'; return; }
+  const fd = new FormData(); fd.append('image', f);
+  $('uploadMsg').textContent='Yükleniyor...';
+  try{
+    const r = await api('upload_image', fd, true);
+    $('pImage').value = r.path || '';
+    $('uploadMsg').textContent='Yüklendi: ' + (r.path||'');
+  }catch(e){ $('uploadMsg').textContent='Hata: '+e.message; }
+}
+
+async function bulkApply(){
+  const percent = parseFloat($('bulkPct').value||'0');
+  if(!percent){ $('bulkMsg').textContent='Yüzde girin.'; return; }
+  const brand = $('invBrand').value;
+  const cat = $('invCat').value;
+  if(!confirm((brand||'Tüm markalar') + ' / ' + (cat||'Tüm kategoriler') + ' için net fiyata %'+percent+' uygulanacak. Devam?')) return;
+  $('bulkMsg').textContent='Uygulanıyor...';
+  try{
+    const r = await api('bulk_price_update', {percent, brand, cat});
+    $('bulkMsg').textContent='Tamam: ' + r.affected + ' ürün güncellendi. Feed yenilendi.';
+    await loadAll();
+  }catch(e){ $('bulkMsg').textContent='Hata: '+e.message; }
+}
+
+// Quotes
+function renderQuotes(){
+  const list = Array.isArray(QUOTES) ? QUOTES : [];
+  $('quotesMsg').textContent = list.length ? (list.length + ' teklif kaydı') : 'Teklif kaydı yok veya teklifler.json boş.';
+  $('quotesBody').innerHTML = list.slice().reverse().map((q, idx)=>{
+    const id = q.id || q.quoteId || q.no || String(idx+1);
+    const date = q.date || q.createdAt || q.time || '';
+    const name = q.firma || q.company || q.name || q.customerName || q.adSoyad || '-';
+    const contact = q.telefon || q.phone || q.email || q.whatsapp || '-';
+    const items = Array.isArray(q.items) ? q.items : (Array.isArray(q.lines) ? q.lines : []);
+    const kalem = items.length ? items.length + ' kalem' : (q.summary || '-');
+    const total = q.grandTotal || q.total || q.toplam || q.grand || '';
+    const status = q.status || 'Yeni';
+    const waText = encodeURIComponent('Merhaba ' + name + ', VRF Depo B2B teklif talebiniz için dönüş yapıyoruz. Teklif No: ' + id);
+    const wa = 'https://wa.me/905326809080?text=' + waText;
+    return '<tr>'
+      +'<td><div><strong>'+esc(id)+'</strong></div><div class="small">'+esc(date)+'</div></td>'
+      +'<td>'+esc(name)+'</td>'
+      +'<td>'+esc(contact)+'</td>'
+      +'<td><div>'+esc(String(kalem))+'</div><div class="small">'+esc(items.slice(0,2).map(i=> (i.name||i.urun||i.sku||'')+ ' x'+(i.qty||i.quantity||'')).join(', '))+'</div></td>'
+      +'<td>'+esc(total!==''?fmt(total)+' TL':'-')+'</td>'
+      +'<td><select data-qstatus="'+esc(id)+'"><option '+(status==='Yeni'?'selected':'')+'>Yeni</option><option '+(status==='İnceleniyor'?'selected':'')+'>İnceleniyor</option><option '+(status==='Teklif Gönderildi'?'selected':'')+'>Teklif Gönderildi</option><option '+(status==='Onaylandı'?'selected':'')+'>Onaylandı</option><option '+(status==='İptal'?'selected':'')+'>İptal</option></select></td>'
+      +'<td class="row"><button class="btn btn-link" data-qsave="'+esc(id)+'">Durum Kaydet</button><a class="btn btn-link" href="'+wa+'" target="_blank" rel="noopener">WhatsApp</a></td>'
+      +'</tr>';
+  }).join('') || '<tr><td colspan="7" class="small">Teklif bulunamadı.</td></tr>';
+}
+async function saveQuoteStatus(id, status){
+  try{ await api('update_quote_status', {id, status}); $('quotesMsg').textContent = 'Durum güncellendi: '+id; await loadAll(); showTab('quotes'); }
+  catch(e){ alert('Hata: '+e.message); }
+}
+
+// Vitrin
+function renderVitrinEditor(){
+  const cfg = VITRIN || defaultVitrin();
+  const slides = Array.isArray(cfg.heroSlides)?cfg.heroSlides:[];
+  const cards = Array.isArray(cfg.cards)?cfg.cards:[];
+  let html = '<h3 style="margin:0 0 8px 0">Hero Slider</h3>';
+  slides.forEach((s,i)=>{
+    html += '<div class="panel" style="margin:10px 0"><div class="panel-b form-grid">'
+      + field('Kicker', 'vs_k_'+i, s.kicker||'')
+      + field('Başlık', 'vs_t_'+i, s.title||'')
+      + field('Açıklama', 'vs_d_'+i, s.desc||'', true)
+      + field('CTA', 'vs_c_'+i, s.cta||'')
+      + field('Aksiyon (vrf/bakir/gaz/servis/otomasyon/yerden)', 'vs_a_'+i, s.action||'')
+      + field('Tema (s1/s2/s3)', 'vs_th_'+i, s.theme||('s'+(i+1)))
+      + '</div></div>';
+  });
+  html += '<h3 style="margin:18px 0 8px 0">4\'lü Vitrin Kartları</h3>';
+  cards.forEach((c,i)=>{
+    html += '<div class="panel" style="margin:10px 0"><div class="panel-b"><div class="form-grid">'
+      + field('Kart Başlığı', 'vc_t_'+i, c.title||'')
+      + field('Aksiyon', 'vc_a_'+i, c.action||'')
+      + '</div><div class="small" style="margin:8px 0 6px">Alt kutular (4 adet: ikon | ad | aksiyon)</div>';
+    const items = Array.isArray(c.items)?c.items:[];
+    for(let j=0;j<4;j++){ const it=items[j]||{}; html += '<div class="row" style="margin-bottom:6px">'
+      + '<input class="inp-xs" id="vc_i_'+i+'_'+j+'_ic" value="'+esc(it.icon||'')+'" placeholder="ikon">'
+      + '<input style="flex:1" id="vc_i_'+i+'_'+j+'_n" value="'+esc(it.name||'')+'" placeholder="ad">'
+      + '<input class="inp-med" id="vc_i_'+i+'_'+j+'_q" value="'+esc(it.q||c.action||'')+'" placeholder="aksiyon">'
+      + '</div>'; }
+    html += '</div></div>';
+  });
+  $('vitrinEditor').innerHTML = html || '<div class="small">Vitrin config bulunamadı.</div>';
+}
+function field(label,id,val,long){ return '<div class="field" '+(long?'style="grid-column:1/-1"':'')+'><label>'+esc(label)+'</label>'+(long?'<textarea id="'+id+'" rows="3">'+esc(val)+'</textarea>':'<input id="'+id+'" value="'+esc(val)+'">')+'</div>'; }
+function collectVitrin(){
+  const cfg = VITRIN || defaultVitrin();
+  const slides = (cfg.heroSlides||[]).map((s,i)=>({
+    kicker:$('vs_k_'+i)?.value||'', title:$('vs_t_'+i)?.value||'', desc:$('vs_d_'+i)?.value||'',
+    cta:$('vs_c_'+i)?.value||'', action:$('vs_a_'+i)?.value||s.action||'vrf', theme:$('vs_th_'+i)?.value||s.theme||'s1'
+  }));
+  const cards = (cfg.cards||[]).map((c,i)=>({
+    title:$('vc_t_'+i)?.value||'', action:$('vc_a_'+i)?.value||c.action||'vrf',
+    items:[0,1,2,3].map(j=>({icon:$('vc_i_'+i+'_'+j+'_ic')?.value||'', name:$('vc_i_'+i+'_'+j+'_n')?.value||'', q:$('vc_i_'+i+'_'+j+'_q')?.value||''}))
+  }));
+  return {heroSlides:slides, cards};
+}
+async function saveVitrin(){
+  try{
+    const config = collectVitrin();
+    await api('save_vitrin_config', {config});
+    VITRIN = config;
+    $('vitrinMsg').textContent='Vitrin kaydedildi.'; $('vitrinMsg').className='msg ok';
+  }catch(e){ $('vitrinMsg').textContent='Hata: '+e.message; $('vitrinMsg').className='msg err'; }
+}
+
+// SEO / Feed
+async function regenerateFeeds(){
+  $('seoMsg').textContent='Üretiliyor...'; $('overviewMsg').textContent='Üretiliyor...';
+  try{ const r=await api('regenerate_feeds',{}); const m='Feed üretildi: '+(r.feed?.count||'')+' ürün, '+(r.feed?.generatedAt||''); $('seoMsg').textContent=m; $('overviewMsg').textContent=m; renderStats(); }
+  catch(e){ $('seoMsg').textContent='Hata: '+e.message; }
+}
+async function testUrls(){
+  const urls=['https://vrfdepon.com/','https://vrfdepon.com/products.json','https://vrfdepon.com/merchant-feed.xml','https://vrfdepon.com/sitemap.xml','https://vrfdepon.com/llms.txt','https://vrfdepon.com/vitrin-config.json'];
+  $('urlStatusBody').innerHTML = urls.map(u=>'<tr><td>'+esc(u)+'</td><td id="st_'+btoa(u).replace(/[^a-z0-9]/gi,'')+'">Test ediliyor...</td></tr>').join('');
+  for(const u of urls){
+    const id='st_'+btoa(u).replace(/[^a-z0-9]/gi,'');
+    try{
+      const r = await fetch(u, {cache:'no-store'});
+      $(id).innerHTML = '<span class="badge '+(r.ok?'b-good':'b-bad')+'">'+r.status+'</span>';
+    }catch(e){ $(id).innerHTML = '<span class="badge b-bad">HATA</span>'; }
+  }
+}
+
+async function changePassword(){
+  $('passMsg').textContent=''; $('passMsg').className='msg';
+  const cur=$('curPass').value, n1=$('newPass').value, n2=$('newPass2').value;
+  if(!cur||!n1){ $('passMsg').textContent='Alanlar gerekli.'; $('passMsg').className='msg err'; return; }
+  if(n1!==n2){ $('passMsg').textContent='Yeni şifreler aynı değil.'; $('passMsg').className='msg err'; return; }
+  try{ await api('change_password', {currentPassword:cur, newPassword:n1}); $('passMsg').textContent='Şifre güncellendi.'; $('passMsg').className='msg ok'; $('curPass').value=$('newPass').value=$('newPass2').value=''; }
+  catch(e){ $('passMsg').textContent='Hata: '+e.message; $('passMsg').className='msg err'; }
+}
+
+// Events
+$('loginBtn').addEventListener('click', login);
+$('loginPass').addEventListener('keydown', e=>{ if(e.key==='Enter') login(); });
+$('logoutBtn').addEventListener('click', showLogin);
+document.querySelectorAll('.tab').forEach(b=>b.addEventListener('click', ()=>showTab(b.dataset.tab)));
+$('invFilterBtn').addEventListener('click', ()=>{ invPage=1; renderInventory(); });
+$('invQ').addEventListener('keydown', e=>{ if(e.key==='Enter'){ invPage=1; renderInventory(); } });
+$('invPrev').addEventListener('click', ()=>{ if(invPage>1){invPage--; renderInventory();} });
+$('invNext').addEventListener('click', ()=>{ invPage++; renderInventory(); });
+$('invBody').addEventListener('click', (e)=>{
+  const save=e.target.closest('[data-save]'); if(save) return saveRow(save.getAttribute('data-save'));
+  const edit=e.target.closest('[data-edit]'); if(edit){ const p=PRODUCTS.find(x=>x.sku===edit.getAttribute('data-edit')); if(p) openProductModal(p); }
+});
+$('newProductBtn').addEventListener('click', ()=>openProductModal(null));
+$('closeProductModal').addEventListener('click', closeProductModal);
+$('saveProductBtn').addEventListener('click', saveProductModal);
+$('deleteProductBtn').addEventListener('click', deleteProductModal);
+$('uploadImageBtn').addEventListener('click', uploadImage);
+$('bulkApplyBtn').addEventListener('click', bulkApply);
+$('refreshQuotesBtn').addEventListener('click', async()=>{ await loadAll(); showTab('quotes'); });
+$('quotesBody').addEventListener('click', (e)=>{
+  const b=e.target.closest('[data-qsave]'); if(!b) return;
+  const id=b.getAttribute('data-qsave'); const sel=document.querySelector('[data-qstatus="'+CSS.escape(id)+'"]');
+  if(sel) saveQuoteStatus(id, sel.value);
+});
+$('saveVitrinBtn').addEventListener('click', saveVitrin);
+$('regenFeedBtn').addEventListener('click', regenerateFeeds);
+$('testUrlsBtn').addEventListener('click', testUrls);
+$('changePassBtn').addEventListener('click', changePassword);
+
+(async function init(){
+  if(TOKEN){ try{ showApp(); await loadAll(); } catch(e){ showLogin(); } }
+  else { showLogin(); }
+})();
+</script>
+</body>
+</html>

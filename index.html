@@ -1370,9 +1370,11 @@ function renderFilterOptions(){
         slides.forEach(function(s,idx){ s.classList.toggle('active', idx===heroIndex); });
         dots.forEach(function(d,idx){ d.classList.toggle('active', idx===heroIndex); });
       }
+      var _heroTimer=null;
       function startHero(){
         showHero(0);
-        setInterval(function(){ showHero(heroIndex+1); }, 5000);
+        if(_heroTimer) clearInterval(_heroTimer);
+        _heroTimer = setInterval(function(){ showHero(heroIndex+1); }, 5000);
       }
 function bindEvents(){
         document.addEventListener('click', function(e){
@@ -1441,11 +1443,64 @@ function bindEvents(){
         byId('n8nModal').addEventListener('click', function(e){ if(e.target===byId('n8nModal')) closeN8nModal(); });
       }
 
+      async function loadVitrinConfig(){
+        try{
+          var res = await fetch('./vitrin-config.json', {cache:'no-store'});
+          if(!res.ok) return;
+          var cfg = await res.json();
+          if(!cfg) return;
+          if(Array.isArray(cfg.heroSlides) && cfg.heroSlides.length){
+            var slides = byId('heroSlides');
+            var dots = byId('heroDots');
+            if(slides && dots){
+              slides.innerHTML = cfg.heroSlides.map(function(sl, i){
+                return '<div class="hero-slide '+esc(sl.theme||('s'+(i+1)))+(i===0?' active':'')+'">' +
+                  '<div class="hero-copy">' +
+                    '<span class="hero-kicker">'+esc(sl.kicker||'')+'</span>' +
+                    '<h2>'+esc(sl.title||'')+'</h2>' +
+                    '<p>'+esc(sl.desc||'')+'</p>' +
+                    '<button class="hero-cta" type="button" data-hero-cat="'+esc(sl.action||'vrf')+'">'+esc(sl.cta||'Ürünleri Gör')+'</button>' +
+                  '</div></div>';
+              }).join('');
+              dots.innerHTML = cfg.heroSlides.map(function(_,i){ return '<button class="hero-dot'+(i===0?' active':'')+'" type="button" data-hero-dot="'+i+'" aria-label="Slayt '+(i+1)+'"></button>'; }).join('');
+            }
+          }
+          if(Array.isArray(cfg.cards) && cfg.cards.length){
+            var grid = document.querySelector('.hero-cards-grid');
+            if(grid){
+              grid.innerHTML = cfg.cards.map(function(c){
+                var items = Array.isArray(c.items)?c.items:[];
+                return '<div class="hc">' +
+                  '<h3>'+esc(c.title||'')+'</h3>' +
+                  '<div class="hc-grid">' + items.slice(0,4).map(function(it){
+                    return '<div class="hc-item" data-qcat="'+esc(it.q||c.action||'vrf')+'"><div class="hc-ico">'+esc(it.icon||'•')+'</div><div class="hc-name">'+esc(it.name||'')+'</div></div>';
+                  }).join('') + '</div>' +
+                  '<button class="hc-link" type="button" data-qcat="'+esc(c.action||'vrf')+'">Tümünü keşfet</button>' +
+                '</div>';
+              }).join('');
+            }
+          }
+          bindHeroVitrinEvents();
+          startHero();
+        }catch(e){ /* fallback to static */ }
+      }
+      function bindHeroVitrinEvents(){
+        Array.prototype.slice.call(document.querySelectorAll('[data-hero-cat]')).forEach(function(b){
+          if(b.__bound) return; b.__bound=true;
+          b.addEventListener('click', function(){ applyQuickCat(b.getAttribute('data-hero-cat')); showView('urunler'); window.scrollTo({top: document.querySelector('.main').offsetTop-80, behavior:'smooth'}); });
+        });
+        Array.prototype.slice.call(document.querySelectorAll('[data-hero-dot]')).forEach(function(d){
+          if(d.__bound) return; d.__bound=true;
+          d.addEventListener('click', function(){ showHero(Number(d.getAttribute('data-hero-dot')||0)); });
+        });
+      }
+
       function init(){
         bindEvents();
         renderCatalogs();
         renderQuickCats();
         startHero();
+        loadVitrinConfig();
         applyUrlParams();
         loadProducts().then(function(){
           renderFilterOptions();
