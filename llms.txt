@@ -34,7 +34,7 @@
 
 ## Katalog Özeti
 - Toplam ürün: 2574
-- Görselli ürün: 2574
+- Görselleri ürün: 2574
 - Stokta (in_stock): 2078
 - Tedarik sürecinde (out_of_stock): 496
 - Kategori sayısı: 90
