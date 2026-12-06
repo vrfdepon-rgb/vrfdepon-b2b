@@ -1,0 +1,17 @@
+Options -Indexes
+
+<IfModule mod_rewrite.c>
+RewriteEngine On
+RewriteBase /
+
+# Bozuk cift-domain URL: /https://vrfdepon.com/... -> ana sayfa
+RewriteCond %{THE_REQUEST} \s/+https?:/{2} [NC]
+RewriteRule ^ https://vrfdepon.com/ [R=301,L,NE]
+
+# /urun/<slug-veya-sku> -> SPA urun detayi (#urun/<SKU>)
+# Son path parcasini SKU/adayi olarak iletir; SPA bilinmeyen SKU'yu guvenle yok sayar.
+RewriteRule ^urun/([^/]+)/?$ /#urun/$1 [R=301,L,NE,NC,QSA]
+
+# /urun (bos) -> ana sayfa
+RewriteRule ^urun/?$ / [R=301,L,NC]
+</IfModule>

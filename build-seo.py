@@ -75,7 +75,7 @@ def build_merchant_feed(products: list[dict]) -> str:
     for p in products:
         net = float(p["netPrice"] or 0)
         gross = f"{(net * 1.20):.2f}"
-        link = f"{BASE_URL}?sku={quote(p['sku'])}"
+        link = f"{BASE_URL}#urun/{quote(str(p['sku']))}"
         brand = p["brand"] or BRAND_NAME
         cat = p["cat"] or "İklimlendirme"
         desc = str(p.get('aeoSummary') or (
