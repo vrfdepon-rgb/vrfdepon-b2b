@@ -131,6 +131,15 @@
     .tier-row{display:flex;justify-content:space-between;gap:8px;padding:4px 8px;border-bottom:1px solid #eef2f1}
     .tier-row:last-child{border-bottom:0}
     .tier-row.best{background:#f7fbf8;color:#1f6a54;font-weight:700}
+    .p-img{width:100%;height:140px;object-fit:contain;background:#fff;border-bottom:1px solid var(--line);padding:10px;border-radius:14px 14px 0 0;display:block}
+    .p-media{background:linear-gradient(180deg,#f7faf9,#eef3f1);border-bottom:1px solid var(--line);padding:14px;border-radius:14px 14px 0 0;min-height:110px;display:flex;align-items:center;justify-content:center}
+    .modal-lg{max-width:760px}
+    .seo-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+    @media (max-width:700px){.seo-grid{grid-template-columns:1fr}}
+    .seo-box{background:#fbfdfc;border:1px solid #e3eae8;border-radius:10px;padding:12px}
+    .seo-box h4{margin:0 0 6px 0;font-size:13px;color:#1f5a4a}
+    .seo-box p{margin:0;font-size:13px;color:#334846}
+    .p-seo-btn{background:none;border:0;color:#2b6a5a;font-size:12px;text-decoration:underline;cursor:pointer;padding:0;text-align:left}
     .b2b-badge{display:inline-block;background:#e8f3ee;color:#1f5a4a;border:1px solid #cfe2d9;border-radius:999px;padding:2px 8px;font-size:11px;font-weight:700}
     .loadmore-wrap{display:flex;justify-content:center;margin:18px 0 0}
     .btn-more{background:#fff;border:1px solid #bfd3cc;color:var(--brand2);padding:12px 20px;border-radius:10px;font-weight:700;cursor:pointer}
@@ -327,6 +336,33 @@
       <div><button class="linkbtn" id="openN8n" type="button">n8n Otomasyon Ayarı</button></div>
     </div>
   </footer>
+  <!-- SEO / Teknik Bilgi Modal -->
+  <div class="modal-backdrop" id="seoModal" aria-hidden="true">
+    <div class="modal modal-lg" role="dialog" aria-modal="true" aria-label="Teknik Bilgi / SEO-AEO">
+      <div class="modal-h"><h3>Teknik Bilgi / SEO-AEO</h3><button class="xbtn" id="closeSeo" type="button" aria-label="Kapat">×</button></div>
+      <div class="modal-b">
+        <div style="display:flex;gap:14px;align-items:flex-start;flex-wrap:wrap;margin-bottom:12px">
+          <img id="seoImg" src="" alt="" style="width:140px;height:140px;object-fit:contain;background:#fff;border:1px solid #e3eae8;border-radius:10px;display:none">
+          <div style="flex:1;min-width:220px">
+            <div class="small" id="seoBrand"></div>
+            <h4 style="margin:4px 0 6px 0;font-size:20px;color:#172a27" id="seoName"></h4>
+            <div class="small" id="seoSku"></div>
+            <div style="margin-top:8px;font-size:20px;font-weight:800;color:#B12704" id="seoPrice"></div>
+          </div>
+        </div>
+        <div class="seo-grid">
+          <div class="seo-box"><h4>SEO Başlık</h4><p id="seoTitle"></p></div>
+          <div class="seo-box"><h4>SEO Açıklama</h4><p id="seoDesc"></p></div>
+          <div class="seo-box" style="grid-column:1/-1"><h4>AEO / Teknik Özet (B2B)</h4><p id="seoAeo"></p></div>
+        </div>
+      </div>
+      <div class="modal-f">
+        <button class="btn btn-wa" id="seoAdd" type="button">Teklif Sepetine Ekle</button>
+        <button class="btn btn-ghost" id="seoClose2" type="button">Kapat</button>
+      </div>
+    </div>
+  </div>
+
   <!-- N8N Modal -->
   <div class="modal-backdrop" id="n8nModal" aria-hidden="true">
     <div class="modal" role="dialog" aria-modal="true" aria-label="n8n Otomasyon Ayarı">
@@ -684,11 +720,12 @@ function renderFilterOptions(){
           var stockLabel = sk==='in' ? 'Stokta / hızlı teklif' : (p.depot || 'Stok teyidi');
           var hi = (highlightSku && p.sku===highlightSku) ? ' highlight' : '';
           return '<article class="p-card'+hi+'" data-sku="'+esc(p.sku)+'">' +
-            '<div class="p-media"><div class="p-icon">'+esc(p.brand)+'<br><span style="font-size:11px;font-weight:600;color:#607a75">'+esc(p.unit==='mt'?'Metre':'Adet')+'</span></div></div>' +
+            (p.image ? '<img class="p-img" loading="lazy" src="'+esc(p.image)+'" alt="'+esc(p.name)+'" onerror="this.style.display=\'none\';this.nextElementSibling.style.display=\'flex\'"><div class="p-media" style="display:none"><div class="p-icon">'+esc(p.brand)+'<br><span style="font-size:11px;font-weight:600;color:#607a75">'+esc(p.unit==='mt'?'Metre':'Adet')+'</span></div></div>' : '<div class="p-media"><div class="p-icon">'+esc(p.brand)+'<br><span style="font-size:11px;font-weight:600;color:#607a75">'+esc(p.unit==='mt'?'Metre':'Adet')+'</span></div></div>') +
             '<div class="p-body">' +
               '<div class="p-brand">'+esc(p.brand)+'</div>' +
               '<h3 class="p-name">'+esc(p.name)+'</h3>' +
               '<div class="p-spec">'+esc(p.cat)+' | SKU: '+esc(p.sku)+'</div>' +
+              '<button class="p-seo-btn" type="button" data-seo="'+esc(p.sku)+'">Teknik Bilgi / SEO-AEO</button>' +
               '<div class="'+stockCls+'">'+esc(stockLabel)+'</div>' +
               '<div class="p-step">'+esc(stepText(p))+'</div>' +
               '<div class="p-price">' +
@@ -708,6 +745,7 @@ function renderFilterOptions(){
           '</article>';
         }).join('');
 
+        try{ updateProductJsonLd(show); }catch(e){}
         var more = byId('loadMoreBtn');
         if(show.length < total){
           more.style.display='inline-block';
@@ -1034,8 +1072,64 @@ function renderFilterOptions(){
           });
       }
 
-      function bindEvents(){
+      
+      var seoCurrentSku = '';
+      function openSeoModal(sku){
+        var p = getProduct(sku); if(!p) return;
+        seoCurrentSku = sku;
+        byId('seoBrand').textContent = p.brand || '';
+        byId('seoName').textContent = p.name || '';
+        byId('seoSku').textContent = 'SKU: ' + (p.sku||'') + ' | ' + (p.cat||'') + ' | ' + (p.depot||'');
+        byId('seoPrice').textContent = money(p.netPrice) + ' / ' + (p.unit||'') + ' (Net + KDV)';
+        byId('seoTitle').textContent = p.seoTitle || '';
+        byId('seoDesc').textContent = p.seoDesc || '';
+        byId('seoAeo').textContent = p.aeoSummary || '';
+        var img = byId('seoImg');
+        if(p.image){ img.src = p.image; img.alt = p.name||''; img.style.display='block'; img.onerror=function(){ img.style.display='none'; }; }
+        else { img.removeAttribute('src'); img.style.display='none'; }
+        byId('seoModal').classList.add('show');
+      }
+      function closeSeoModal(){ byId('seoModal').classList.remove('show'); seoCurrentSku=''; }
+
+      function updateProductJsonLd(list){
+        try{
+          var existing = document.getElementById('jsonld-products');
+          if(existing) existing.remove();
+          var items = (list||[]).slice(0,24).map(function(p, i){
+            return {
+              "@type":"ListItem",
+              "position": i+1,
+              "item": {
+                "@type":"Product",
+                "name": p.name,
+                "sku": p.sku,
+                "brand": {"@type":"Brand","name": p.brand||'VRF Depo'},
+                "category": p.cat || 'HVAC',
+                "description": p.seoDesc || p.aeoSummary || p.name,
+                "image": p.image ? (new URL(p.image, location.origin + '/')).href : undefined,
+                "offers": {
+                  "@type":"Offer",
+                  "priceCurrency":"TRY",
+                  "price": Number(p.netPrice||0).toFixed(2),
+                  "availability": (String(p.depot||'').toLowerCase().indexOf('stok')>-1 ? "https://schema.org/InStock" : "https://schema.org/InStock"),
+                  "url": "https://vrfdepon.com/?sku=" + encodeURIComponent(p.sku),
+                  "seller": {"@type":"Organization","name":"Klimatech Mühendislik A.Ş."}
+                }
+              }
+            };
+          });
+          var data = {"@context":"https://schema.org","@type":"ItemList","name":"VRF Depo B2B Ürün Listesi","itemListElement": items};
+          var el = document.createElement('script');
+          el.type='application/ld+json';
+          el.id='jsonld-products';
+          el.textContent = JSON.stringify(data);
+          document.head.appendChild(el);
+        }catch(e){ /* no-op */ }
+      }
+function bindEvents(){
         document.addEventListener('click', function(e){
+        var seoBtn = e.target.closest('[data-seo]');
+        if(seoBtn){ openSeoModal(seoBtn.getAttribute('data-seo')); return; }
         var qcat = e.target.closest('[data-qcat]');
         if(qcat){ applyQuickCat(qcat.getAttribute('data-qcat') || ''); return; }
           var btn = e.target.closest('[data-action]');
@@ -1075,6 +1169,10 @@ function renderFilterOptions(){
         });
 
         byId('openN8n').addEventListener('click', openN8nModal);
+        byId('closeSeo').addEventListener('click', closeSeoModal);
+        byId('seoClose2').addEventListener('click', closeSeoModal);
+        byId('seoAdd').addEventListener('click', function(){ if(seoCurrentSku){ if((cart[seoCurrentSku]||0)===0) changeQty(seoCurrentSku,1); else changeQty(seoCurrentSku,1); closeSeoModal(); } });
+        byId('seoModal').addEventListener('click', function(e){ if(e.target===byId('seoModal')) closeSeoModal(); });
         byId('closeN8n').addEventListener('click', closeN8nModal);
         byId('saveN8n').addEventListener('click', saveN8n);
         byId('clearN8n').addEventListener('click', clearN8n);

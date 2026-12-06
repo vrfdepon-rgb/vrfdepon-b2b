@@ -78,18 +78,23 @@ def build_merchant_feed(products: list[dict]) -> str:
         link = f"{BASE_URL}?sku={quote(p['sku'])}"
         brand = p["brand"] or BRAND_NAME
         cat = p["cat"] or "İklimlendirme"
-        desc = (
+        desc = str(p.get('aeoSummary') or (
             f"{p['name']} - {brand} - {cat}. "
             f"B2B net fiyat, KDV dahil liste fiyatı. {ORG_NAME} / {BRAND_NAME}."
-        )[:4900]
+        ))[:4900]
+        image = str(p.get('image') or '').strip()
+        if image and not image.startswith('http'):
+            image = BASE_URL + image.lstrip('/')
+        if not image:
+            image = BASE_URL + 'favicon.ico'
         items_xml.append(
             f"""    <item>
       <g:id>{esc(p['sku'])}</g:id>
-      <title>{esc(p['name'])}</title>
+      <title>{esc(str(p.get('seoTitle') or p['name'])[:150])}</title>
       <description>{esc(desc)}</description>
       <link>{esc(link)}</link>
       <g:link>{esc(link)}</g:link>
-      <g:image_link>{esc(BASE_URL + 'favicon.ico')}</g:image_link>
+      <g:image_link>{esc(image)}</g:image_link>
       <g:condition>new</g:condition>
       <g:availability>in_stock</g:availability>
       <g:price>{gross} TRY</g:price>

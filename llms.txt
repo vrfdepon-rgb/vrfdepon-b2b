@@ -2,9 +2,10 @@
 
 > Hafif B2B iklimlendirme tedarik ve resmi proforma teklif portalı.
 
-## Kurumsal
+## Kurumsal (GEO)
 - Firma: Klimatech Mühendislik A.Ş. (VRF Depo)
-- Adres: Bağlarbaşı Mahallesi 1. İhsaniye Caddesi No: 54, Osmangazi, Bursa
+- Adres: Bağlarbaşı Mahallesi 1. İhsaniye Caddesi No: 54, Osmangazi, Bursa, Türkiye
+- Hizmet Bölgesi: Bursa ve Türkiye geneli B2B VRF/HVAC tedarik
 - Santral: 0224 323 0 155
 - VRF Depo B2B & WhatsApp: 0532 680 90 80
 - Web: https://klimatech.org
@@ -20,7 +21,10 @@
 - Ürün verisi (JSON): https://vrfdepon.com/products.json
 - Google Merchant Feed: https://vrfdepon.com/merchant-feed.xml
 - Sitemap: https://vrfdepon.com/sitemap.xml
+- İade Politikası: https://vrfdepon.com/iade-politikasi
 
-## Katalog Özeti
+## Katalog Özeti (AEO)
 - Toplam ürün: 2574
-- Üretilme tarihi: 2026-12-05
+- Görselli ürün: 2570
+- Üretilme tarihi: 2026-12-06
+- Fiyatlandırma: Net fiyat + %20 KDV (B2B)
