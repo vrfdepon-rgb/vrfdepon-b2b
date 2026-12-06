@@ -96,7 +96,7 @@ def build_merchant_feed(products: list[dict]) -> str:
       <g:link>{esc(link)}</g:link>
       <g:image_link>{esc(image)}</g:image_link>
       <g:condition>new</g:condition>
-      <g:availability>in_stock</g:availability>
+      <g:availability>{'in_stock' if p.get('inStock') is not False else 'out_of_stock'}</g:availability>
       <g:price>{gross} TRY</g:price>
       <g:brand>{esc(brand)}</g:brand>
       <g:product_type>{esc(cat)}</g:product_type>

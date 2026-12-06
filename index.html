@@ -446,8 +446,8 @@
               <div class="filter-group"><h4>Fiyat Aralığı (Net TL)</h4><div class="filter-row"><input id="minPrice" type="number" min="0" placeholder="Min"><input id="maxPrice" type="number" min="0" placeholder="Max"></div></div>
               <div class="filter-group"><h4>Stok Durumu</h4>
                 <label><input type="radio" name="stock" value="all" checked> Tümü</label>
-                <label><input type="radio" name="stock" value="in"> Stokta / Hızlı</label>
-                <label><input type="radio" name="stock" value="ask"> Stok sorunuz / Terminli</label>
+                <label><input type="radio" name="stock" value="in"> Stokta (Bursa / Gebze)</label>
+                <label><input type="radio" name="stock" value="ask"> Tedarik Sürecinde / Stok Sorunuz</label>
               </div>
               <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap"><button class="linkbtn" id="clearFilters" type="button">Filtreleri temizle</button><span class="small" id="activeFilterCount"></span></div>
             </div>
@@ -614,19 +614,18 @@
       var N8N_KEY = 'vrfdepon_n8n_webhook';
 
       var EMBEDDED = [
-        {sku:'sar-14-50',brand:'Sarkuysan',name:'Bakır Boru 1/4" (6.35mm) Kangal',cat:'Bakır Boru',unit:'mt',step:50,netPrice:145.00,depot:'Stokta'},
-        {sku:'sar-38-50',brand:'Sarkuysan',name:'Bakır Boru 3/8" (9.52mm) Kangal',cat:'Bakır Boru',unit:'mt',step:50,netPrice:215.00,depot:'Stokta'},
-        {sku:'sar-12-50',brand:'Sarkuysan',name:'Bakır Boru 1/2" (12.70mm) Kangal',cat:'Bakır Boru',unit:'mt',step:50,netPrice:295.00,depot:'Stokta'},
-        {sku:'sar-58-50',brand:'Sarkuysan',name:'Bakır Boru 5/8" (15.88mm) Kangal',cat:'Bakır Boru',unit:'mt',step:50,netPrice:385.00,depot:'Stokta'},
-        {sku:'ana-14-100',brand:'Anadolu Bakır',name:'Bakır Boru 1/4" (6.35mm) Kangal',cat:'Bakır Boru',unit:'mt',step:100,netPrice:142.00,depot:'Stokta'},
-        {sku:'ana-38-100',brand:'Anadolu Bakır',name:'Bakır Boru 3/8" (9.52mm) Kangal',cat:'Bakır Boru',unit:'mt',step:100,netPrice:210.00,depot:'Stokta'},
-        {sku:'ana-12-100',brand:'Anadolu Bakır',name:'Bakır Boru 1/2" (12.70mm) Kangal',cat:'Bakır Boru',unit:'mt',step:100,netPrice:289.00,depot:'Stokta'},
-        {sku:'sar-boy-58',brand:'Sarkuysan',name:'Bakır Boru 5/8" (15.88mm) Boy Boru',cat:'Bakır Boru',unit:'mt',step:1,netPrice:420.00,depot:'Stokta'},
-        {sku:'ana-boy-34',brand:'Anadolu Bakır',name:'Bakır Boru 3/4" (19.05mm) Boy Boru',cat:'Bakır Boru',unit:'mt',step:1,netPrice:520.00,depot:'Stokta'},
-        {sku:'wip-vakum',brand:'Wipcool',name:'Vakum Pompası 2 Kademe (R32 Uyumlu)',cat:'Servis Ekipmanı',unit:'adet',step:1,netPrice:6850.00,depot:'Stokta'},
-        {sku:'testo-mano',brand:'Testo',name:'Dijital Manifold Seti',cat:'Servis Ekipmanı',unit:'adet',step:1,netPrice:18900.00,depot:'Stok sorunuz'},
-        {sku:'bd-drain',brand:'Black Diamond',name:'Drenaj Pompası (Max 20L/h)',cat:'Klima Ekipmanı',unit:'adet',step:1,netPrice:2450.00,depot:'Stokta'}
-      ];
+        {sku:'sar-14-50',brand:'Sarkuysan',name:'Bakır Boru 1/4" (6.35mm) Kangal',cat:'Bakır Boru',unit:'mt',step:50,netPrice:166.75,depot:'Bursa Depo',stock:null,inStock:true,availability:'in_stock'},
+        {sku:'sar-38-50',brand:'Sarkuysan',name:'Bakır Boru 3/8" (9.52mm) Kangal',cat:'Bakır Boru',unit:'mt',step:50,netPrice:247.25,depot:'Bursa Depo',stock:null,inStock:true,availability:'in_stock'},
+        {sku:'sar-12-50',brand:'Sarkuysan',name:'Bakır Boru 1/2" (12.70mm) Kangal',cat:'Bakır Boru',unit:'mt',step:50,netPrice:339.25,depot:'Bursa Depo',stock:null,inStock:true,availability:'in_stock'},
+        {sku:'sar-58-50',brand:'Sarkuysan',name:'Bakır Boru 5/8" (15.88mm) Kangal',cat:'Bakır Boru',unit:'mt',step:50,netPrice:442.75,depot:'Bursa Depo',stock:null,inStock:true,availability:'in_stock'},
+        {sku:'ana-14-100',brand:'Anadolu Bakır',name:'Bakır Boru 1/4" (6.35mm) Kangal',cat:'Bakır Boru',unit:'mt',step:100,netPrice:163.30,depot:'Bursa Depo',stock:null,inStock:true,availability:'in_stock'},
+        {sku:'ana-38-100',brand:'Anadolu Bakır',name:'Bakır Boru 3/8" (9.52mm) Kangal',cat:'Bakır Boru',unit:'mt',step:100,netPrice:241.50,depot:'Bursa Depo',stock:null,inStock:true,availability:'in_stock'},
+        {sku:'ana-12-100',brand:'Anadolu Bakır',name:'Bakır Boru 1/2" (12.70mm) Kangal',cat:'Bakır Boru',unit:'mt',step:100,netPrice:332.35,depot:'Bursa Depo',stock:null,inStock:true,availability:'in_stock'},
+        {sku:'sar-boy-58',brand:'Sarkuysan',name:'Bakır Boru 5/8" (15.88mm) Boy Boru',cat:'Bakır Boru',unit:'mt',step:1,netPrice:483.00,depot:'Bursa Depo',stock:null,inStock:true,availability:'in_stock'},
+        {sku:'ana-boy-34',brand:'Anadolu Bakır',name:'Bakır Boru 3/4" (19.05mm) Boy Boru',cat:'Bakır Boru',unit:'mt',step:1,netPrice:598.00,depot:'Bursa Depo',stock:null,inStock:true,availability:'in_stock'},
+        {sku:'wip-vakum',brand:'Wipcool',name:'Vakum Pompası 2 Kademe (R32 Uyumlu)',cat:'Servis Ekipman',unit:'adet',step:1,netPrice:7877.50,depot:'Bursa Depo',stock:null,inStock:true,availability:'in_stock'},
+        {sku:'testo-mano',brand:'Testo',name:'Dijital Manifold Seti',cat:'Servis Ekipman',unit:'adet',step:1,netPrice:21735.00,depot:'Bursa Depo',stock:null,inStock:false,availability:'out_of_stock'},
+        {sku:'bd-drain',brand:'Black Diamond',name:'Drenaj Pompası (Max 20L/h)',cat:'Klima Ekipman',unit:'adet',step:1,netPrice:2817.50,depot:'Bursa Depo',stock:null,inStock:true,availability:'in_stock'}];
 
             var QUICK_CATS = [
         {id:'vrf', label:'VRF Sistemleri', note:'Klima / VRF ekipmanları', q:'vrf klima', brands:[], cats:['Klima Ekipmanı']},
@@ -676,8 +675,17 @@ var CATALOGS = [
         }
         var netPrice = Number(p.netPrice != null ? p.netPrice : p.price);
         if(!isFinite(netPrice) || netPrice < 0) netPrice = 0;
-        var depot = norm(p.depot || p.stock || 'Stok sorunuz') || 'Stok sorunuz';
-        return {sku:sku,name:name,brand:brand,cat:cat,unit:unit,step:step,netPrice:Math.round(netPrice*100)/100,depot:depot};
+        var depot = norm(p.depot || 'Bursa Depo') || 'Bursa Depo';
+        var stockRaw = p.stock;
+        var stockNum = (typeof stockRaw === 'number' && isFinite(stockRaw)) ? stockRaw : ((stockRaw===null||stockRaw===undefined||stockRaw==='') ? null : (isFinite(Number(stockRaw)) ? Number(stockRaw) : null));
+        // prevent fake uniform placeholder leaking as "real" numeric stock count
+        if(stockNum === 10 && p.inStock === undefined && p.availability === undefined && String(p.depot||'')==='10') stockNum = null;
+        var inStock = (typeof p.inStock === 'boolean') ? p.inStock : (netPrice > 0);
+        var image = norm(p.image || '');
+        var seoTitle = norm(p.seoTitle || '');
+        var seoDesc = norm(p.seoDesc || '');
+        var aeoSummary = norm(p.aeoSummary || '');
+        return {sku:sku,name:name,brand:brand,cat:cat,unit:unit,step:step,netPrice:Math.round(netPrice*100)/100,depot:depot,stock:stockNum,inStock:inStock,availability:inStock?'in_stock':'out_of_stock',image:image,seoTitle:seoTitle,seoDesc:seoDesc,aeoSummary:aeoSummary};
       }
 
       function isCoil(p){ return p.step === 50 || p.step === 100; }
@@ -701,10 +709,25 @@ var CATALOGS = [
         '</div>';
       }
 function stockKind(p){
-        var d = lower(p.depot);
-        if(!d) return 'ask';
+        if(p && p.inStock === true) return 'in';
+        if(p && p.inStock === false) return 'ask';
+        var d = lower((p&&p.depot)||'');
         if(d.indexOf('stokta')>-1 || d.indexOf('var')>-1 || d.indexOf('hızlı')>-1 || d.indexOf('hizli')>-1) return 'in';
         return 'ask';
+      }
+      function stockInfo(p){
+        var depot = (p&&p.depot) || 'Bursa Depo';
+        if(p && p.inStock === false) return {text: depot + ': Tedarik Sürecinde / Stok Sorunuz', cls:'p-stock ask'};
+        if(p && typeof p.stock === 'number' && isFinite(p.stock) && p.stock > 0){
+          var u = (p.unit||'adet');
+          var n = (u==='mt') ? num(p.stock) : String(Math.round(p.stock));
+          return {text: depot + ': ' + n + ' ' + (u==='mt'?'Mt':'Adet') + ' Stokta', cls:'p-stock'};
+        }
+        return {text: depot + ': Stokta', cls:'p-stock'};
+      }
+      function maxQtyFor(p){
+        if(p && typeof p.stock === 'number' && isFinite(p.stock) && p.stock > 0) return Number(p.stock);
+        return Infinity;
       }
       function getProduct(sku){ return PRODUCTS.find(function(p){return p.sku===sku;}); }
       function cartItems(){
@@ -727,6 +750,8 @@ function stockKind(p){
       function setQty(sku, qty){
         var p = getProduct(sku); if(!p) return;
         qty = normalizeQty(p, qty);
+        var maxQ = maxQtyFor(p);
+        if(qty > maxQ){ qty = normalizeQty(p, maxQ); if(qty>0) alert('Maksimum mevcut stok: ' + num(maxQ) + ' ' + (p.unit||'')); }
         if(qty <= 0) delete cart[sku]; else cart[sku]=qty;
         renderProducts();
         renderCart();
@@ -918,9 +943,9 @@ function renderFilterOptions(){
         }
         grid.innerHTML = show.map(function(p){
           var qty = Number(cart[p.sku]||0);
-          var sk = stockKind(p);
-          var stockCls = sk==='in' ? 'p-stock' : 'p-stock ask';
-          var stockLabel = sk==='in' ? 'Stokta / hızlı teklif' : (p.depot || 'Stok teyidi');
+          var si = stockInfo(p);
+          var stockCls = si.cls;
+          var stockLabel = si.text;
           var hi = (highlightSku && p.sku===highlightSku) ? ' highlight' : '';
           return '<article class="p-card'+hi+'" data-sku="'+esc(p.sku)+'">' +
             (p.image ? '<img class="p-img" loading="lazy" src="'+esc(p.image)+'" alt="'+esc(p.name)+'" onerror="this.style.display=\'none\';this.nextElementSibling.style.display=\'flex\'"><div class="p-media" style="display:none"><div class="p-icon">'+esc(p.brand)+'<br><span style="font-size:11px;font-weight:600;color:#607a75">'+esc(p.unit==='mt'?'Metre':'Adet')+'</span></div></div>' : '<div class="p-media"><div class="p-icon">'+esc(p.brand)+'<br><span style="font-size:11px;font-weight:600;color:#607a75">'+esc(p.unit==='mt'?'Metre':'Adet')+'</span></div></div>') +
@@ -1282,7 +1307,8 @@ function renderFilterOptions(){
         seoCurrentSku = sku;
         byId('seoBrand').textContent = p.brand || '';
         byId('seoName').textContent = p.name || '';
-        byId('seoSku').textContent = 'SKU: ' + (p.sku||'') + ' | ' + (p.cat||'') + ' | ' + (p.depot||'');
+        var _si = (typeof stockInfo==='function') ? stockInfo(p) : {text:(p.depot||'')};
+        byId('seoSku').textContent = 'SKU: ' + (p.sku||'') + ' | ' + (p.cat||'') + ' | ' + _si.text;
         byId('seoPrice').textContent = money(p.netPrice) + ' / ' + (p.unit||'') + ' (Net + KDV)';
         byId('seoTitle').textContent = p.seoTitle || '';
         byId('seoDesc').textContent = p.seoDesc || '';
@@ -1314,7 +1340,7 @@ function renderFilterOptions(){
                   "@type":"Offer",
                   "priceCurrency":"TRY",
                   "price": Number(p.netPrice||0).toFixed(2),
-                  "availability": (String(p.depot||'').toLowerCase().indexOf('stok')>-1 ? "https://schema.org/InStock" : "https://schema.org/InStock"),
+                  "availability": (p.inStock === false ? "https://schema.org/OutOfStock" : "https://schema.org/InStock"),
                   "url": "https://vrfdepon.com/?sku=" + encodeURIComponent(p.sku),
                   "seller": {"@type":"Organization","name":"Klimatech Mühendislik A.Ş."}
                 }
