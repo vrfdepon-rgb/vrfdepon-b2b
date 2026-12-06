@@ -702,6 +702,7 @@
         return true;
       }
       var activeQuickCat = '';
+      var catalogLoadFailed = false;
 var CATALOGS = [
         {brand:'Bosch Air Flux', file:'bosch-air-flux-vrf.pdf', desc:'VRF ve klima sistemleri katalog talebi.'},
         {brand:'Daikin', file:'daikin-vrv-katalog.pdf', desc:'VRV/VRF sistemleri ve ekipman katalogları.'},
@@ -943,7 +944,10 @@ function stockKind(p){
         if(!el) return;
         var items = findBuyAgainProducts();
         if(items.length===0){
-          el.innerHTML = '<div class="ba-card"><div class="ba-name">Sık sipariş edilen ürünler yükleniyor...</div><div class="ba-meta">Katalog yüklendiğinde burada görünecek.</div></div>';
+          var msg = (!PRODUCTS || PRODUCTS.length===0)
+            ? '<div class="ba-card"><div class="ba-name">Katalog yüklenemedi</div><div class="ba-meta">Sayfayı yenileyin (Ctrl+F5). Sorun sürerse WhatsApp destek: 0532 680 90 80.</div></div>'
+            : '<div class="ba-card"><div class="ba-name">Sık sipariş edilen ürünler hazırlanıyor</div><div class="ba-meta">Ürünlere göz atarak listenizi oluşturabilirsiniz.</div></div>';
+          el.innerHTML = msg;
           return;
         }
         el.innerHTML = items.map(function(x){
@@ -1362,12 +1366,14 @@ function renderFilterOptions(){
             });
             if(cleaned.length===0) throw new Error('products.json içinde geçerli ürün bulunamadı');
             PRODUCTS = cleaned;
+            catalogLoadFailed = false;
             byId('catalogStatus').textContent = PRODUCTS.length.toLocaleString('tr-TR') + ' ürün yüklendi (products.json)';
             var st = byId('catalogStatus'); if(st){ st.style.color=''; st.style.fontWeight=''; }
           })
           .catch(function(err){
             console.error('products.json yükleme hatası:', err);
             PRODUCTS = [];
+            catalogLoadFailed = true;
             var msg = 'Ürünler yüklenemedi: ' + (err && err.message ? err.message : String(err)) + '. Lütfen sayfayı yenileyin (Ctrl+F5).';
             var st = byId('catalogStatus'); if(st){ st.textContent = msg; st.style.color = '#B12704'; st.style.fontWeight = '700'; }
             var grid = byId('productGrid'); if(grid){ grid.innerHTML = '<div class="panel" style="grid-column:1/-1;border-color:#f0c14b"><div class="panel-b"><strong style="color:#B12704">Katalog yüklenemedi</strong><div class="small" style="margin-top:8px">'+esc(msg)+'</div><div class="small" style="margin-top:8px">Beklenen dosya: <code>./products.json?v=20261206</code></div></div></div>'; }
@@ -1659,11 +1665,14 @@ var fbtSkus = [];
         applyUrlParams();
         loadProducts().then(function(){
           renderFilterOptions();
-          // if URL sku is set, make sure matching sku is highlighted even if filters would hide? we use search prefill
-          renderProducts(true);
           renderBuyAgain();
+          if(catalogLoadFailed){
+            // hata mesajı loadProducts içinde gösterildi; filtre/panel yine de kurulsun
+            renderCart();
+            return;
+          }
+          renderProducts(true);
           renderCart();
-          // if highlight sku exists but not in top results, scroll to it after render
           if(highlightSku){
             var el = document.querySelector('[data-sku="'+CSS.escape(highlightSku)+'"]');
             if(el) el.scrollIntoView({block:'center'});
