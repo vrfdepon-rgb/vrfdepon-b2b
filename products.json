@@ -8846,15 +8846,15 @@
     "cat": "Accessories",
     "unit": "adet",
     "step": 1,
-    "netPrice": 0,
+    "netPrice": 475.725,
     "depot": "Bursa Depo",
     "image": "urun-gorsel/screenshot-20220603-070308-chrome.jpg",
     "seoTitle": "Hongsen 1222 Gaz Akış Kontrol Vanası 1/4 | VRF Depon",
     "seoDesc": "Hongsen 1222 Gaz Akış Kontrol Vanası 1/4 — Hongsen Accessories, stok kodu 07250050362. Teknik özellikler, güncel fiyat ve hızlı teklif VRF Depon'da",
     "aeoSummary": "Hongsen 1222 Gaz Akış Kontrol Vanası 1/4 (Hongsen, Accessories) için B2B tedarik: net fiyat + %20 KDV, stok/termin teyidi ile proforma teklif. Klimatech Mühendislik A.Ş. Bursa Osmangazi merkezli, Türkiye geneli VRF/HVAC tedarik sağlar.",
     "stock": null,
-    "inStock": false,
-    "availability": "out_of_stock"
+    "inStock": true,
+    "availability": "in_stock"
   },
   {
     "sku": "07250050363",
@@ -16751,15 +16751,15 @@
     "cat": "Limitleme-Donma ve Kazan Termostatları",
     "unit": "adet",
     "step": 1,
-    "netPrice": 0,
+    "netPrice": 73.50833333333333,
     "depot": "Bursa Depo",
     "image": "urun-gorsel/3b5e1e41-0481-4ea9-89d0-5bc17e2f99b2.jpg",
     "seoTitle": "Siemens AVS92.290/109 | VRF Depon",
     "seoDesc": "Siemens AVS92.290/109 — Siemens Limitleme-Donma ve Kazan Termostatları, stok kodu 07330090612. Teknik özellikler, güncel fiyat ve hızlı teklif VRF Depon'da",
     "aeoSummary": "Siemens AVS92.290/109 (Siemens, Limitleme-Donma ve Kazan Termostatları) için B2B tedarik: net fiyat + %20 KDV, stok/termin teyidi ile proforma teklif. Klimatech Mühendislik A.Ş. Bursa Osmangazi merkezli, Türkiye geneli VRF/HVAC tedarik sağlar.",
     "stock": null,
-    "inStock": false,
-    "availability": "out_of_stock"
+    "inStock": true,
+    "availability": "in_stock"
   },
   {
     "sku": "07330090241",
@@ -18689,15 +18689,15 @@
     "cat": "Aktüatörler",
     "unit": "adet",
     "step": 1,
-    "netPrice": 0,
+    "netPrice": 265.30833333333334,
     "depot": "Bursa Depo",
     "image": "urun-gorsel/foto4-9-2013-142437-41.jpg",
     "seoTitle": "Siemens Elektromotor Aktüatör Vana SSA61 | VRF Depon",
     "seoDesc": "Siemens Elektromotor Aktüatör Vana SSA61 — Siemens Aktüatörler, stok kodu 10180181900. Teknik özellikler, güncel fiyat ve hızlı teklif VRF Depon'da",
     "aeoSummary": "Siemens Elektromotor Aktüatör Vana SSA61 (Siemens, Aktüatörler) için B2B tedarik: net fiyat + %20 KDV, stok/termin teyidi ile proforma teklif. Klimatech Mühendislik A.Ş. Bursa Osmangazi merkezli, Türkiye geneli VRF/HVAC tedarik sağlar.",
     "stock": null,
-    "inStock": false,
-    "availability": "out_of_stock"
+    "inStock": true,
+    "availability": "in_stock"
   },
   {
     "sku": "10180221947",
@@ -21919,15 +21919,15 @@
     "cat": "Acvatix Vana",
     "unit": "adet",
     "step": 1,
-    "netPrice": 0,
+    "netPrice": 1050.1666666666667,
     "depot": "Bursa Depo",
     "image": "urun-gorsel/foto5-9-2013-110217-430.jpg",
     "seoTitle": "Siemens Kelebek Vana Flanşlı VKF46.125 | VRF Depon",
     "seoDesc": "Siemens Kelebek Vana Flanşlı VKF46.125 — Siemens Acvatix Vana, stok kodu 10180401920. Teknik özellikler, güncel fiyat ve hızlı teklif VRF Depon'da",
     "aeoSummary": "Siemens Kelebek Vana Flanşlı VKF46.125 (Siemens, Acvatix Vana) için B2B tedarik: net fiyat + %20 KDV, stok/termin teyidi ile proforma teklif. Klimatech Mühendislik A.Ş. Bursa Osmangazi merkezli, Türkiye geneli VRF/HVAC tedarik sağlar.",
     "stock": null,
-    "inStock": false,
-    "availability": "out_of_stock"
+    "inStock": true,
+    "availability": "in_stock"
   },
   {
     "sku": "10180401948",
@@ -30810,15 +30810,15 @@
     "cat": "Acvatix Vana",
     "unit": "adet",
     "step": 1,
-    "netPrice": 0,
+    "netPrice": 939.625,
     "depot": "Bursa Depo",
     "image": "urun-gorsel/foto5-9-2013-110225-228.jpg",
     "seoTitle": "Siemens VKF46.150 | VRF Depon",
     "seoDesc": "Siemens VKF46.150 — Siemens Acvatix Vana, stok kodu 10180401938. Teknik özellikler, güncel fiyat ve hızlı teklif VRF Depon'da",
     "aeoSummary": "Siemens VKF46.150 (Siemens, Acvatix Vana) için B2B tedarik: net fiyat + %20 KDV, stok/termin teyidi ile proforma teklif. Klimatech Mühendislik A.Ş. Bursa Osmangazi merkezli, Türkiye geneli VRF/HVAC tedarik sağlar.",
     "stock": null,
-    "inStock": false,
-    "availability": "out_of_stock"
+    "inStock": true,
+    "availability": "in_stock"
   },
   {
     "sku": "10180401921",
@@ -30946,15 +30946,15 @@
     "cat": "Acvatix Vana",
     "unit": "adet",
     "step": 1,
-    "netPrice": 0,
+    "netPrice": 61.35000000000001,
     "depot": "Bursa Depo",
     "image": "urun-gorsel/foto5-9-2013-110751-416.jpg",
     "seoTitle": "Siemens VKF46.80 | VRF Depon",
     "seoDesc": "Siemens VKF46.80 — Siemens Acvatix Vana, stok kodu 10180401934. Teknik özellikler, güncel fiyat ve hızlı teklif VRF Depon'da",
     "aeoSummary": "Siemens VKF46.80 (Siemens, Acvatix Vana) için B2B tedarik: net fiyat + %20 KDV, stok/termin teyidi ile proforma teklif. Klimatech Mühendislik A.Ş. Bursa Osmangazi merkezli, Türkiye geneli VRF/HVAC tedarik sağlar.",
     "stock": null,
-    "inStock": false,
-    "availability": "out_of_stock"
+    "inStock": true,
+    "availability": "in_stock"
   },
   {
     "sku": "07330090667",
@@ -39939,15 +39939,15 @@
     "cat": "Accessories",
     "unit": "adet",
     "step": 1,
-    "netPrice": 0,
+    "netPrice": 1280.1416666666669,
     "depot": "Bursa Depo",
     "image": "urun-gorsel/qwikcheck-1.jpg",
     "seoTitle": "QwikCheck S110002GB QT2000 Asit Test Kiti | VRF Depon",
     "seoDesc": "QwikCheck S110002GB QT2000 Asit Test Kiti — VRF Depon Accessories, stok kodu 07250050387. Teknik özellikler, güncel fiyat ve hızlı teklif VRF Depon'da",
     "aeoSummary": "QwikCheck S110002GB QT2000 Asit Test Kiti (VRF Depon, Accessories) için B2B tedarik: net fiyat + %20 KDV, stok/termin teyidi ile proforma teklif. Klimatech Mühendislik A.Ş. Bursa Osmangazi merkezli, Türkiye geneli VRF/HVAC tedarik sağlar.",
     "stock": null,
-    "inStock": false,
-    "availability": "out_of_stock"
+    "inStock": true,
+    "availability": "in_stock"
   },
   {
     "sku": "SAE27",
@@ -42727,15 +42727,15 @@
     "cat": "EL ALETLERİ ve ÖLÇÜM CİHAZLARI > Wipcool",
     "unit": "adet",
     "step": 1,
-    "netPrice": 0,
+    "netPrice": 19.333333333333332,
     "depot": "Bursa Depo",
     "image": "urun-gorsel/whatsapp-image-2025-07-16-at-16-58-10.jpeg.jpg",
     "seoTitle": "Wipcool MG-2K-G MG2K İçin Conta | VRF Depon",
     "seoDesc": "Wipcool MG-2K-G MG2K İçin Conta — Wipcool EL ALETLERİ ve ÖLÇÜM CİHAZLARI > Wipcool, stok kodu 07550840109. Teknik özellikler, güncel fiyat ve hızlı teklif VRF Depon'da",
     "aeoSummary": "Wipcool MG-2K-G MG2K İçin Conta (Wipcool, EL ALETLERİ ve ÖLÇÜM CİHAZLARI > Wipcool) için B2B tedarik: net fiyat + %20 KDV, stok/termin teyidi ile proforma teklif. Klimatech Mühendislik A.Ş. Bursa Osmangazi merkezli, Türkiye geneli VRF/HVAC tedarik sağlar.",
     "stock": null,
-    "inStock": false,
-    "availability": "out_of_stock"
+    "inStock": true,
+    "availability": "in_stock"
   },
   {
     "sku": "07550840108",

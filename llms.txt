@@ -35,8 +35,8 @@
 ## Katalog Özeti (AEO/GEO)
 - Toplam ürün: 2574
 - Görselli ürün: 2574
-- Stokta (in_stock): 2070
-- Tedarik sürecinde (out_of_stock): 504
+- Stokta (in_stock): 2078
+- Tedarik sürecinde (out_of_stock): 496
 - Kategori sayısı: 90
 - Üretilme tarihi: 2026-12-06
 - Fiyatlandırma: Net fiyat + %20 KDV (B2B)
