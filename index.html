@@ -420,6 +420,22 @@
     </div>
   </div>
 
+  <div class="wrap no-print" style="margin-top:14px">
+    <div style="background:#fff;border:1px solid #d5d9d9;border-radius:8px;padding:14px 16px;display:flex;gap:18px;align-items:center;justify-content:space-between;flex-wrap:wrap">
+      <div style="display:flex;gap:14px;align-items:center;flex-wrap:wrap">
+        <span style="background:#e6f4f1;color:#067D62;padding:6px 10px;border-radius:999px;font-size:12px;font-weight:700">✓ Klimatech Mühendislik A.Ş. - Bursa</span>
+        <span style="background:#f0f7f7;color:#007185;padding:6px 10px;border-radius:999px;font-size:12px;font-weight:700">✓ Resmi Proforma / Faturalı</span>
+        <span style="background:#fff8e6;color:#8a5a00;padding:6px 10px;border-radius:999px;font-size:12px;font-weight:700">✓ 14 Gün İade / Değişim</span>
+        <span style="background:#f3f3f3;color:#333;padding:6px 10px;border-radius:999px;font-size:12px;font-weight:700">✓ 51.200+ Klimacı Ağı Güveni</span>
+        <button type="button" id="openLeadModalTop" style="background:#FFD814;border:1px solid #FCD200;border-radius:999px;padding:8px 14px;font-size:12px;font-weight:700;cursor:pointer">Proje / Rakip Fiyatı Bildir</button>
+      </div>
+      <div style="background:#232F3E;color:#fff;padding:10px 14px;border-radius:8px;font-size:13px">
+        <strong style="color:#febd69">Canlı Sevk:</strong> Bugün <span id="shipDeadline">16:30</span>'a kadar siparişte yarın şantiyede.
+        <span style="margin-left:8px;color:#d5dde3">Kalan süre: <strong id="shipCountdown" style="color:#fff">--:--:--</strong></span>
+      </div>
+    </div>
+  </div>
+
   <main class="main no-print">
     <div class="wrap">
       <div class="tabs">
@@ -505,6 +521,11 @@
         <h3>Sipariş / Proforma Teklif Özeti</h3>
         <div class="small" id="cartCount" style="color:#d5dde3">0 kalem</div>
         <div class="small" style="color:#febd69;font-weight:700">İşletme fiyatı + çoklu alım avantajı</div>
+        <div style="margin-top:10px;background:#fff;border:1px solid #d5d9d9;border-radius:8px;padding:10px">
+          <div style="font-size:12px;font-weight:700;margin-bottom:6px;color:#0f1111">İskonto İlerlemesi</div>
+          <div style="background:#eaeded;border-radius:999px;height:10px;overflow:hidden"><div id="discountBar" style="height:10px;width:0%;background:linear-gradient(90deg,#f0c14b,#ff9900);border-radius:999px"></div></div>
+          <div id="discountMsg" class="small" style="margin-top:6px;color:#565959">Sepete ürün ekleyin; %3 ve %7 proje iskontosu eşiğini görün.</div>
+        </div>
       </div>
       <button type="button" class="drawer-close" id="closeCartBtn" aria-label="Kapat">×</button>
     </div>
@@ -533,6 +554,27 @@
     </div>
   </aside>
 
+  <div class="modal-backdrop" id="leadModal" aria-hidden="true">
+    <div class="modal" role="dialog" aria-modal="true" aria-label="Proje / Rakip Fiyatı Bildir">
+      <div class="modal-h"><h3>Proje / Rakip Fiyatı Bildir</h3><button class="xbtn" id="closeLeadModal" type="button" aria-label="Kapat">×</button></div>
+      <div class="modal-b">
+        <div class="small" style="margin-bottom:10px">Rakip teklifinizi veya proje hedef fiyatınızı paylaşın; aynı gün net fiyat + termin dönüşü yapalım.</div>
+        <div class="form-grid">
+          <div class="field"><label>Firma / Ad Soyad</label><input id="leadName" placeholder="Firma veya ad soyad"></div>
+          <div class="field"><label>Telefon / WhatsApp</label><input id="leadPhone" placeholder="05xx xxx xx xx"></div>
+          <div class="field"><label>E-posta (opsiyonel)</label><input id="leadEmail" placeholder="ornek@firma.com"></div>
+          <div class="field"><label>Talep Türü</label><select id="leadType"><option>Proje Fiyatı</option><option>Rakip Fiyatı</option><option>Stok/Termin Talebi</option></select></div>
+          <div class="field" style="grid-column:1/-1"><label>Ürün / SKU / Not</label><input id="leadNote" placeholder="Ürün adı, SKU, rakip fiyat veya proje detayı"></div>
+        </div>
+        <div id="leadMsg" class="small" style="margin-top:10px"></div>
+      </div>
+      <div class="modal-f">
+        <button class="btn btn-wa" id="sendLeadBtn" type="button">Gönder & WhatsApp'tan Devam Et</button>
+        <button class="btn btn-ghost" id="closeLeadModal2" type="button">Kapat</button>
+      </div>
+    </div>
+  </div>
+
   <footer class="footer no-print">
     <div class="wrap">
       <div><strong>Klimatech Mühendislik A.Ş.</strong> — Bağlarbaşı Mahallesi 1. İhsaniye Caddesi No: 54, Osmangazi, Bursa | Santral: 0224 323 0 155 | VRF Depo B2B &amp; WhatsApp: 0532 680 90 80 | <a href="https://klimatech.org" target="_blank" rel="noopener">klimatech.org</a></div>
@@ -552,6 +594,14 @@
             <div class="small" id="seoSku"></div>
             <div style="margin-top:8px;font-size:20px;font-weight:800;color:#B12704" id="seoPrice"></div>
           </div>
+        </div>
+        <div style="margin:10px 0;padding:10px 12px;background:#f7fafa;border:1px solid #d5e7e7;border-radius:8px">
+          <div style="font-size:13px;font-weight:700;margin-bottom:6px">Sıkça Birlikte Alınanlar (Paket Kancası)</div>
+          <div id="fbtBox" class="small">Tamamlayıcı ürünler yükleniyor...</div>
+        </div>
+        <div style="margin:10px 0;display:flex;gap:10px;flex-wrap:wrap">
+          <button class="btn btn-primary" id="fbtAddAll" type="button" style="display:none">3'lü Paketi Sepete Ekle</button>
+          <button class="btn btn-ghost" id="openLeadModalBtn" type="button">Proje / Rakip Fiyatı Bildir</button>
         </div>
         <div class="seo-grid">
           <div class="seo-box"><h4>SEO Başlık</h4><p id="seoTitle"></p></div>
@@ -954,6 +1004,7 @@ function renderFilterOptions(){
               '<h3 class="p-name">'+esc(p.name)+'</h3>' +
               '<div class="p-spec">'+esc(p.cat)+' | SKU: '+esc(p.sku)+'</div>' +
               '<button class="p-seo-btn" type="button" data-seo="'+esc(p.sku)+'">Teknik Bilgi / SEO-AEO</button>' +
+              ((p.inStock===false)?'<div class="small" style="color:#8a5a00;font-weight:700">Fiyat/termin için teklif isteyiniz.</div>':(((typeof p.stock==='number' && p.stock>0 && p.stock<=10) ? '<div class="small" style="color:#C40000;font-weight:700">Kritik stok: son '+esc(p.stock)+' '+esc(p.unit)+'</div>' : ((p.netPrice>0)?'<div class="small" style="color:#067D62;font-weight:700">Hızlı sevk / proje fiyatı alın</div>':'')))) +
               '<div class="'+stockCls+'">'+esc(stockLabel)+'</div>' +
               '<div class="p-step">'+esc(stepText(p))+'</div>' +
               '<div class="p-price">' +
@@ -988,6 +1039,16 @@ function renderFilterOptions(){
         var items = cartItems();
         var t = totals();
         byId('cartCount').textContent = t.count + ' kalem'; var badge = byId('cartBadge'); if(badge) badge.textContent = String(t.count);
+        var bar = byId('discountBar'); var msg = byId('discountMsg');
+        if(bar && msg){
+          var t3 = 25000, t7 = 100000;
+          var pct = Math.min(100, (t.net / t7) * 100);
+          bar.style.width = pct + '%';
+          if(t.net <= 0){ msg.textContent = 'Sepete ürün ekleyin; %3 çoklu alım (25.000 TL) ve %7 proje (100.000 TL net) eşiğini görün.'; }
+          else if(t.net < t3){ msg.innerHTML = '<strong>%3 çoklu alım iskontosuna</strong> kalan: <strong style="color:#B12704">' + money(t3 - t.net) + '</strong> (net).'; }
+          else if(t.net < t7){ msg.innerHTML = '✅ %3 çoklu alım eşiği aşıldı. <strong>%7 proje iskontosuna</strong> kalan: <strong style="color:#B12704">' + money(t7 - t.net) + '</strong> (net).'; }
+          else { msg.innerHTML = '✅ %7 proje iskontosu eşiği aşıldı. Teklifinizi WhatsApp/proforma ile gönderin.'; }
+        }
         if(items.length===0){
           byId('cartArea').innerHTML = '<div class="cart-empty">Sepet boş. Ürünlerden miktar seçip sepete ekleyin. Kangal ürünlerde miktar otomatik 50/100 mt katlarına ayarlanır.</div>';
         } else {
@@ -1313,6 +1374,8 @@ function renderFilterOptions(){
         byId('seoTitle').textContent = p.seoTitle || '';
         byId('seoDesc').textContent = p.seoDesc || '';
         byId('seoAeo').textContent = p.aeoSummary || '';
+        try { renderFBT(p); } catch(e){}
+        try { injectFaqJsonLd(p); } catch(e){}
         var img = byId('seoImg');
         if(p.image){ img.src = p.image; img.alt = p.name||''; img.style.display='block'; img.onerror=function(){ img.style.display='none'; }; }
         else { img.removeAttribute('src'); img.style.display='none'; }
@@ -1371,12 +1434,82 @@ function renderFilterOptions(){
         dots.forEach(function(d,idx){ d.classList.toggle('active', idx===heroIndex); });
       }
       var _heroTimer=null;
+      function startShipCountdown(){
+        function tick(){
+          var now=new Date();
+          var deadline=new Date(now);
+          deadline.setHours(16,30,0,0);
+          var diff=deadline-now;
+          var el=byId('shipCountdown'); if(!el) return;
+          if(diff <= 0){ el.textContent='Bugünkü sevk kapandı (yarın 16:30)'; return; }
+          var h=Math.floor(diff/3600000); var m=Math.floor((diff%3600000)/60000); var sec=Math.floor((diff%60000)/1000);
+          el.textContent = String(h).padStart(2,'0')+':'+String(m).padStart(2,'0')+':'+String(sec).padStart(2,'0');
+        }
+        tick(); setInterval(tick,1000);
+      }
+
       function startHero(){
         showHero(0);
         if(_heroTimer) clearInterval(_heroTimer);
         _heroTimer = setInterval(function(){ showHero(heroIndex+1); }, 5000);
       }
-function bindEvents(){
+var fbtSkus = [];
+      function renderFBT(p){
+        var sameCat = PRODUCTS.filter(function(x){ return x.sku !== p.sku && x.cat === p.cat && x.inStock !== false; }).slice(0,2);
+        if(sameCat.length < 2){
+          var extras = PRODUCTS.filter(function(x){ return x.sku !== p.sku && sameCat.indexOf(x)===-1 && x.inStock !== false; }).slice(0, 2 - sameCat.length);
+          sameCat = sameCat.concat(extras);
+        }
+        fbtSkus = sameCat.map(function(x){ return x.sku; });
+        var box = byId('fbtBox');
+        if(!box) return;
+        if(!sameCat.length){ box.textContent='Öneri bulunamadı.'; var b=byId('fbtAddAll'); if(b) b.style.display='none'; return; }
+        box.innerHTML = '<div style="display:grid;gap:6px">' + sameCat.map(function(x){
+          return '<label style="display:flex;gap:8px;align-items:flex-start;font-size:12px;color:#333"><input type="checkbox" checked data-fbt="'+esc(x.sku)+'"><span><strong>'+esc(x.name)+'</strong><br><span style="color:#565959">'+esc(x.brand)+' • '+money(x.netPrice)+' / '+esc(x.unit)+'</span></span></label>';
+        }).join('') + '</div><div class="small" style="margin-top:6px;color:#565959">Bu ürünle birlikte en çok alınanlar.</div>';
+        var btn = byId('fbtAddAll'); if(btn) btn.style.display='inline-block';
+      }
+      function addFbtAll(){
+        var checks = Array.prototype.slice.call(document.querySelectorAll('[data-fbt]'));
+        var added = 0;
+        checks.forEach(function(ch){ if(ch.checked){ var sku=ch.getAttribute('data-fbt'); if((cart[sku]||0)===0) changeQty(sku,1); added++; } });
+        if(seoCurrentSku && (cart[seoCurrentSku]||0)===0) { changeQty(seoCurrentSku,1); added++; }
+        if(added>0){ openCartDrawer(); closeSeoModal(); }
+      }
+      function injectFaqJsonLd(p){
+        var old = document.getElementById('jsonld-faq');
+        if(old) old.remove();
+        var faq = {
+          "@context":"https://schema.org",
+          "@type":"FAQPage",
+          "mainEntity":[
+            {"@type":"Question","name": p.name + " nedir ve nerede kullanılır?","acceptedAnswer":{"@type":"Answer","text": (p.aeoSummary || (p.name + ' VRF/HVAC sistemlerinde kullanılan profesyonel bir bileşendir.'))}},
+            {"@type":"Question","name": p.name + " için fiyat teklifi nasıl alınır?","acceptedAnswer":{"@type":"Answer","text":"Ürünü sepete ekleyip VRF Depo üzerinden resmi PDF proforma indirebilir veya WhatsApp 0532 680 90 80 hattından anında teklif alabilirsiniz. Fiyatlar net + %20 KDV olarak gösterilir."}},
+            {"@type":"Question","name": p.name + " stok ve sevkiyat durumu nedir?","acceptedAnswer":{"@type":"Answer","text": ((typeof stockInfo==='function'?stockInfo(p).text:(p.depot||'')) + '. Bursa/Gebze depo çıkışlı sevkiyat ve Türkiye geneli teslimat için satış ekibinden termin teyidi alınır.')}} 
+          ]
+        };
+        var el=document.createElement('script'); el.type='application/ld+json'; el.id='jsonld-faq'; el.textContent=JSON.stringify(faq); document.head.appendChild(el);
+      }
+      function openLeadModal(){
+        var p = seoCurrentSku ? getProduct(seoCurrentSku) : null;
+        byId('leadNote').value = p ? (p.name + ' (SKU: '+p.sku+')') : byId('leadNote').value;
+        byId('leadMsg').textContent=''; byId('leadModal').classList.add('show');
+      }
+      function closeLeadModal(){ byId('leadModal').classList.remove('show'); }
+      async function sendLead(){
+        var payload = {name:byId('leadName').value.trim(), phone:byId('leadPhone').value.trim(), email:byId('leadEmail').value.trim(), type:byId('leadType').value, message:byId('leadNote').value.trim(), sku:seoCurrentSku||'', page:location.href};
+        if(!payload.name || !payload.phone){ byId('leadMsg').textContent='Lütfen ad/firma ve telefon girin.'; return; }
+        byId('leadMsg').textContent='Gönderiliyor...';
+        try{
+          await fetch('./api/api.php?action=save_lead', {method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify({action:'save_lead', lead: payload})});
+          byId('leadMsg').textContent='Talebiniz alındı. WhatsApp açılıyor...';
+        }catch(e){ /* even if backend not reachable locally, still open WhatsApp */ }
+        var waText = encodeURIComponent('Merhaba, proje/rakip fiyat talebi. Ad/Firma: '+payload.name+' Tel: '+payload.phone+' Tür: '+payload.type+' Detay: '+payload.message);
+        window.open('https://wa.me/905326809080?text='+waText, '_blank', 'noopener');
+        closeLeadModal();
+      }
+
+      function bindEvents(){
         document.addEventListener('click', function(e){
         var seoBtn = e.target.closest('[data-seo]');
         if(seoBtn){ openSeoModal(seoBtn.getAttribute('data-seo')); return; }
@@ -1412,6 +1545,13 @@ function bindEvents(){
         Array.prototype.slice.call(document.querySelectorAll('[data-hero-cat]')).forEach(function(b){ b.addEventListener('click', function(){ applyQuickCat(b.getAttribute('data-hero-cat')); showView('urunler'); window.scrollTo({top: document.querySelector('.main').offsetTop-80, behavior:'smooth'}); }); });
         var navCat = byId('navCatalogs'); if(navCat) navCat.addEventListener('click', function(e){ e.preventDefault(); showView('kataloglar'); closeFilters(); });
         byId('searchBtn').addEventListener('click', function(){ shownCount=PAGE_SIZE; renderProducts(false); });
+        var fbtBtn = byId('fbtAddAll'); if(fbtBtn) fbtBtn.addEventListener('click', addFbtAll);
+        var leadOpen = byId('openLeadModalBtn'); if(leadOpen) leadOpen.addEventListener('click', openLeadModal);
+        var leadClose = byId('closeLeadModal'); if(leadClose) leadClose.addEventListener('click', closeLeadModal);
+        var leadClose2 = byId('closeLeadModal2'); if(leadClose2) leadClose2.addEventListener('click', closeLeadModal);
+        var leadSend = byId('sendLeadBtn'); if(leadSend) leadSend.addEventListener('click', sendLead);
+        var leadModal = byId('leadModal'); if(leadModal) leadModal.addEventListener('click', function(e){ if(e.target===leadModal) closeLeadModal(); });
+        var leadTop = byId('openLeadModalTop'); if(leadTop) leadTop.addEventListener('click', function(){ seoCurrentSku=''; openLeadModal(); });
         byId('searchInput').addEventListener('keydown', function(e){ if(e.key==='Enter'){ e.preventDefault(); shownCount=PAGE_SIZE; renderProducts(false); } });
         byId('searchInput').addEventListener('input', function(){ shownCount=PAGE_SIZE; renderProducts(false); });
         byId('searchCategory').addEventListener('change', function(){ shownCount=PAGE_SIZE; renderProducts(false); });
@@ -1501,6 +1641,7 @@ function bindEvents(){
         renderQuickCats();
         startHero();
         loadVitrinConfig();
+        startShipCountdown();
         applyUrlParams();
         loadProducts().then(function(){
           renderFilterOptions();

@@ -337,6 +337,94 @@ try {
     ok(['feed'=>$feed]);
   }
 
+  if ($action === 'save_lead' || $action === 'capture_lead') {
+    $lead = $body['lead'] ?? $body;
+    if (!is_array($lead)) err('LEAD_REQUIRED');
+    $leadsPath = $ROOT . '/leads.json';
+    $leads = jread($leadsPath, []);
+    if (!is_array($leads)) $leads = [];
+    $lead['id'] = $lead['id'] ?? ('lead-' . date('YmdHis') . '-' . substr(bin2hex(random_bytes(3)),0,6));
+    $lead['createdAt'] = $lead['createdAt'] ?? now_iso();
+    $lead['status'] = $lead['status'] ?? 'Yeni';
+    $leads[] = $lead;
+    backup_file($leadsPath, $BACKUP_DIR);
+    jwrite($leadsPath, $leads);
+    ok(['lead'=>$lead,'count'=>count($leads)]);
+  }
+
+  if ($action === 'get_leads') {
+    require_auth($AUTH_FILE, $DEFAULT_PASS);
+    $leadsPath = $ROOT . '/leads.json';
+    $leads = jread($leadsPath, []);
+    if (!is_array($leads)) $leads = [];
+    ok(['leads'=>$leads,'count'=>count($leads)]);
+  }
+
+  if ($action === 'import_competitor_intel') {
+    require_auth($AUTH_FILE, $DEFAULT_PASS);
+    $items = $body['items'] ?? [];
+    if (!is_array($items)) err('ITEMS_REQUIRED');
+    $products = jread($PRODUCTS, []);
+    if (!is_array($products)) $products = [];
+    $bySku = [];
+    foreach ($products as $i=>$p) { if(is_array($p) && !empty($p['sku'])) $bySku[strtolower((string)$p['sku'])] = $i; }
+    $intelPath = $ROOT . '/competitor-intel.json';
+    $intel = jread($intelPath, []);
+    if (!is_array($intel)) $intel = [];
+    $updated = 0; $suggestions = [];
+    foreach ($items as $it) {
+      if (!is_array($it)) continue;
+      $sku = trim((string)($it['sku'] ?? ''));
+      $compPrice = (float)($it['competitorPrice'] ?? $it['price'] ?? 0);
+      $compStock = isset($it['competitorInStock']) ? (bool)$it['competitorInStock'] : ((string)($it['stock'] ?? '') !== '0' && strtolower((string)($it['stock'] ?? '')) !== 'out');
+      $source = trim((string)($it['source'] ?? 'import'));
+      if ($sku === '' || $compPrice <= 0) continue;
+      $rec = ['sku'=>$sku,'competitorPrice'=>$compPrice,'competitorInStock'=>$compStock,'source'=>$source,'updatedAt'=>now_iso()];
+      $idx = $bySku[strtolower($sku)] ?? null;
+      if ($idx !== null) {
+        $our = (float)($products[$idx]['netPrice'] ?? 0);
+        $rec['ourNetPrice'] = $our;
+        $rec['ourGross'] = round($our*1.2,2);
+        $rec['competitorGross'] = round($compPrice*1.2,2);
+        if (!$compStock) {
+          $rec['suggestion'] = 'increase_margin';
+          $rec['suggestedNetPrice'] = round($our * 1.04, 2); // +4%
+          $rec['reason'] = 'Rakip stokta yok: marj +%4 önerisi';
+        } elseif ($compPrice < $our) {
+          $rec['suggestion'] = 'match_buybox';
+          $rec['suggestedNetPrice'] = round($compPrice * 0.99, 2);
+          $rec['reason'] = 'Rakip daha ucuz: Buy Box eşitleme (%1 altı)';
+        } elseif ($compPrice > $our*1.10) {
+          $rec['suggestion'] = 'increase_margin';
+          $rec['suggestedNetPrice'] = round(min($compPrice*0.98, $our*1.05), 2);
+          $rec['reason'] = 'Biz çok ucuzuz: marj +%3-%5 önerisi';
+        } else {
+          $rec['suggestion'] = 'hold';
+          $rec['suggestedNetPrice'] = $our;
+          $rec['reason'] = 'Fiyat rekabetçi';
+        }
+        $products[$idx]['competitorIntel'] = $rec;
+        $suggestions[] = $rec;
+        $updated++;
+      }
+      $intel[] = $rec;
+    }
+    if (count($intel) > 5000) $intel = array_slice($intel, -5000);
+    backup_file($PRODUCTS, $BACKUP_DIR);
+    jwrite($PRODUCTS, $products);
+    jwrite($intelPath, $intel);
+    $feed = regenerate_feeds($PRODUCTS, $FEED, $LLMS);
+    ok(['updated'=>$updated,'suggestions'=>$suggestions,'feed'=>$feed]);
+  }
+
+  if ($action === 'get_competitor_intel') {
+    require_auth($AUTH_FILE, $DEFAULT_PASS);
+    $intelPath = $ROOT . '/competitor-intel.json';
+    $intel = jread($intelPath, []);
+    if (!is_array($intel)) $intel = [];
+    ok(['intel'=>$intel,'count'=>count($intel)]);
+  }
+
   if ($action === 'stats') {
     require_auth($AUTH_FILE, $DEFAULT_PASS);
     $products = jread($PRODUCTS, []);
@@ -350,8 +438,10 @@ try {
     }
     $quotes = jread($QUOTES, []);
     $qCount = is_array($quotes) ? count($quotes) : 0;
+    $leads = jread($ROOT . '/leads.json', []);
+    $leadCount = is_array($leads) ? count($leads) : 0;
     $feedMtime = is_file($FEED) ? date('c', filemtime($FEED)) : null;
-    ok(['stats'=>['total'=>count($products),'bursa'=>$bursa,'gebze'=>$gebze,'inStock'=>$in,'outOfStock'=>$out,'quotes'=>$qCount,'feedUpdatedAt'=>$feedMtime]]);
+    ok(['stats'=>['total'=>count($products),'bursa'=>$bursa,'gebze'=>$gebze,'inStock'=>$in,'outOfStock'=>$out,'quotes'=>$qCount,'leads'=>$leadCount,'feedUpdatedAt'=>$feedMtime]]);
   }
 
   err('UNKNOWN_ACTION', 400);
